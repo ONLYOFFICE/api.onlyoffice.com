@@ -55,6 +55,19 @@ No dependencies: Node.js 20+ built-ins only.
 - Set reserved concurrency (for example 10) to cap cost if someone floods it.
 - Keep the secret in the Lambda environment or Secrets Manager, never in this repo.
 
+## Deploy
+
+The function, its Function URL, environment and the CloudFront behaviour are set up once in
+the infra repo, under `lambda-test/api-site-sign-token/` and `lambda-prod/api-site-sign-token/`
+(`tf-resources/` for Terraform, `src/` for the package), like `api-site-redirects`. After
+that, run the **Deploy Sign Token** workflow (`.github/workflows/deploy-sign-token.yaml`)
+for `testing` or `production`: it checks the handler, copies `index.mjs` into `src/`, runs
+`terraform apply`, and calls `GET /sign-token` on the site. It does not touch the
+environment, so the secret stays in AWS.
+
+Deploy it to a site mode before the site build that calls it, or the site's editors load
+without a token and the Document Server refuses them.
+
 ## Local
 
 ```sh
