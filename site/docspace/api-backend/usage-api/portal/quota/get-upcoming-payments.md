@@ -14,6 +14,243 @@ Returns the next charges of the portal for the quotas of its tariff. The list ha
 |------------- | ------------- | ------------- | ------------- | -------------|
 | **refresh** | query | **Boolean** | Whether the tariff is re-read from the billing system instead of the portal cache. The remote read is slower, so ask for it right after a payment and leave it off for ordinary page loads. | [optional] [example: `true`] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl "https://yourportal.onlyoffice.com/api/2.0/portal/tariff/upcoming" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "GET",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/portal/tariff/upcoming", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Portal;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new QuotaApi(config);
+
+var result = await api.GetUpcomingPaymentsAsync();
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.PortalQuotaAPI.GetUpcomingPayments(ctx).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.portal.quota_api import QuotaApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = QuotaApi(api_client)
+
+    result = api.get_upcoming_payments()
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Portal.QuotaApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        QuotaApi api = new QuotaApi(apiClient);
+
+        UpcomingPaymentArrayWrapper result = api.getUpcomingPayments(
+                null // refresh
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Portal.QuotaApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(QuotaApi::class.java)
+
+    val response = api.getUpcomingPayments()
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Portal\QuotaApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new QuotaApi(null, $config);
+
+$result = $api->getUpcomingPayments();
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Portal::QuotaApi.new
+
+result = api.get_upcoming_payments
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await PortalQuotaApi.getUpcomingPayments(apiConfiguration: config)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, PortalQuotaApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new PortalQuotaApi(config);
+
+    const response = await api.getUpcomingPayments();
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

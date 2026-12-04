@@ -16,6 +16,248 @@ Returns the accounts and groups that have access to a folder or room, with the a
 | **count** | query | **Integer** (int32) | How many entries at most to answer with, in the operations of this folder that return a list; an operation that answers with a single object is not affected by it. | [optional] [example: `25`] [min: 1] [max: 100] |
 | **startIndex** | query | **Integer** (int32) | How many entries of such a list to skip before answering, used together with `count` to walk through it page by page. | [optional] [example: `0`] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl "https://yourportal.onlyoffice.com/api/2.0/files/folder/10/share" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "GET",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/folder/10/share", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new SharingApi(config);
+
+var result = await api.GetFolderSecurityInfoAsync(id: 10);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.FilesSharingAPI.GetFolderSecurityInfo(ctx, 10).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.sharing_api import SharingApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = SharingApi(api_client)
+
+    result = api.get_folder_security_info(id=10)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.SharingApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        SharingApi api = new SharingApi(apiClient);
+
+        FileShareArrayWrapper result = api.getFolderSecurityInfo(
+                10, // id
+                null, // count
+                null // startIndex
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.SharingApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(SharingApi::class.java)
+
+    val response = api.getFolderSecurityInfo(id = 10)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\SharingApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new SharingApi(null, $config);
+
+$result = $api->getFolderSecurityInfo(id: 10);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::SharingApi.new
+
+result = api.get_folder_security_info(10)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesSharingApi.getFolderSecurityInfo(
+    id: 10,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, SharingApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new SharingApi(config);
+
+    const response = await api.getFolderSecurityInfo({ id: 10 });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

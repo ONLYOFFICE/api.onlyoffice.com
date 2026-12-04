@@ -1,5 +1,5 @@
 # SubAccountDto
-A sub-account of the wallet: its currency and balance.
+A sub-account of the account: one currency and the amount held in it.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|

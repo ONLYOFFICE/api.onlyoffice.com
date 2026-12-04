@@ -11,6 +11,241 @@ Changes nothing and always returns `true`. Forcesaving is on in every portal, an
 ## Parameters
 This endpoint does not need any parameter.
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X PUT "https://yourportal.onlyoffice.com/api/2.0/files/forcesave" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "PUT",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/forcesave", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new SettingsApi(config);
+
+var result = await api.ForcesaveAsync();
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.FilesSettingsAPI.Forcesave(ctx).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.settings_api import SettingsApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = SettingsApi(api_client)
+
+    result = api.forcesave()
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.SettingsApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        SettingsApi api = new SettingsApi(apiClient);
+
+        BooleanWrapper result = api.forcesave();
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.SettingsApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(SettingsApi::class.java)
+
+    val response = api.forcesave()
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\SettingsApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new SettingsApi(null, $config);
+
+$result = $api->forcesave();
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::SettingsApi.new
+
+result = api.forcesave
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesSettingsApi.forcesave(apiConfiguration: config)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, FilesSettingsApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new FilesSettingsApi(config);
+
+    const response = await api.forcesave();
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

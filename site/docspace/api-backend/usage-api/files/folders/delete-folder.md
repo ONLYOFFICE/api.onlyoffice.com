@@ -15,6 +15,280 @@ Queues a job that deletes a folder with all its contents. It returns the file op
 | **folderId** | path | **Integer** (int32) | The folder to delete, together with everything it holds. | [required] [example: `10`] |
 | **DeleteFolderRequest** | body | [**DeleteFolderRequest**](../../models/delete-folder-request.md) | How the deletion is to be carried out. | [required] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X DELETE "https://yourportal.onlyoffice.com/api/2.0/files/folder/10" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({});
+
+const requestOptions = {
+  method: "DELETE",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/folder/10", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new FoldersApi(config);
+
+var body = new DeleteFolderRequest();
+
+var result = await api.DeleteFolderAsync(folderId: 10, deleteFolderRequest: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewDeleteFolderRequest()
+
+	result, _, err := client.FilesFoldersAPI.
+		DeleteFolder(ctx, 10).
+		DeleteFolderRequest(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.folders_api import FoldersApi
+from docspace_api_sdk.models import DeleteFolderRequest
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = FoldersApi(api_client)
+
+    body = DeleteFolderRequest()
+
+    result = api.delete_folder(folder_id=10, delete_folder_request=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.FoldersApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        FoldersApi api = new FoldersApi(apiClient);
+
+        DeleteFolderRequest body = new DeleteFolderRequest();
+
+        FileOperationArrayWrapper result = api.deleteFolder(10, body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.FoldersApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.DeleteFolderRequest
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(FoldersApi::class.java)
+
+    val body = DeleteFolderRequest()
+
+    val response = api.deleteFolder(folderId = 10, deleteFolderRequest = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\FoldersApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\DeleteFolderRequest;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new FoldersApi(null, $config);
+
+$body = new DeleteFolderRequest();
+
+$result = $api->deleteFolder(folder_id: 10, delete_folder_request: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::FoldersApi.new
+
+body = DocspaceApiSdk::DeleteFolderRequest.new
+
+result = api.delete_folder(10, body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = DeleteFolderRequest()
+
+let result = try await FilesFoldersApi.deleteFolder(
+    folderId: 10,
+    deleteFolderRequest: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    Configuration,
+    DeleteFolderRequest,
+    FoldersApi,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new FoldersApi(config);
+
+    const body: DeleteFolderRequest = {};
+
+    const response = await api.deleteFolder({ folderId: 10, deleteFolderRequest: body });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

@@ -15,6 +15,284 @@ Sets an uploaded image as the room logo, and returns the room with the URLs of f
 | **id** | path | **Integer** (int32) | The room the logo is set on. | [required] [example: `1`] |
 | **LogoRequest** | body | [**LogoRequest**](../models/logo-request.md) | The uploaded picture and the piece of it to use. | [required] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X POST "https://yourportal.onlyoffice.com/api/2.0/files/rooms/1/logo" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tmpFile": "/temp/logo_a1b2c3.png"
+  }'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({
+  "tmpFile": "/temp/logo_a1b2c3.png"
+});
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/rooms/1/logo", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Rooms;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new RoomsApi(config);
+
+var body = new LogoRequest(tmpFile: "/temp/logo_a1b2c3.png");
+
+var result = await api.CreateRoomLogoAsync(id: 1, logoRequest: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewLogoRequest("/temp/logo_a1b2c3.png")
+
+	result, _, err := client.RoomsAPI.
+		CreateRoomLogo(ctx, 1).
+		LogoRequest(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.rooms.rooms_api import RoomsApi
+from docspace_api_sdk.models import LogoRequest
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = RoomsApi(api_client)
+
+    body = LogoRequest(tmp_file="/temp/logo_a1b2c3.png")
+
+    result = api.create_room_logo(id=1, logo_request=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Rooms.RoomsApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        RoomsApi api = new RoomsApi(apiClient);
+
+        LogoRequest body = new LogoRequest().tmpFile("/temp/logo_a1b2c3.png");
+
+        FolderWrapper result = api.createRoomLogo(1, body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Rooms.RoomsApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.LogoRequest
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(RoomsApi::class.java)
+
+    val body = LogoRequest(tmpFile = "/temp/logo_a1b2c3.png")
+
+    val response = api.createRoomLogo(id = 1, logoRequest = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Rooms\RoomsApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\LogoRequest;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new RoomsApi(null, $config);
+
+$body = (new LogoRequest())->setTmpFile("/temp/logo_a1b2c3.png");
+
+$result = $api->createRoomLogo(id: 1, logo_request: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Rooms::RoomsApi.new
+
+body = DocspaceApiSdk::LogoRequest.new(tmp_file: '/temp/logo_a1b2c3.png')
+
+result = api.create_room_logo(1, body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = LogoRequest(tmpFile: "/temp/logo_a1b2c3.png")
+
+let result = try await RoomsApi.createRoomLogo(
+    id: 1,
+    logoRequest: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    Configuration,
+    LogoRequest,
+    RoomsApi,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new RoomsApi(config);
+
+    const body: LogoRequest = { tmpFile: "/temp/logo_a1b2c3.png" };
+
+    const response = await api.createRoomLogo({ id: 1, logoRequest: body });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

@@ -18,6 +18,271 @@ Returns the members of a group with their access to a file that the group has ac
 | **startIndex** | query | **Integer** (int32) | How many members to skip before answering, used together with `count` to page through a large group. | [optional] [example: `0`] |
 | **filterValue** | query | **String** | Keeps only the members whose first name, last name or email contains this value. The value is matched in lower case, so an uppercase one finds nothing. | [optional] [example: `john`] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl "https://yourportal.onlyoffice.com/api/2.0/files/file/10/group/9924256a-739c-462b-af15-e652a3b1b6eb/share" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "GET",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/file/10/group/9924256a-739c-462b-af15-e652a3b1b6eb/share", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new SharingApi(config);
+
+var result = await api.GetGroupsMembersWithFileSecurityAsync(
+    fileId: 10,
+    groupId: Guid.Parse("9924256a-739c-462b-af15-e652a3b1b6eb"));
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.FilesSharingAPI.GetGroupsMembersWithFileSecurity(ctx, 10, "9924256a-739c-462b-af15-e652a3b1b6eb").Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from uuid import UUID
+
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.sharing_api import SharingApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = SharingApi(api_client)
+
+    result = api.get_groups_members_with_file_security(
+        file_id=10,
+        group_id=UUID("9924256a-739c-462b-af15-e652a3b1b6eb"),
+    )
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.SharingApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+import java.util.UUID;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        SharingApi api = new SharingApi(apiClient);
+
+        GroupMemberSecurityArrayWrapper result = api.getGroupsMembersWithFileSecurity(
+                10, // fileId
+                UUID.fromString("9924256a-739c-462b-af15-e652a3b1b6eb"), // groupId
+                null, // count
+                null, // startIndex
+                null // filterValue
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.SharingApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import java.util.UUID
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(SharingApi::class.java)
+
+    val response = api.getGroupsMembersWithFileSecurity(
+        fileId = 10,
+        groupId = UUID.fromString("9924256a-739c-462b-af15-e652a3b1b6eb")
+    )
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\SharingApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new SharingApi(null, $config);
+
+$result = $api->getGroupsMembersWithFileSecurity(
+    file_id: 10,
+    group_id: "9924256a-739c-462b-af15-e652a3b1b6eb"
+);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::SharingApi.new
+
+result = api.get_groups_members_with_file_security(10, '9924256a-739c-462b-af15-e652a3b1b6eb')
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import Foundation
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesSharingApi.getGroupsMembersWithFileSecurity(
+    fileId: 10,
+    groupId: UUID(uuidString: "9924256a-739c-462b-af15-e652a3b1b6eb")!,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, SharingApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new SharingApi(config);
+
+    const response = await api.getGroupsMembersWithFileSecurity({
+        fileId: 10,
+        groupId: "9924256a-739c-462b-af15-e652a3b1b6eb",
+    });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

@@ -21,6 +21,7 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 
 | Method | HTTP request | Description |
 |------------ | ------------- | -------------|
+| [**applyPromoCode**](payment/apply-promo-code.md) | **POST** /api/2.0/portal/payment/promocode | Redeem a promo code |
 | [**calculateWalletPayment**](payment/calculate-wallet-payment.md) | **PUT** /api/2.0/portal/payment/calculatewallet | Calculate the wallet payment amount |
 | [**changeTenantWalletServiceState**](payment/change-tenant-wallet-service-state.md) | **POST** /api/2.0/portal/payment/servicestate | Switch a wallet service |
 | [**createCustomerMonthlyUsageReport**](payment/create-customer-monthly-usage-report.md) | **POST** /api/2.0/portal/payment/customer/usage/monthly/report | Start the monthly usage report |
@@ -35,6 +36,7 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 | [**getCheckoutSetupUrl**](payment/get-checkout-setup-url.md) | **GET** /api/2.0/portal/payment/checkoutsetupurl | Get the checkout setup page URL |
 | [**getCustomerBalance**](payment/get-customer-balance.md) | **GET** /api/2.0/portal/payment/customer/balance | Get the customer balance |
 | [**getCustomerDeposits**](payment/get-customer-deposits.md) | **GET** /api/2.0/portal/payment/customer/deposits | Get the wallet top-ups |
+| [**getCustomerGoodwill**](payment/get-customer-goodwill.md) | **GET** /api/2.0/portal/payment/customer/goodwill | Get the bonus balance |
 | [**getCustomerInfo**](payment/get-customer-info.md) | **GET** /api/2.0/portal/payment/customerinfo | Get the customer information |
 | [**getCustomerMonthlyUsage**](payment/get-customer-monthly-usage.md) | **GET** /api/2.0/portal/payment/customer/usage/monthly | Get the customer monthly usage |
 | [**getCustomerMonthlyUsageReport**](payment/get-customer-monthly-usage-report.md) | **GET** /api/2.0/portal/payment/customer/usage/monthly/report | Get the monthly usage report status |

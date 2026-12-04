@@ -138,6 +138,7 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 |------------ | ------------- | -------------|
 | [**aiSettingsGet**](settings/ai-settings-get.md) | **GET** /api/2.0/ai/config | Get AI settings |
 | [**aiSettingsGetDocumentAgent**](settings/ai-settings-get-document-agent.md) | **GET** /api/2.0/ai/document-agent/settings | Get the document agent settings |
+| [**aiSettingsGetPluginAgent**](settings/ai-settings-get-plugin-agent.md) | **GET** /api/2.0/ai/plugin-agent | Get the availability of the plugin agent |
 | [**aiSettingsGetToolMode**](settings/ai-settings-get-tool-mode.md) | **GET** /api/2.0/ai/config/tool-mode | Get the tool permission mode |
 | [**aiSettingsGetUser**](settings/ai-settings-get-user.md) | **GET** /api/2.0/ai/config/user | Get user AI settings |
 | [**aiSettingsGetVectorization**](settings/ai-settings-get-vectorization.md) | **GET** /api/2.0/ai/config/vectorization | Get vectorization settings |
@@ -152,6 +153,13 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 |------------ | ------------- | -------------|
 | [**aiSkillsCreate**](skills/ai-skills-create.md) | **POST** /api/2.0/ai/skills/create | Create a skill from the template |
 | [**aiSkillsGenerate**](skills/ai-skills-generate.md) | **POST** /api/2.0/ai/skills/generate | Generate a skill |
+
+## Templates
+
+| Method | HTTP request | Description |
+|------------ | ------------- | -------------|
+| [**aiTemplatesInstall**](templates/ai-templates-install.md) | **POST** /api/2.0/ai/templates/install | Install a template |
+| [**aiTemplatesList**](templates/ai-templates-list.md) | **GET** /api/2.0/ai/templates | Get the templates |
 
 ## Threads
 

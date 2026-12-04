@@ -60,8 +60,11 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 |------------ | ------------- | -------------|
 | [**getProjectModel**](ai/get-project-model.md) | **GET** /api/2.0/files/rooms/\{id\}/model | Get the AI project model |
 | [**getProjectSources**](ai/get-project-sources.md) | **GET** /api/2.0/files/rooms/\{id\}/sources | Get the AI project sources |
+| [**getRoomProjects**](ai/get-room-projects.md) | **GET** /api/2.0/files/rooms/\{id\}/projects | Get the AI projects of a room |
 | [**getRoomSkills**](ai/get-room-skills.md) | **GET** /api/2.0/files/rooms/\{id\}/skills | Get the skills of an AI room |
 | [**getRoomsSkills**](ai/get-rooms-skills.md) | **GET** /api/2.0/files/rooms/skills | Get the skills of Instructions rooms |
+| [**getThreadArtifacts**](ai/get-thread-artifacts.md) | **GET** /api/2.0/files/rooms/\{id\}/threads/\{threadId\}/artifacts | Get the AI thread artifacts |
+| [**getThreadAttachments**](ai/get-thread-attachments.md) | **GET** /api/2.0/files/rooms/\{id\}/threads/\{threadId\}/attachments | Get the AI thread attachments |
 | [**linkProjectSources**](ai/link-project-sources.md) | **POST** /api/2.0/files/rooms/\{id\}/sources | Link sources to an AI project |
 | [**setProjectModel**](ai/set-project-model.md) | **PUT** /api/2.0/files/rooms/\{id\}/model | Set the AI project model |
 | [**unlinkProjectSources**](ai/unlink-project-sources.md) | **DELETE** /api/2.0/files/rooms/\{id\}/sources | Unlink sources from an AI project |

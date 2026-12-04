@@ -6,7 +6,7 @@
 
 Get a folder by ID
 
-Returns one page of the contents of a folder. The response has the subfolders in `folders`, the files in `files`, and the folder itself in `current`. The chain of parent folders is in `pathParts`. Requires read access to the folder. Other callers get 403. Without signing in, a caller needs an external link to the folder. The call changes data of the caller only. It clears the new-item marks of the folder. It also saves a valid `sortBy` and `sortOrder` as the default order of the account. You can repeat it. With a filter, the call searches the whole subtree by default. The text filter also searches indexed document content. Indexing runs in the background, so a new file can be missing from the results at first. Use `count` and `startIndex` to page through the result. The `total` field counts all matching entries. To filter by metadata with a typed body, use `POST api/2.0/files/{folderId}/search`. The call returns 400 for a wrong parameter type, a `count` out of range, or a negative `startIndex`. An invalid metadata filter also returns 400. It also returns 400 if `roomId` is not a number but the folder ID is. It also returns 403 for a folder in the trash. If the folder does not exist, the call returns 404. For an anonymous caller, it returns 403 instead.
+Returns one page of the contents of a folder. The response has the subfolders in `folders`, the files in `files`, and the folder itself in `current`. The chain of parent folders is in `pathParts`. Requires read access to the folder. Other callers get 403. Without signing in, a caller needs an external link to the folder. The call changes data of the caller only. It clears the new-item marks of the folder. It also saves a valid `sortBy` and `sortOrder` as the default order of the account. You can repeat it. With a filter, the call searches the whole subtree by default. The AI rooms root, and the rooms root with `searchArea` AiHub, list rooms only. An AI project lists no files or folders, with a `total` of 0. The text filter also searches indexed document content. Indexing runs in the background, so a new file can be missing from the results at first. Use `count` and `startIndex` to page through the result. The `total` field counts all matching entries. To filter by metadata with a typed body, use `POST api/2.0/files/{folderId}/search`. The call returns 400 for a wrong parameter type, a `count` out of range, or a negative `startIndex`. An invalid metadata filter also returns 400. It also returns 400 if `roomId` is not a number but the folder ID is. It also returns 403 for a folder in the trash. If the folder does not exist, the call returns 404. For an anonymous caller, it returns 403 instead. While the end-to-end encrypted rooms app is off, a private room and its items also return 404.
 
 ## Parameters
 
@@ -35,6 +35,267 @@ Returns one page of the contents of a folder. The response has the subfolders in
 | **metadataFilters** | query | **String** | The URL-encoded JSON array of the metadata filter conditions, e.g. [\{fieldId:1,op:contains,value:ACME\},\{fieldId:2,op:range,from:2026-01-01,to:2026-06-30\},\{fieldId:3,op:in,optionIds:[...]\}]. A string field takes eq (the whole value) or contains (a part of it); a number or a date field takes range with inclusive bounds, or gt, gte, lt, lte with the single bound in value; a choice field takes in. A date-only bound covers the whole day, so to:2026-06-30 includes the values stored on 30 June and gt:2026-06-30 starts after it. A custom field is addressed by its name instead of the fieldId: \{name:Client,op:eq,value:ACME\}. The same filter is taken as a typed request body by POST api/2.0/files/\{folderId\}/search. | [optional] [example: `[{"fieldId":1,"op":"eq","value":"ACME"}]`] |
 | **includeHiddenMetadata** | query | **Boolean** | Whether the text search, and the metadataMatches it reports, also look at the values of the hidden metadata templates (created with visible false for the metadata a service keeps for itself, which the web client never shows). False, the default, leaves them out, so an entry is not found by such a value; true takes them in. metadataTemplateId and metadataFilters are not concerned: a hidden template or field named there is searched either way. | [optional] [example: `false`] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl "https://yourportal.onlyoffice.com/api/2.0/files/1" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "GET",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/1", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new FoldersApi(config);
+
+var result = await api.GetFolderByFolderIdAsync(folderId: 1);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.FilesFoldersAPI.GetFolderByFolderId(ctx, 1).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.folders_api import FoldersApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = FoldersApi(api_client)
+
+    result = api.get_folder_by_folder_id(folder_id=1)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.FoldersApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        FoldersApi api = new FoldersApi(apiClient);
+
+        FolderContentWrapper result = api.getFolderByFolderId(
+                1, // folderId
+                null, // userIdOrGroupId
+                null, // sharedBy
+                null, // filterType
+                null, // roomId
+                null, // folderType
+                null, // excludeSubject
+                null, // applyFilterOption
+                null, // withSubFolders
+                null, // extension
+                null, // searchArea
+                null, // formsItemKey
+                null, // formsItemType
+                null, // count
+                null, // startIndex
+                null, // sortBy
+                null, // sortOrder
+                null, // filterValue
+                null, // location
+                null, // metadataTemplateId
+                null, // metadataFilters
+                null // includeHiddenMetadata
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.FoldersApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(FoldersApi::class.java)
+
+    val response = api.getFolderByFolderId(folderId = 1)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\FoldersApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new FoldersApi(null, $config);
+
+$result = $api->getFolderByFolderId(folder_id: 1);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::FoldersApi.new
+
+result = api.get_folder_by_folder_id(1)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesFoldersApi.getFolderByFolderId(
+    folderId: 1,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, FoldersApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new FoldersApi(config);
+
+    const response = await api.getFolderByFolderId({ folderId: 1 });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |
@@ -42,7 +303,7 @@ Returns one page of the contents of a folder. The response has the subfolders in
 | **200** | One page of the folder contents, with the folder itself and the chain of its parents | [**FolderContentWrapper**](../../models/folder-content-wrapper.md) | `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` |
 | **400** | A parameter has the wrong type, the `count` is outside its allowed range, the `startIndex` is negative, or the `roomId` is not a number while the folder id is one | - | - |
 | **403** | The caller may not read this folder, the folder lies inside Trash, or an anonymous caller asks for a folder that does not exist | - | - |
-| **404** | The folder does not exist | - | - |
+| **404** | The folder does not exist, or it is a private room or lies in one while the encrypted rooms app is off | - | - |
 | **429** | Too Many Requests. | [**ErrorApiResponse**](../../models/error-api-response.md) | `Retry-After` |
 | **500** | Internal Server Error. | [**ErrorApiResponse**](../../models/error-api-response.md) | - |
 | **502** | Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON. | - | - |

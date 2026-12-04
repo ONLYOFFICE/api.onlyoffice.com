@@ -14,6 +14,279 @@ Sets the lifetimes of the login history and the audit trail, in days, and return
 |------------- | ------------- | ------------- | ------------- | -------------|
 | **TenantAuditSettingsRequestDto** | body | [**TenantAuditSettingsRequestDto**](../../models/tenant-audit-settings-request-dto.md) |  | [optional] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X POST "https://yourportal.onlyoffice.com/api/2.0/security/audit/settings/lifetime" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({});
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/security/audit/settings/lifetime", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Security;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new AuditTrailDataApi(config);
+
+var body = new TenantAuditSettingsRequestDto();
+
+var result = await api.SetAuditSettingsAsync(tenantAuditSettingsRequestDto: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewTenantAuditSettingsRequestDto()
+
+	result, _, err := client.SecurityAuditTrailDataAPI.
+		SetAuditSettings(ctx).
+		TenantAuditSettingsRequestDto(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.security.audit_trail_data_api import AuditTrailDataApi
+from docspace_api_sdk.models import TenantAuditSettingsRequestDto
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = AuditTrailDataApi(api_client)
+
+    body = TenantAuditSettingsRequestDto()
+
+    result = api.set_audit_settings(tenant_audit_settings_request_dto=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Security.AuditTrailDataApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        AuditTrailDataApi api = new AuditTrailDataApi(apiClient);
+
+        TenantAuditSettingsRequestDto body = new TenantAuditSettingsRequestDto();
+
+        TenantAuditSettingsWrapper result = api.setAuditSettings(body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Security.AuditTrailDataApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.TenantAuditSettingsRequestDto
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(AuditTrailDataApi::class.java)
+
+    val body = TenantAuditSettingsRequestDto()
+
+    val response = api.setAuditSettings(tenantAuditSettingsRequestDto = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Security\AuditTrailDataApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\TenantAuditSettingsRequestDto;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new AuditTrailDataApi(null, $config);
+
+$body = new TenantAuditSettingsRequestDto();
+
+$result = $api->setAuditSettings(tenant_audit_settings_request_dto: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Security::AuditTrailDataApi.new
+
+body = DocspaceApiSdk::TenantAuditSettingsRequestDto.new
+
+result = api.set_audit_settings(tenant_audit_settings_request_dto: body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = TenantAuditSettingsRequestDto()
+
+let result = try await SecurityAuditTrailDataApi.setAuditSettings(
+    tenantAuditSettingsRequestDto: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    AuditTrailDataApi,
+    Configuration,
+    TenantAuditSettingsRequestDto,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new AuditTrailDataApi(config);
+
+    const body: TenantAuditSettingsRequestDto = {};
+
+    const response = await api.setAuditSettings({ tenantAuditSettingsRequestDto: body });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

@@ -10,7 +10,6 @@ Represents a price of the service.
 | **costPrice** | **Double** (double) | The cost price. | [optional] [example: `1500.75`] |
 | **extraCharge** | **Double** (double) | The extra charge added to the cost price. | [optional] [example: `1500.75`] |
 | **servicePrice** | **Double** (double) | The resulting service price. | [optional] [example: `1500.75`] |
-| **quota** | **Double** (double) | The quota the price is set for. | [optional] [example: `100`] [nullable] |
 | **timeBound** | [**TimeBoundDto**](time-bound-dto.md) | The period the price is effective in. | [optional] |
 | **status** | [**PriceStatus**](price-status.md) | The price status. | [optional] [enum: `0`, `1`, `2`] |
 | **created** | **Date** (date-time) | The date and time when the price was created. | [optional] [example: `2024-01-15T10:30:00Z`] |

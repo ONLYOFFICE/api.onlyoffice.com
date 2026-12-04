@@ -42,6 +42,7 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 | [**getPresignedUri**](files/get-presigned-uri.md) | **GET** /api/2.0/files/file/\{fileId\}/presigneduri | Get file download link |
 | [**getProtectedFileUsers**](files/get-protected-file-users.md) | **GET** /api/2.0/files/file/\{fileId\}/protectusers | Get users for document protection |
 | [**getReferenceData**](files/get-reference-data.md) | **POST** /api/2.0/files/file/referencedata | Resolve a spreadsheet reference |
+| [**getTemplateGalleryAvailable**](files/get-template-gallery-available.md) | **GET** /api/2.0/files/templategallery/available | Check the template gallery |
 | [**getXlsx**](files/get-xlsx.md) | **GET** /api/2.0/files/file/\{fileId\}/xlsx | Get form report generation status |
 | [**isFormPDF**](files/is-form-pdf.md) | **GET** /api/2.0/files/file/\{fileId\}/isformpdf | Check the PDF file |
 | [**lockFile**](files/lock-file.md) | **PUT** /api/2.0/files/file/\{fileId\}/lock | Lock a file |
@@ -187,7 +188,9 @@ All URIs are relative to *https://yourportal.onlyoffice.com*, where the host is 
 | [**hideConfirmConvert**](settings/hide-confirm-convert.md) | **PUT** /api/2.0/files/hideconfirmconvert | Hide the confirmation dialog when converting |
 | [**hideConfirmRoomLifetime**](settings/hide-confirm-room-lifetime.md) | **PUT** /api/2.0/files/hideconfirmroomlifetime | Hide confirmation dialog when changing room lifetime settings |
 | [**keepNewFileName**](settings/keep-new-file-name.md) | **PUT** /api/2.0/files/keepnewfilename | Keep the default file name |
+| [**privateRoomLinks**](settings/private-room-links.md) | **PUT** /api/2.0/files/settings/external/private | Change the private room links setting |
 | [**resetDefaultTemplate**](settings/reset-default-template.md) | **DELETE** /api/2.0/files/settings/defaulttemplate | Reset the default template setting |
+| [**setDeepLinkHandlingMode**](settings/set-deep-link-handling-mode.md) | **PUT** /api/2.0/files/deeplinkhandlingmode | Set the deep link handling mode |
 | [**setDefaultTemplate**](settings/set-default-template.md) | **PUT** /api/2.0/files/settings/defaulttemplate | Change the default template setting |
 | [**setOpenEditorInSameTab**](settings/set-open-editor-in-same-tab.md) | **PUT** /api/2.0/files/settings/openeditorinsametab | Open document in the same browser tab |
 | [**setOrganizeRoomsGrouping**](settings/set-organize-rooms-grouping.md) | **PUT** /api/2.0/files/settings/organizegrouping | Organize rooms grouping |

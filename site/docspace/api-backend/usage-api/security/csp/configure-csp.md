@@ -6,13 +6,286 @@
 
 Configure CSP settings
 
-Replaces the list of external domains that the Content Security Policy of the portal trusts. It returns the stored list and the policy header that browsers now get. Send the complete list in `domains`. An empty or omitted list restores the built-in policy of the portal. Every domain becomes an allowed source for scripts, styles, images, fonts, frames, media, and connections. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other callers get 403. The call changes data for the whole portal, and you can repeat it with the same body. The call returns 400 for an unreadable body, an invalid address, or an entry with non-ASCII characters. It then saves nothing. It also returns 403 if the built header is larger than the installation allows, 15 KB by default. To read the current policy, use `GET api/2.0/security/csp`.
+Replaces the list of external domains that the Content Security Policy of the portal trusts. It returns the stored list and the policy header of the portal. It also returns the value for the page of a private item's link. Send the complete list in `domains`. An empty or omitted list restores the built-in policy of the portal. Every domain becomes an allowed source for scripts, styles, images, fonts, frames, media, and connections. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other callers get 403. The call changes data for the whole portal, and you can repeat it with the same body. The call returns 400 for an unreadable body, an invalid address, or an entry with non-ASCII characters. It then saves nothing. It also returns 403 if the built header is larger than the installation allows, 15 KB by default. To read the current policy, use `GET api/2.0/security/csp`.
 
 ## Parameters
 
 |Name | In | Type | Description | Notes |
 |------------- | ------------- | ------------- | ------------- | -------------|
 | **CspRequestDto** | body | [**CspRequestDto**](../../models/csp-request-dto.md) |  | [optional] |
+
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X POST "https://yourportal.onlyoffice.com/api/2.0/security/csp" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({});
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/security/csp", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Security;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new CSPApi(config);
+
+var body = new CspRequestDto();
+
+var result = await api.ConfigureCspAsync(cspRequestDto: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewCspRequestDto()
+
+	result, _, err := client.SecurityCSPAPI.
+		ConfigureCsp(ctx).
+		CspRequestDto(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.security.csp_api import CSPApi
+from docspace_api_sdk.models import CspRequestDto
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = CSPApi(api_client)
+
+    body = CspRequestDto()
+
+    result = api.configure_csp(csp_request_dto=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Security.CSPApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        CSPApi api = new CSPApi(apiClient);
+
+        CspRequestDto body = new CspRequestDto();
+
+        CspWrapper result = api.configureCsp(body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Security.CSPApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.CspRequestDto
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(CSPApi::class.java)
+
+    val body = CspRequestDto()
+
+    val response = api.configureCsp(cspRequestDto = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Security\CSPApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\CspRequestDto;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new CSPApi(null, $config);
+
+$body = new CspRequestDto();
+
+$result = $api->configureCsp(csp_request_dto: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Security::CSPApi.new
+
+body = DocspaceApiSdk::CspRequestDto.new
+
+result = api.configure_csp(csp_request_dto: body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = CspRequestDto()
+
+let result = try await SecurityCSPApi.configureCsp(
+    cspRequestDto: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    CSPApi,
+    Configuration,
+    CspRequestDto,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new CSPApi(config);
+
+    const body: CspRequestDto = {};
+
+    const response = await api.configureCsp({ cspRequestDto: body });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
 
 ## Responses
 

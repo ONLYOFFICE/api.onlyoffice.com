@@ -25,6 +25,286 @@ Stores one file in My documents of the caller and returns it. Send the content a
 | **stream.readTimeout** | form | **Integer** (int32) |  | [optional] |
 | **stream.writeTimeout** | form | **Integer** (int32) |  | [optional] |
 
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X POST "https://yourportal.onlyoffice.com/api/2.0/files/@my/insert" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "file=@file.docx"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const fs = require("node:fs");
+
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const formdata = new FormData();
+formdata.append("file", new Blob([fs.readFileSync("file.docx")]), "file.docx");
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: formdata,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/@my/insert", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new FoldersApi(config);
+
+var result = await api.InsertFileToMyFromBodyAsync(
+    file: new FileParameter("file.docx", File.OpenRead("file.docx")));
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	file, err := os.Open("file.docx")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer file.Close()
+
+	result, _, err := client.FilesFoldersAPI.
+		InsertFileToMyFromBody(ctx).
+		File(file).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.folders_api import FoldersApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = FoldersApi(api_client)
+
+    result = api.insert_file_to_my_from_body(file="file.docx")
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.FoldersApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+import java.io.File;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        FoldersApi api = new FoldersApi(apiClient);
+
+        FileWrapper result = api.insertFileToMyFromBody(
+                new File("file.docx"), // _file
+                null, // title
+                null, // createNewIfExist
+                null, // keepConvertStatus
+                null, // streamCanRead
+                null, // streamCanWrite
+                null, // streamCanSeek
+                null, // streamCanTimeout
+                null, // streamLength
+                null, // streamPosition
+                null, // streamReadTimeout
+                null // streamWriteTimeout
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.FoldersApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import java.io.File
+import kotlinx.coroutines.runBlocking
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(FoldersApi::class.java)
+
+    val response = api.insertFileToMyFromBody(
+        file = MultipartBody.Part.createFormData("file", "file.docx", File("file.docx").asRequestBody())
+    )
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\FoldersApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new FoldersApi(null, $config);
+
+$result = $api->insertFileToMyFromBody(file: new SplFileObject("file.docx"));
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::FoldersApi.new
+
+result = api.insert_file_to_my_from_body(file: File.new('file.docx'))
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import Foundation
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesFoldersApi.insertFileToMyFromBody(
+    file: URL(fileURLWithPath: "file.docx"),
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, FoldersApi } from "@onlyoffice/docspace-api-sdk";
+import { readFileSync } from "node:fs";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new FoldersApi(config);
+
+    const response = await api.insertFileToMyFromBody({
+        file: new File([readFileSync("file.docx")], "file.docx"),
+    });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses
 
 | Status code | Description | Type | Response headers |

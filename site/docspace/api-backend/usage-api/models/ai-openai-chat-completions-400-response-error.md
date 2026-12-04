@@ -1,4 +1,4 @@
-# aiOpenaiChatCompletions 403 response.error
+# aiOpenaiChatCompletions 400 response.error
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|

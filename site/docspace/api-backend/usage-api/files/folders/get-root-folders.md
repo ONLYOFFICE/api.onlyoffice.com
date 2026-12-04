@@ -6,7 +6,7 @@
 
 Get filtered sections
 
-Returns every top-level section that the caller can see, each with its first page of content. Sections come in this order: Favorites, Recent, Shared with me, My documents, Trash, Rooms, Forms, and Archive. While the private rooms app is on, Private rooms comes before Archive. While AI access is on for the portal, the AI agents and AI hub sections follow. The list has Recent only after `PUT api/2.0/files/displayrecent` turns it on. It skips My documents if the account has none, which is usual for a guest. To skip Trash, set `withoutTrash` to `true`. Any signed-in user can call it. The call is read-only, but a valid `sortBy` becomes the account's default order. It does not clear new-item marks. The filters, `count`, and `startIndex` apply to each section. So `count=1` returns one entry per section, and each section has its own `total`. This is the most expensive listing of the module. When you need one section, read it directly, for example with `GET api/2.0/files/@my`. The call returns 400 if `count` is outside its allowed range.
+Returns every top-level section that the caller can see, each with its first page of content. Sections come in this order: Favorites, Recent, Shared with me, My documents, Trash, Rooms, Forms, and Archive. While the private rooms app is on, Private rooms comes before Archive. While AI access is on for the portal, the AI agents and AI hub sections follow. AI hub lists at most five AI projects that the caller created or was invited to. Pinned projects come first, then the others. Each group is sorted by `updated`, newest first. The list has Recent only after `PUT api/2.0/files/displayrecent` turns it on. It skips My documents if the account has none, which is usual for a guest. To skip Trash, set `withoutTrash` to `true`. Any signed-in user can call it. The call is read-only, but a valid `sortBy` becomes the account's default order. It does not clear new-item marks. The filters, `count`, and `startIndex` apply to each section except AI hub. So `count=1` returns one entry per other section, each with its own `total`. For AI hub, `total` is the number of listed projects. This is the most expensive listing of the module. When you need one section, read it directly, for example with `GET api/2.0/files/@my`. The call returns 400 if `count` is outside its allowed range.
 
 ## Parameters
 
@@ -20,6 +20,250 @@ Returns every top-level section that the caller can see, each with its first pag
 | **sortBy** | query | **String** | The name of the field the entries are ordered by, matched case-insensitively against the file sort fields: `DateAndTime`, `AZ`, `Size`, `Author`, `Type`, `New`, `DateAndTimeCreation`, `RoomType`, `Tags`, `Room`, `CustomOrder`, `LastOpened` and `UsedSpace`. Omit it to use the saved default order of the account. | [optional] [example: `DateAndTime`] |
 | **sortOrder** | query | **SortOrder** | The direction in which the `sortBy` field is ordered. | [optional] [example: `1`] [enum: `0`, `1`] |
 | **filterValue** | query | **String** | The search string the content of every section is filtered by: it is matched as a substring of entry titles and, for files, against the indexed document content as well. Omit it to list the sections unfiltered. | [optional] [example: `My Document`] |
+
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl "https://yourportal.onlyoffice.com/api/2.0/files/@root" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const requestOptions = {
+  method: "GET",
+  headers: myHeaders,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/files/@root", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Files;
+using DocSpace.API.SDK.Client;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new FoldersApi(config);
+
+var result = await api.GetRootFoldersAsync();
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	result, _, err := client.FilesFoldersAPI.GetRootFolders(ctx).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.files.folders_api import FoldersApi
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = FoldersApi(api_client)
+
+    result = api.get_root_folders()
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Files.FoldersApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        FoldersApi api = new FoldersApi(apiClient);
+
+        FolderContentArrayWrapper result = api.getRootFolders(
+                null, // userIdOrGroupId
+                null, // filterType
+                null, // withoutTrash
+                null, // count
+                null, // startIndex
+                null, // sortBy
+                null, // sortOrder
+                null // filterValue
+        );
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Files.FoldersApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(FoldersApi::class.java)
+
+    val response = api.getRootFolders()
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Files\FoldersApi;
+use OpenAPI\Client\Configuration;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new FoldersApi(null, $config);
+
+$result = $api->getRootFolders();
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Files::FoldersApi.new
+
+result = api.get_root_folders
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let result = try await FilesFoldersApi.getRootFolders(apiConfiguration: config)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import { Configuration, FoldersApi } from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new FoldersApi(config);
+
+    const response = await api.getRootFolders();
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
 
 ## Responses
 

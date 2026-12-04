@@ -6,13 +6,286 @@
 
 Delete users
 
-Deletes several accounts and queues the deletion of their data. First disable each account with the `Terminated` status of `PUT api/2.0/people/status/{status}`. If any listed account is still active, the call returns 403 and deletes nothing. Requires a DocSpace admin. Other callers get 403. Only the portal owner can delete a DocSpace admin. The call skips the others without an error. It ignores system and LDAP accounts and leaves them out of the response. It does the same with the IDs of deleted and unknown accounts. The call cannot be undone. A repeat deletes nothing more and returns only the listed accounts that still exist. The call returns the listed accounts, including the skipped DocSpace admins. To check a deletion, read the account with `GET api/2.0/people/{userId}`. A queued job deletes the data of each account. To track it, use `GET api/2.0/people/remove/progress/{userId}`. If an account shared files from its own section, the job moves them to a new folder of the caller. To move rooms and shared files to another user first, use `POST api/2.0/people/reassign/start`. If `userIds` is missing, the call returns 400.  Raises the `user.deleted` webhook for every account it deletes, not for a skipped one. Raises the `folder.created` webhook for every deleted account that shared files, once the job creates a folder for them.
+Deletes several accounts and queues the deletion of their data. First disable each account with the `Terminated` status of `PUT api/2.0/people/status/{status}`. If any listed account is still active, the call returns 403 and deletes nothing. Requires a DocSpace admin. Other callers get 403. Only the portal owner can delete a DocSpace admin. The call skips the others without an error. It ignores system and LDAP accounts and leaves them out of the response. It does the same with the IDs of deleted and unknown accounts. The call cannot be undone. A repeat deletes nothing more and returns only the listed accounts that still exist. The call returns the listed accounts, including the skipped DocSpace admins. To check a deletion, read the account with `GET api/2.0/people/{userId}`. A queued job deletes the data of each account, including its chat threads in AI projects. To track it, use `GET api/2.0/people/remove/progress/{userId}`. If an account shared files from its own section, the job moves them to a new folder of the caller. A private room stays with the account if neither the caller nor the portal owner holds an encryption key. Then `keptPrivateRoomIds` of the progress names it. To move rooms and shared files to another user first, use `POST api/2.0/people/reassign/start`. If `userIds` is missing, the call returns 400.  Raises the `user.deleted` webhook for every account it deletes, not for a skipped one. Raises the `folder.created` webhook for every deleted account that shared files, once the job creates a folder for them.
 
 ## Parameters
 
 |Name | In | Type | Description | Notes |
 |------------- | ------------- | ------------- | ------------- | -------------|
 | **UpdateMembersRequestDto** | body | [**UpdateMembersRequestDto**](../../models/update-members-request-dto.md) |  | [optional] |
+
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X PUT "https://yourportal.onlyoffice.com/api/2.0/people/delete" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({});
+
+const requestOptions = {
+  method: "PUT",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/people/delete", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.People;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new ProfilesApi(config);
+
+var body = new UpdateMembersRequestDto();
+
+var result = await api.RemoveUsersAsync(updateMembersRequestDto: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewUpdateMembersRequestDto()
+
+	result, _, err := client.PeopleProfilesAPI.
+		RemoveUsers(ctx).
+		UpdateMembersRequestDto(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.people.profiles_api import ProfilesApi
+from docspace_api_sdk.models import UpdateMembersRequestDto
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = ProfilesApi(api_client)
+
+    body = UpdateMembersRequestDto()
+
+    result = api.remove_users(update_members_request_dto=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.People.ProfilesApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        ProfilesApi api = new ProfilesApi(apiClient);
+
+        UpdateMembersRequestDto body = new UpdateMembersRequestDto();
+
+        EmployeeFullArrayWrapper result = api.removeUsers(body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.People.ProfilesApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.UpdateMembersRequestDto
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(ProfilesApi::class.java)
+
+    val body = UpdateMembersRequestDto()
+
+    val response = api.removeUsers(updateMembersRequestDto = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\People\ProfilesApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\UpdateMembersRequestDto;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new ProfilesApi(null, $config);
+
+$body = new UpdateMembersRequestDto();
+
+$result = $api->removeUsers(update_members_request_dto: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::People::ProfilesApi.new
+
+body = DocspaceApiSdk::UpdateMembersRequestDto.new
+
+result = api.remove_users(update_members_request_dto: body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = UpdateMembersRequestDto()
+
+let result = try await PeopleProfilesApi.removeUsers(
+    updateMembersRequestDto: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    Configuration,
+    PeopleProfilesApi,
+    UpdateMembersRequestDto,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new PeopleProfilesApi(config);
+
+    const body: UpdateMembersRequestDto = {};
+
+    const response = await api.removeUsers({ updateMembersRequestDto: body });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
 
 ## Responses
 

@@ -6,13 +6,288 @@
 
 Start the operations report
 
-Starts a job that builds the history of the wallet movements as an `xlsx` file. If the portal has no billing customer, the call returns 404. Requires a DocSpace admin. Other callers get 403. The call also returns 403 if the installation has no billing service. The call queues the job and returns it. The file is not ready when the response arrives. The body takes the filters of `GET api/2.0/portal/payment/customer/operations`. An empty body covers the time from the creation of the portal until now. If `serviceName` has a name that the installation does not sell, the call returns 404. The file marks the AI services paid with the portal's own provider keys, `ai-tools-byok` and `ai-search-byok`, as BYOK. Repeat `GET api/2.0/portal/payment/customer/operationsreport` until `isCompleted` is true. Then take the file from `resultFileUrl` or `resultFileId`. The portal saves the file in the My documents section of the caller. The file counts against the portal storage. Each user has one report of this kind at a time. While it runs, a repeated call returns the running job. After `isCompleted` becomes true, a repeated call starts a new job that builds a new file. To stop a running job, use `DELETE api/2.0/portal/payment/customer/operationsreport`. If the build fails, the job ends with `error` filled in.
+Starts a job that builds the history of the wallet movements as an `xlsx` file. If the portal has no billing customer, the call returns 404. Requires a DocSpace admin. Other callers get 403. The call also returns 403 if the installation has no billing service. The call queues the job and returns it. The file is not ready when the response arrives. The body takes the filters of `GET api/2.0/portal/payment/customer/operations`. An empty body covers the time from the creation of the portal until now. If `serviceName` has a name that the installation does not sell, the call returns 404. The file marks the AI services paid with the portal's own provider keys, `ai-tools-byok` and `ai-search-byok`, as BYOK. A file built with a name in `serviceName` has the debit columns and no credit columns. Top-ups and bonus credits are not movements of a service. To see them, build the file without `serviceName`. Repeat `GET api/2.0/portal/payment/customer/operationsreport` until `isCompleted` is true. Then take the file from `resultFileUrl` or `resultFileId`. The portal saves the file in the My documents section of the caller. The file counts against the portal storage. Each user has one report of this kind at a time. While it runs, a repeated call returns the running job. After `isCompleted` becomes true, a repeated call starts a new job that builds a new file. To stop a running job, use `DELETE api/2.0/portal/payment/customer/operationsreport`. If the build fails, the job ends with `error` filled in.
 
 ## Parameters
 
 |Name | In | Type | Description | Notes |
 |------------- | ------------- | ------------- | ------------- | -------------|
 | **CustomerOperationsReportRequestDto** | body | [**CustomerOperationsReportRequestDto**](../../models/customer-operations-report-request-dto.md) |  | [optional] |
+
+## Example
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="api-example" queryString>
+<TabItem value="curl" label="cURL">
+
+```bash
+curl -X POST "https://yourportal.onlyoffice.com/api/2.0/portal/payment/customer/operationsreport" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+</TabItem>
+<TabItem value="javascript" label="JavaScript">
+
+```javascript
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
+
+const raw = JSON.stringify({});
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://yourportal.onlyoffice.com/api/2.0/portal/payment/customer/operationsreport", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+using DocSpace.API.SDK.Api.Portal;
+using DocSpace.API.SDK.Client;
+using DocSpace.API.SDK.Model;
+
+var config = new Configuration
+{
+    BasePath = "https://yourportal.onlyoffice.com",
+    AccessToken = "YOUR_API_KEY"
+};
+
+var api = new PaymentApi(config);
+
+var body = new CustomerOperationsReportRequestDto();
+
+var result = await api.CreateCustomerOperationsReportAsync(customerOperationsReportRequestDto: body);
+Console.WriteLine(result);
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+
+	docspace_api_sdk "github.com/ONLYOFFICE/docspace-api-sdk-go/v4"
+)
+
+func main() {
+	cfg := docspace_api_sdk.NewConfiguration()
+	cfg.Servers = docspace_api_sdk.ServerConfigurations{
+		{URL: "https://yourportal.onlyoffice.com"},
+	}
+
+	client := docspace_api_sdk.NewAPIClient(cfg)
+	ctx := context.WithValue(context.Background(), docspace_api_sdk.ContextAccessToken, "YOUR_API_KEY")
+
+	body := docspace_api_sdk.NewCustomerOperationsReportRequestDto()
+
+	result, _, err := client.PortalPaymentAPI.
+		CreateCustomerOperationsReport(ctx).
+		CustomerOperationsReportRequestDto(*body).
+		Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	out, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(out))
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from docspace_api_sdk import ApiClient, Configuration
+from docspace_api_sdk.api.portal.payment_api import PaymentApi
+from docspace_api_sdk.models import CustomerOperationsReportRequestDto
+
+configuration = Configuration(
+    host="https://yourportal.onlyoffice.com",
+    access_token="YOUR_API_KEY",
+)
+
+with ApiClient(configuration) as api_client:
+    api = PaymentApi(api_client)
+
+    body = CustomerOperationsReportRequestDto()
+
+    result = api.create_customer_operations_report(customer_operations_report_request_dto=body)
+    print(result)
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.api.Portal.PaymentApi;
+import org.openapitools.client.auth.HttpBearerAuth;
+import org.openapitools.client.model.*;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ApiClient apiClient = Configuration.getDefaultApiClient();
+        apiClient.setBasePath("https://yourportal.onlyoffice.com");
+
+        HttpBearerAuth bearer = (HttpBearerAuth) apiClient.getAuthentication("Bearer");
+        bearer.setBearerToken("YOUR_API_KEY");
+
+        PaymentApi api = new PaymentApi(apiClient);
+
+        CustomerOperationsReportRequestDto body = new CustomerOperationsReportRequestDto();
+
+        DocumentBuilderTaskWrapper result = api.createCustomerOperationsReport(body);
+        System.out.println(result);
+    }
+}
+```
+
+</TabItem>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+import onlyoffice.docspace.api.sdk.apis.Portal.PaymentApi
+import onlyoffice.docspace.api.sdk.infrastructure.ApiClient
+import onlyoffice.docspace.api.sdk.models.CustomerOperationsReportRequestDto
+
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    val apiClient = ApiClient(
+        baseUrl = "https://yourportal.onlyoffice.com",
+        authName = "Bearer",
+        bearerToken = "YOUR_API_KEY"
+    )
+
+    val api = apiClient.createService(PaymentApi::class.java)
+
+    val body = CustomerOperationsReportRequestDto()
+
+    val response = api.createCustomerOperationsReport(customerOperationsReportRequestDto = body)
+    println(response.body())
+}
+```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use OpenAPI\Client\Api\Portal\PaymentApi;
+use OpenAPI\Client\Configuration;
+use OpenAPI\Client\Model\CustomerOperationsReportRequestDto;
+
+$config = Configuration::getDefaultConfiguration();
+$config->setHost("https://yourportal.onlyoffice.com");
+$config->setAccessToken("YOUR_API_KEY");
+
+$api = new PaymentApi(null, $config);
+
+$body = new CustomerOperationsReportRequestDto();
+
+$result = $api->createCustomerOperationsReport(customer_operations_report_request_dto: $body);
+print_r($result);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby">
+
+```ruby
+require 'docspace-api-sdk'
+
+DocspaceApiSdk.configure do |config|
+  config.scheme = 'https'
+  config.host = 'yourportal.onlyoffice.com'
+  config.access_token = 'YOUR_API_KEY'
+end
+
+api = DocspaceApiSdk::Portal::PaymentApi.new
+
+body = DocspaceApiSdk::CustomerOperationsReportRequestDto.new
+
+result = api.create_customer_operations_report(customer_operations_report_request_dto: body)
+p result
+```
+
+</TabItem>
+<TabItem value="swift" label="Swift">
+
+```swift
+import OpenAPIClient
+
+let config = OpenAPIClientAPIConfiguration(
+    basePath: "https://yourportal.onlyoffice.com",
+    customHeaders: ["Authorization": "Bearer YOUR_API_KEY"]
+)
+
+let body = CustomerOperationsReportRequestDto()
+
+let result = try await PortalPaymentApi.createCustomerOperationsReport(
+    customerOperationsReportRequestDto: body,
+    apiConfiguration: config
+)
+print(result)
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+import {
+    Configuration,
+    CustomerOperationsReportRequestDto,
+    PaymentApi,
+} from "@onlyoffice/docspace-api-sdk";
+
+async function main() {
+    const config = new Configuration({
+        basePath: "https://yourportal.onlyoffice.com",
+        accessToken: "YOUR_API_KEY",
+    });
+
+    const api = new PaymentApi(config);
+
+    const body: CustomerOperationsReportRequestDto = {};
+
+    const response = await api.createCustomerOperationsReport({
+        customerOperationsReportRequestDto: body,
+    });
+    console.log(response.data);
+}
+
+main();
+```
+
+</TabItem>
+</Tabs>
 
 ## Responses
 

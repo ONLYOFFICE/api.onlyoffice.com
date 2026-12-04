@@ -2,6 +2,7 @@
 
 Possible values:
 
+- `-19` - AdminYear (`AdminYear`)
 - `-18` - AISearch (`AISearch`)
 - `-16` - DocsCloudDevPack (`DocsCloudDevPack`)
 - `-15` - DocsCloud (`DocsCloud`)
