@@ -4,7 +4,7 @@ import { EditorPreview, type EditorPreviewRef } from "@site/src/components/Edito
 import { FILE_CONFIGS, SAMPLE_FILE_CONFIGS } from "../defaultScripts";
 
 export const PlaygroundPreview = () => {
-    const { theme, scriptValue, modeType, scriptType, editorType, documentServerUrl, documentServerSecret, templateUrl, hasInitialScript, fileType, dispatch } = usePlaygroundRootContext();
+    const { theme, scriptValue, modeType, scriptType, editorType, documentServerUrl, documentServerSecret, tokenServer, templateUrl, hasInitialScript, fileType, dispatch } = usePlaygroundRootContext();
 
     const editorRef = useRef<EditorPreviewRef>(null);
     const initialScriptExecutedRef = useRef(!hasInitialScript);
@@ -166,6 +166,7 @@ export const PlaygroundPreview = () => {
         ref={editorRef}
         documentServerUrl={documentServerUrl}
         documentServerSecret={documentServerSecret}
+        tokenServer={tokenServer}
         onReady={handleApiReady}
     />;
 }

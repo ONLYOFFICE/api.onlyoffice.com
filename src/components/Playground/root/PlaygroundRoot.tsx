@@ -46,8 +46,7 @@ export const PlaygroundRoot = ({
     const { colorMode, setColorMode } = useColorMode();
     const { siteConfig: { customFields } } = useDocusaurusContext();
 
-    const defaultDocumentServerUrl = documentServerUrlProp ?? (customFields.documentServer as string);
-    const defaultDocumentServerSecret = documentServerSecretProp ?? (customFields.documentServerSecret as string);
+    const defaultDocumentServerUrl = customFields.documentServer as string;
 
     const savedConfig = useMemo(() => loadServerConfig(), []);
 
@@ -59,8 +58,8 @@ export const PlaygroundRoot = ({
         isScriptModified: false,
         isEditorReady: false,
         fileType: fileTypeProp,
-        documentServerUrl: savedConfig?.url || defaultDocumentServerUrl,
-        documentServerSecret: savedConfig?.secret || defaultDocumentServerSecret,
+        documentServerUrl: documentServerUrlProp ?? savedConfig?.url ?? defaultDocumentServerUrl,
+        documentServerSecret: documentServerSecretProp ?? savedConfig?.secret ?? '',
     } satisfies PlaygroundState);
 
     useEffect(() => {
@@ -78,10 +77,11 @@ export const PlaygroundRoot = ({
         theme: colorMode,
         setTheme: setColorMode,
         defaultDocumentServerUrl,
-        defaultDocumentServerSecret,
+        // The token server signs only for the site's own Document Server.
+        tokenServer: state.documentServerUrl === defaultDocumentServerUrl ? customFields.tokenServer as string : undefined,
         templateUrl,
         hasInitialScript: !!initialScriptProp,
-    }), [state, colorMode, defaultDocumentServerUrl, defaultDocumentServerSecret, templateUrl, initialScriptProp]);
+    }), [state, colorMode, defaultDocumentServerUrl, customFields.tokenServer, templateUrl, initialScriptProp]);
 
     return <PlaygroundRootContext.Provider value={contextValue} {...props}/>;
 }

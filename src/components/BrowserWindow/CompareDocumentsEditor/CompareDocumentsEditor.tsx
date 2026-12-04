@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { useColorMode } from "@docusaurus/theme-common";
-import { createJWT, loadDocsApi } from "../OnlyofficeEditor";
+import { loadDocsApi } from "../OnlyofficeEditor";
+import { signToken } from "@site/src/utils/signToken";
 import styles from "./styles.module.css";
 
 const SAMPLES_URL = "https://static.onlyoffice.com/assets/docs/samples/";
@@ -48,7 +49,7 @@ const CompareDocumentsEditor: React.FC<CompareDocumentsEditorProps> = ({
   } = useDocusaurusContext();
   const { colorMode } = useColorMode();
   const documentServer = customFields.documentServer as string;
-  const documentServerSecret = customFields.documentServerSecret as string;
+  const tokenServer = customFields.tokenServer as string;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<CompareStatus>("loading");
@@ -68,13 +69,13 @@ const CompareDocumentsEditor: React.FC<CompareDocumentsEditorProps> = ({
         containerRef.current.replaceChildren(placeholder);
 
         const config = createViewerConfig(originalUrl, colorMode);
-        const token = await createJWT(config, documentServerSecret);
+        const token = await signToken(config, { tokenServer });
         if (cancelled) return;
         if (token) config.token = token;
         config.events = {
           onDocumentReady: async () => {
             const requested: Record<string, unknown> = { c: "compare", fileType: "docx", url: revisedUrl };
-            const requestedToken = await createJWT(requested, documentServerSecret);
+            const requestedToken = await signToken(requested, { tokenServer });
             if (cancelled) return;
             if (requestedToken) requested.token = requestedToken;
             editor.setRequestedDocument(requested);

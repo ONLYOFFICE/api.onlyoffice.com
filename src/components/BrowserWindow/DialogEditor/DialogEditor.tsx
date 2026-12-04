@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { useColorMode } from "@docusaurus/theme-common";
-import { createJWT, loadDocsApi } from "../OnlyofficeEditor";
+import { loadDocsApi } from "../OnlyofficeEditor";
+import { signToken } from "@site/src/utils/signToken";
 import styles from "./styles.module.css";
 
 const SAMPLES_URL = "https://static.onlyoffice.com/assets/docs/samples/";
@@ -96,7 +97,7 @@ const DialogEditor: React.FC = () => {
   } = useDocusaurusContext();
   const { colorMode } = useColorMode();
   const documentServer = customFields.documentServer as string;
-  const documentServerSecret = customFields.documentServerSecret as string;
+  const tokenServer = customFields.tokenServer as string;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -164,7 +165,7 @@ const DialogEditor: React.FC = () => {
           onError: () => setError(true),
           onRequestClose: closeDialog,
         });
-        const token = await createJWT(config, documentServerSecret);
+        const token = await signToken(config, { tokenServer });
         if (cancelled) return;
         if (token) config.token = token;
 
