@@ -46,7 +46,13 @@ No dependencies: Node.js 20+ built-ins only.
 ## AWS
 
 - Runtime `nodejs22.x`, handler `index.handler`, package `index.mjs` only.
-- Function URL, auth type `NONE`. Do **not** turn on CORS on the function URL: the handler
+- Function URL, auth type `AWS_IAM`, reachable only through the site distribution: its
+  origin access control (origin type `lambda`) signs every request, and the invoke
+  permissions name that distribution only. A direct call to the URL gets 403.
+- CloudFront signs a POST body only with its SHA-256 from the viewer, so the site sends
+  `x-amz-content-sha256` (the hex SHA-256 of the body, see `src/utils/signToken.ts`).
+  A client that leaves it out gets 403 from the function URL.
+- Do **not** turn on CORS on the function URL: the handler
   sends its own CORS headers, and duplicated headers make the browser reject the response.
 - CloudFront behaviour `/sign-token` on the site distribution, with the function URL as the
   origin: methods `GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE`, cache policy

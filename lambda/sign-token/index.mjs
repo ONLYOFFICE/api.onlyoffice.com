@@ -127,7 +127,8 @@ function respond(statusCode, body, origin) {
     if (origin) {
         headers['Access-Control-Allow-Origin'] = origin;
         headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
-        headers['Access-Control-Allow-Headers'] = 'Content-Type';
+        // x-amz-content-sha256: the body hash CloudFront needs to sign a POST to the function URL.
+        headers['Access-Control-Allow-Headers'] = 'Content-Type, x-amz-content-sha256';
         headers['Access-Control-Max-Age'] = '86400';
     }
     return { statusCode, headers, body: body === undefined ? '' : JSON.stringify(body) };
