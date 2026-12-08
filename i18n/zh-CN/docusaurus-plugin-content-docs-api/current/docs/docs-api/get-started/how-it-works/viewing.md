@@ -95,7 +95,7 @@ ONLYOFFICE 文档支持文本文档、电子表格、演示文稿和 PDF 的两�
 
 在以下情况下，仅使用通用查看器：
 
-- 在[嵌入式模式](../../usage-api/config/editor/embedded.md)下；
+- 在[嵌入式模式](../../usage-api/config/editor/embedded.md)下，该模式始终为只读；
 - 使用 [WOPI](../../using-wopi/overview.md) 时；
 - 打开 `.djvu`、`.ofd` 或 `.xps` 格式时。
 

@@ -58,9 +58,9 @@ The encrypted signature added to the **ONLYOFFICE Docs** config in the form of a
 
 The platform type used to access the document:
 
-- `desktop` - optimized to access the document from a desktop or laptop computer;
-- `mobile` - optimized to access the document from a tablet or a smartphone;
-- `embedded` - specifically formed to be easily embedded into a web page.
+- `desktop`: optimized to access the document from a desktop or laptop computer;
+- `mobile`: optimized to access the document from a tablet or a smartphone;
+- `embedded`: a lightweight view-only interface for embedding the document into a web page. See [Embedding](../../more-information/faq/embedding.md) for details.
 
 **Example**: `"mobile"`
 

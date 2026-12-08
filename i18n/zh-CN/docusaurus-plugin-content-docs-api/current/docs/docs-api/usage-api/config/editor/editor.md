@@ -200,6 +200,8 @@ editorConfig 部分定义了编辑器界面参数。
 
 编辑器打开模式。
 
+当 [`type`](../config.md#type) 设置为 `"embedded"` 时，此参数将被忽略，文档始终以查看模式打开（PDF 表单填写除外）。详细信息请参见[嵌入问题](../../../more-information/faq/embedding.md)。
+
 **示例**：`"view"`
 
 ## mergeFolderUrl
