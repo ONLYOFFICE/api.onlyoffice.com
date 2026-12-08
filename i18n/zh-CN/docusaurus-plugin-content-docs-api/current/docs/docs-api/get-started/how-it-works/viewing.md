@@ -6,7 +6,7 @@ sidebar_position: -8
 
 要以只读模式打开文档，请将 [`editorConfig.mode`](../../usage-api/config/editor/editor.md#mode) 设置为 `"view"`。用户可以阅读文档，但无法修改。
 
-## 实时查看器与通用查看器
+## 实时查看器与通用查看器 {#live-viewer-vs-common-viewer}
 
 ONLYOFFICE 文档支持文本文档、电子表格、演示文稿和 PDF 的两种查看模式：
 
