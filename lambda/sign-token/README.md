@@ -31,13 +31,16 @@ last, replacing any the client sent, so a client cannot choose its own. The site
 token, and the Document Server checks an editor token only when the document opens, so the
 short lifetime only limits how long a token can be replayed.
 
-No dependencies: Node.js 20+ built-ins only.
+No bundled dependencies: Node.js 20+ built-ins, plus `@aws-sdk/client-secrets-manager`, which
+the Lambda runtime ships and which is loaded only when `DOCUMENT_SERVER_SECRET_ID` is set.
 
 ## Environment
 
 | Variable | Default |
 | --- | --- |
-| `DOCUMENT_SERVER_SECRET` | required: the Document Server's `services.CoAuthoring.secret.browser` |
+| `DOCUMENT_SERVER_SECRET_ID` | in AWS: name of the Secrets Manager secret (plain SecretString) holding the Document Server's `services.CoAuthoring.secret.browser`; read at run time |
+| `SECRET_CACHE_SECONDS` | `300`: how long a value read from Secrets Manager is used before it is read again |
+| `DOCUMENT_SERVER_SECRET` | local runs only, used when `DOCUMENT_SERVER_SECRET_ID` is not set: the secret itself |
 | `ALLOWED_ORIGINS` | `https://api.onlyoffice.com,https://api.teamlab.info,https://api.onlyoffice.io,http://localhost:3000` |
 | `ALLOWED_FILE_HOSTS` | `static.onlyoffice.com,api.onlyoffice.com,api.teamlab.info,api.onlyoffice.io` |
 | `ALLOWED_CALLBACK_HOSTS` | `api.docs.onlyoffice.com,api.docs.teamlab.info` |
@@ -59,7 +62,11 @@ No dependencies: Node.js 20+ built-ins only.
   `CachingDisabled`, origin request policy `AllViewerExceptHostHeader`. The site calls
   `${siteUrl}/sign-token` unless `TOKEN_SERVER_URL` is set at build time.
 - Set reserved concurrency (for example 10) to cap cost if someone floods it.
-- Keep the secret in the Lambda environment or Secrets Manager, never in this repo.
+- The secret lives in Secrets Manager only. The function's role may `GetSecretValue` on that
+  one secret; the environment holds its name. Never put the value in the environment, the
+  Terraform state or this repo. A new value reaches running instances within
+  `SECRET_CACHE_SECONDS`, without a deploy; if Secrets Manager fails, the last value read
+  keeps being used.
 
 ## Deploy
 
@@ -68,8 +75,8 @@ the infra repo, under `lambda-test/api-site-sign-token/` and `lambda-prod/api-si
 (`tf-resources/` for Terraform, `src/` for the package), like `api-site-redirects`. After
 that, run the **Deploy Sign Token** workflow (`.github/workflows/deploy-sign-token.yaml`)
 for `testing` or `production`: it checks the handler, copies `index.mjs` into `src/`, runs
-`terraform apply`, and calls `GET /sign-token` on the site. It does not touch the
-environment, so the secret stays in AWS.
+`terraform apply`, and calls `GET /sign-token` on the site. It never sees the secret: the
+deploy key may not read it.
 
 Deploy it to a site mode before the site build that calls it, or the site's editors load
 without a token and the Document Server refuses them.
@@ -77,6 +84,6 @@ without a token and the Document Server refuses them.
 ## Local
 
 ```sh
-DOCUMENT_SERVER_SECRET=MYSECRET node lambda/sign-token/server.mjs   # port 3001, PORT to change
+DOCUMENT_SERVER_SECRET='<your local secret>' node lambda/sign-token/server.mjs   # port 3001, PORT to change
 TOKEN_SERVER_URL=http://localhost:3001 npm run start
 ```
