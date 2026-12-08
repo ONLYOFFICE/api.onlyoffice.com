@@ -40,7 +40,7 @@ export JWT_SECRET=secret
 export EXAMPLE_URL=http://example.com:8000
 ```
 
-On Windows, use `set NAME=value` in Command Prompt or `$env:NAME = "value"` in PowerShell instead of `export`.
+On Windows, use `set NAME=value` in Command Prompt instead of `export`.
 
 - `DOCUMENT_SERVER_PUBLIC_URL`: the address of the server with ONLYOFFICE Docs installed. Replace `documentserver` with its name or IP address. If the example has to reach ONLYOFFICE Docs at a different address than the browser does, also set `DOCUMENT_SERVER_PRIVATE_URL` to that address.
 - `STORAGE_PATH`: the folder where the example creates and stores files. The default is the `storage` folder inside the example directory. You can set an absolute path. The user running the example needs read and write permissions to this folder.
@@ -60,7 +60,7 @@ pip install .
 python manage.py runserver 0.0.0.0:8000
 ```
 
-On Windows, run `python -m venv .venv` and `.venv\Scripts\activate` in Command Prompt instead of the first two commands.
+On Windows, run `python -m venv .venv` and `.venv\Scripts\activate` instead of the first two commands, in the Command Prompt window from step 2.
 
 Open `http://localhost:8000` in your browser. You will see the example's start page, where you can upload a file or create a new document, spreadsheet, presentation, or PDF form.
 
