@@ -3,9 +3,10 @@ name: Deploy Sign Token
 run-name: "Deploy sign-token (site_mode: ${{ github.event.inputs.site_mode }})"
 
 # Deploys lambda/sign-token/index.mjs. The function, its Function URL, its
-# environment (DOCUMENT_SERVER_SECRET and the allow-lists) and the /sign-token
+# environment (DOCUMENT_SERVER_SECRET_ID, the name of the Secrets Manager secret
+# the function reads at run time, and the allow-lists) and the /sign-token
 # CloudFront behaviour are defined once in the infra repo; this workflow only
-# replaces the code. The Function URL does not change between deploys, so
+# replaces the code and never sees the secret. The Function URL does not change between deploys, so
 # CloudFront needs no update.
 
 on:

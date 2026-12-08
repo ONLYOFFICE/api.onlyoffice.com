@@ -22,9 +22,14 @@ const SECRET_ID = process.env.DOCUMENT_SERVER_SECRET_ID;
 // so a new value reaches running instances without a deploy.
 const SECRET_CACHE_MS = Number(process.env.SECRET_CACHE_SECONDS ?? 300) * 1000;
 
+// After a failed read, Secrets Manager is not asked again for this long, so an
+// outage or a missing permission costs one call per window, not one per request.
+const SECRET_RETRY_MS = Math.min(SECRET_CACHE_MS, 30 * 1000);
+
 let secretsManager;
 let cachedSecret = null;
 let pendingSecret = null;
+let retryAt = 0;
 
 async function readSecret() {
     // Imported on first use: the Lambda runtime ships the SDK, and local runs
@@ -37,25 +42,28 @@ async function readSecret() {
 }
 
 // Returns the secret, or null when it cannot be had. While Secrets Manager
-// fails, a value read earlier keeps being used.
+// fails, a value read earlier keeps being used, and it is asked again only
+// after SECRET_RETRY_MS. Concurrent callers share one read.
 export async function getSecret() {
     if (!SECRET_ID) return process.env.DOCUMENT_SERVER_SECRET || null;
-    if (cachedSecret && Date.now() < cachedSecret.expires) return cachedSecret.value;
+    const now = Date.now();
+    if (cachedSecret && now < cachedSecret.expires) return cachedSecret.value;
+    if (now < retryAt) return cachedSecret?.value ?? null;
 
     pendingSecret ??= readSecret()
         .then((value) => {
             cachedSecret = { value, expires: Date.now() + SECRET_CACHE_MS };
             return value;
         })
+        .catch((error) => {
+            console.error(`cannot read ${SECRET_ID}: ${error.name}: ${error.message}`);
+            retryAt = Date.now() + SECRET_RETRY_MS;
+            return cachedSecret?.value ?? null;
+        })
         .finally(() => {
             pendingSecret = null;
         });
-    try {
-        return await pendingSecret;
-    } catch (error) {
-        console.error(`cannot read ${SECRET_ID}: ${error.name}: ${error.message}`);
-        return cachedSecret?.value ?? null;
-    }
+    return pendingSecret;
 }
 
 const ALLOWED_ORIGINS = list(

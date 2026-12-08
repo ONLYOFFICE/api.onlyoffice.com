@@ -66,7 +66,9 @@ the Lambda runtime ships and which is loaded only when `DOCUMENT_SERVER_SECRET_I
   one secret; the environment holds its name. Never put the value in the environment, the
   Terraform state or this repo. A new value reaches running instances within
   `SECRET_CACHE_SECONDS`, without a deploy; if Secrets Manager fails, the last value read
-  keeps being used.
+  keeps being used and it is asked again after 30 seconds (or `SECRET_CACHE_SECONDS`, if
+  shorter), not on every request. The runtime ships `@aws-sdk/client-secrets-manager`
+  (Node.js 18 and later runtimes include the AWS SDK for JavaScript v3).
 
 ## Deploy
 
