@@ -14,8 +14,8 @@
 
 #### Document Builder
 
-* Changed the Python library install to use a virtual environment with pip, which current Ubuntu, Debian and Homebrew Python accept, and set the minimum to Python 3.10. On Debian and Ubuntu, the page now says to install `python3-venv` first, and on Windows, to run the commands in Command Prompt
-* Changed the JDK and GCC minimums to "X or later" and split the Linux GCC line by architecture
+* Changed the Python library install to use a virtual environment with pip, which current Ubuntu, Debian and Homebrew Python accept, and removed the 3.12 upper limit: the page now asks for Python 3.10 or later. On Debian and Ubuntu, the page now says to install `python3-venv` first, and on Windows, to run the commands in Command Prompt
+* Wrote the JDK and GCC minimums as "X or later" instead of "≥ X" and listed the Linux GCC versions by architecture
 
 #### ONLYOFFICE Apps
 
