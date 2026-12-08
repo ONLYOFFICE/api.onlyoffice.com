@@ -108,7 +108,9 @@ For Python, install the `document-builder` library in a virtual environment:
         ```
     </TabItem>
     <TabItem value="windows" label="Windows">
-        ```powershell
+        Run the commands in Command Prompt:
+
+        ```batch
         py -m venv .venv
         .venv\Scripts\activate
         pip install document-builder

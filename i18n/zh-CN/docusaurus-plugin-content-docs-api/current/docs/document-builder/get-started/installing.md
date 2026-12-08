@@ -108,7 +108,9 @@ Document Builder 包含在 [ONLYOFFICE 文档开发者版](https://www.onlyoffic
         ```
     </TabItem>
     <TabItem value="windows" label="Windows">
-        ```powershell
+        在命令提示符中运行以下命令：
+
+        ```batch
         py -m venv .venv
         .venv\Scripts\activate
         pip install document-builder

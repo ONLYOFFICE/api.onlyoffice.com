@@ -60,7 +60,7 @@ pip install .
 python manage.py runserver 0.0.0.0:8000
 ```
 
-在 Windows 上，请运行 `python -m venv .venv` 和 `.venv\Scripts\activate`，以代替前两条命令。
+在 Windows 上，请在命令提示符中运行 `python -m venv .venv` 和 `.venv\Scripts\activate`，以代替前两条命令。
 
 在浏览器中打开 `http://localhost:8000`。您将看到示例的起始页面，可以在其中上传文件，或者新建文档、电子表格、演示文稿或 PDF 表单。
 

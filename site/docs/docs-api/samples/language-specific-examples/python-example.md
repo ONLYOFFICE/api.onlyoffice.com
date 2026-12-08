@@ -60,7 +60,7 @@ pip install .
 python manage.py runserver 0.0.0.0:8000
 ```
 
-On Windows, run `python -m venv .venv` and `.venv\Scripts\activate` instead of the first two commands.
+On Windows, run `python -m venv .venv` and `.venv\Scripts\activate` in Command Prompt instead of the first two commands.
 
 Open `http://localhost:8000` in your browser. You will see the example's start page, where you can upload a file or create a new document, spreadsheet, presentation, or PDF form.
 
