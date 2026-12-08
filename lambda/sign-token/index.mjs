@@ -12,7 +12,59 @@ import { createHmac } from 'node:crypto';
 const list = (value, fallback) =>
     (value ?? fallback).split(',').map((item) => item.trim()).filter(Boolean);
 
-const SECRET = process.env.DOCUMENT_SERVER_SECRET;
+// In AWS the secret is read at run time from Secrets Manager: the environment
+// holds only its name (DOCUMENT_SERVER_SECRET_ID), so the value is never in the
+// function configuration or the Terraform state. DOCUMENT_SERVER_SECRET, the
+// value itself, is for local runs with server.mjs.
+const SECRET_ID = process.env.DOCUMENT_SERVER_SECRET_ID;
+
+// How long a value read from Secrets Manager is used before it is read again,
+// so a new value reaches running instances without a deploy.
+const SECRET_CACHE_MS = Number(process.env.SECRET_CACHE_SECONDS ?? 300) * 1000;
+
+// After a failed read, Secrets Manager is not asked again for this long, so an
+// outage or a missing permission costs one call per window, not one per request.
+const SECRET_RETRY_MS = Math.min(SECRET_CACHE_MS, 30 * 1000);
+
+let secretsManager;
+let cachedSecret = null;
+let pendingSecret = null;
+let retryAt = 0;
+
+async function readSecret() {
+    // Imported on first use: the Lambda runtime ships the SDK, and local runs
+    // without DOCUMENT_SERVER_SECRET_ID never load it.
+    const { SecretsManagerClient, GetSecretValueCommand } = await import('@aws-sdk/client-secrets-manager');
+    secretsManager ??= new SecretsManagerClient({});
+    const { SecretString } = await secretsManager.send(new GetSecretValueCommand({ SecretId: SECRET_ID }));
+    if (!SecretString) throw new Error('the secret has no SecretString');
+    return SecretString;
+}
+
+// Returns the secret, or null when it cannot be had. While Secrets Manager
+// fails, a value read earlier keeps being used, and it is asked again only
+// after SECRET_RETRY_MS. Concurrent callers share one read.
+export async function getSecret() {
+    if (!SECRET_ID) return process.env.DOCUMENT_SERVER_SECRET || null;
+    const now = Date.now();
+    if (cachedSecret && now < cachedSecret.expires) return cachedSecret.value;
+    if (now < retryAt) return cachedSecret?.value ?? null;
+
+    pendingSecret ??= readSecret()
+        .then((value) => {
+            cachedSecret = { value, expires: Date.now() + SECRET_CACHE_MS };
+            return value;
+        })
+        .catch((error) => {
+            console.error(`cannot read ${SECRET_ID}: ${error.name}: ${error.message}`);
+            retryAt = Date.now() + SECRET_RETRY_MS;
+            return cachedSecret?.value ?? null;
+        })
+        .finally(() => {
+            pendingSecret = null;
+        });
+    return pendingSecret;
+}
 
 const ALLOWED_ORIGINS = list(
     process.env.ALLOWED_ORIGINS,
@@ -144,11 +196,6 @@ export async function handler(event) {
     if (method !== 'POST') return respond(405, { error: 'method not allowed' }, origin);
     if (!origin) return respond(403, { error: 'origin not allowed' }, null);
 
-    if (!SECRET) {
-        console.error('DOCUMENT_SERVER_SECRET is not set');
-        return respond(500, { error: 'server is not configured' }, origin);
-    }
-
     const raw = event.isBase64Encoded
         ? Buffer.from(event.body ?? '', 'base64').toString('utf8')
         : (event.body ?? '');
@@ -165,8 +212,15 @@ export async function handler(event) {
     const error = validate(payload);
     if (error) return respond(400, { error }, origin);
 
+    // Read only for a payload it will sign, so refused requests cost no Secrets Manager call.
+    const secret = await getSecret();
+    if (!secret) {
+        console.error('the Document Server secret is not available: set DOCUMENT_SERVER_SECRET_ID or DOCUMENT_SERVER_SECRET');
+        return respond(500, { error: 'server is not configured' }, origin);
+    }
+
     // Set last, so they replace any iat or exp the client sent.
     const iat = Math.floor(Date.now() / 1000);
-    const token = sign({ ...payload, iat, exp: iat + TOKEN_TTL_SECONDS }, SECRET);
+    const token = sign({ ...payload, iat, exp: iat + TOKEN_TTL_SECONDS }, secret);
     return respond(200, { token }, origin);
 }

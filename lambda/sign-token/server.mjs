@@ -1,5 +1,5 @@
 // Runs the Lambda handler as a plain HTTP server for local development:
-//   DOCUMENT_SERVER_SECRET=MYSECRET node lambda/sign-token/server.mjs
+//   DOCUMENT_SERVER_SECRET='<your local secret>' node lambda/sign-token/server.mjs
 // then start the site with TOKEN_SERVER_URL=http://localhost:3001.
 
 import { createServer } from 'node:http';
