@@ -19,7 +19,9 @@
 
 #### ONLYOFFICE Apps
 
-* Updated the UI Kit reference: the Uploader examples and the agent skills page
+* Updated the UI Kit Agent skills page: the skill is now `apps-ui-kit` in the `onlyoffice-devtools` plugin, installed from the `ONLYOFFICE/agent-plugins` marketplace, with install steps for Codex and GitHub Copilot CLI
+* Moved the `llms.txt` links on the UI Kit API page from api.teamlab.info to api.onlyoffice.com, and changed how to get a page as Markdown: add `.md` to its URL
+* Updated the UI Kit screenshots, and pointed the templates link in the QuickActions example at templates.onlyoffice.com
 
 ### Fixes
 
