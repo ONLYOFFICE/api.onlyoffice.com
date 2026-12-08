@@ -4,6 +4,10 @@
 
 ### Improvements
 
+#### Docs API
+
+* Updated the Embedding FAQ: the embedded type is view-only and ignores `editorConfig.mode`, and a new example embeds an editor for editing with the desktop type
+
 #### Common
 
 * Sped up the S3 sync in the publish workflow with s5cmd
