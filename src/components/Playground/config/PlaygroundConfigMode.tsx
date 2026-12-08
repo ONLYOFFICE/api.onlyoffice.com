@@ -13,6 +13,7 @@ export function PlaygroundConfigMode() {
         theme,
         documentServerUrl,
         documentServerSecret,
+        tokenServer,
     } = usePlaygroundRootContext()
 
     const editorRef = useRef<EditorPreviewRef>(null);
@@ -65,6 +66,7 @@ export function PlaygroundConfigMode() {
                     ref={editorRef}
                     documentServerUrl={documentServerUrl}
                     documentServerSecret={documentServerSecret}
+                    tokenServer={tokenServer}
                     onReady={handlePreviewReady}
                 />
             }

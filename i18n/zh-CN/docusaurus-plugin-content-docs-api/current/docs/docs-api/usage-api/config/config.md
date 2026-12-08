@@ -60,7 +60,7 @@ config base 部分定义了初始化文档编辑器的顶级参数。
 
 - `desktop`：为从台式机或笔记本电脑访问文档而优化；
 - `mobile`：为从平板电脑或智能手机访问文档而优化；
-- `embedded`：为易于嵌入网页而特别设计。
+- `embedded`：用于将文档嵌入网页的轻量级只读界面。详细信息请参见[嵌入问题](../../more-information/faq/embedding.md)。
 
 **示例**：`"mobile"`
 

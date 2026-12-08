@@ -95,7 +95,7 @@ In the common viewer, the document is displayed as a static snapshot:
 
 Only the common viewer is used in the following cases:
 
-- in the [embedded mode](../../usage-api/config/editor/embedded.md);
+- in the [embedded mode](../../usage-api/config/editor/embedded.md), which is always view-only;
 - with [WOPI](../../using-wopi/overview.md);
 - when opening `.djvu`, `.ofd`, or `.xps` formats.
 

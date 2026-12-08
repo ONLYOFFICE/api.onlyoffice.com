@@ -3,7 +3,7 @@
 The embedded section defines the embedded mode parameters.
 
 :::note
-This section is for the `embedded` document type only. See the [config](../config.md#type) section to find out how to define the `embedded` document type.
+This section is for the `embedded` platform type only. See the [config](../config.md#type) section to find out how to define the `embedded` platform type.
 :::
 
 ## autostart

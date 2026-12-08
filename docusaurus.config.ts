@@ -72,7 +72,7 @@ const config: Config = {
 
   customFields: {
     documentServer: isProduction ? 'https://api.docs.onlyoffice.com/' : 'https://api.docs.teamlab.info/',
-    documentServerSecret: isProduction ? 'NsOb2yUBaI9yme0wbkGAapi' : 'MYSECRET',
+    tokenServer: process.env.TOKEN_SERVER_URL ?? `${siteUrl}/sign-token`,
   },
 
   future: {

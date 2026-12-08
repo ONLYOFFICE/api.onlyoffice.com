@@ -200,6 +200,8 @@ Starting from version 8.2, please use the [region](#region) parameter instead.
 
 The editor opening mode.
 
+When [`type`](../config.md#type) is set to `"embedded"`, this parameter is ignored and the document always opens for viewing, except for PDF form filling. See [Embedding](../../../more-information/faq/embedding.md) for details.
+
 **Example**: `"view"`
 
 ## mergeFolderUrl

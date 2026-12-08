@@ -8,24 +8,47 @@ sidebar_position: -9
 
 There are three main appearances of the editors, optimized for different use:
 
-- **desktop**, which is optimized for the display in desktop computer browsers;
-- **mobile**, which is optimized for the display in mobile device browsers;
-- **embedded**, which is optimized for the embedding the documents into a website page.
+- **desktop**, which is optimized for display in desktop computer browsers;
+- **mobile**, which is optimized for display in mobile device browsers;
+- **embedded**, which is optimized for embedding documents into a website page.
 
-You can embed the document with any appearance to your webpage, but it is more logical to use the specific **embedded** display type with only main controls for the editors displayed for the document within a website page.
+The appearance is set with the [`type`](../../usage-api/config/config.md#type) parameter. Any of them can be placed on a web page, so choose it by what the users do with the document: only read it, or also edit it.
 
-That is why the `type` should be set to **embedded** and the configuration file will look like this:
+### Embed a document for viewing
 
-  ``` ts
-  const config = {
+The **embedded** type opens a lightweight view-only page with only the main controls. Set the `type` to **embedded**:
+
+``` ts
+const config = {
+  // ...
+  type: "embedded",
+};
+
+const docEditor = new DocsAPI.DocEditor("placeholder", config);
+```
+
+The embedded type always opens the document for viewing: the [`editorConfig.mode`](../../usage-api/config/editor/editor.md#mode) parameter is ignored, and only the [common viewer](../../get-started/how-it-works/viewing.md#live-viewer-vs-common-viewer) is used. The only exception is a PDF file: if the [`document.permissions.fillForms`](../../usage-api/config/document/permissions.md#fillforms) permission is granted and `editorConfig.mode` is not `"view"`, the file opens for form filling.
+
+### Embed an editor for editing
+
+To let users edit the document inside your web page, keep the default `desktop` type (or use `mobile` for mobile browsers), set `editorConfig.mode` to `"edit"`, and fit the editor into its container with the `width` and `height` parameters:
+
+``` ts
+const config = {
+  // ...
+  type: "desktop",
+  width: "100%",
+  height: "600px",
+  editorConfig: {
     // ...
-    type: "embedded",
-  };
+    mode: "edit",
+  },
+};
 
-  const docEditor = new DocsAPI.DocEditor("placeholder", config);
-  ```
+const docEditor = new DocsAPI.DocEditor("placeholder", config);
+```
 
-Further information about the display type can be found [at this page](../../usage-api/config/config.md#type).
+To show the full editor interface in view-only mode instead, set `editorConfig.mode` to `"view"`. Unlike the embedded type, it supports the [live viewer](../../get-started/how-it-works/viewing.md).
 
 ## How to change the behavior of the buttons in the embedded mode?
 

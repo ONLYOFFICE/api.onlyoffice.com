@@ -22,7 +22,8 @@ export interface PlaygroundRootContext extends PlaygroundState {
     theme: 'light' | 'dark';
     setTheme: (theme: 'light' | 'dark') => void;
     defaultDocumentServerUrl: string;
-    defaultDocumentServerSecret: string;
+    /** Signs configs when no secret is set; undefined for a visitor's own Document Server. */
+    tokenServer: string | undefined;
     templateUrl: string | null | undefined;
     hasInitialScript: boolean;
 }

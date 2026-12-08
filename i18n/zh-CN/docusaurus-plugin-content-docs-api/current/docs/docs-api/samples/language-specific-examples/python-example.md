@@ -15,7 +15,7 @@ Python 集成示例是一个小型 Django 应用程序，它可以列出文件�
 ## 先决条件
 
 - **ONLYOFFICE 文档**：[自托管版](https://www.onlyoffice.com/zh/download?from=api#docs-developer)或[云版](https://www.onlyoffice.com/zh/signup?from=api)。
-- **Python**：3.11.4 或更高版本，请参阅[官方网站](https://www.python.org/downloads/)。
+- **Python**：3.11.4 或更高版本，请参阅[官方网站](https://www.python.org/downloads/)。在 Debian 和 Ubuntu 上，还需安装系统 Python 未包含的 `venv` 模块：`sudo apt install python3-venv`。
 - **libmagic**：`python-magic` 包需要此库，请参阅其[安装说明](https://github.com/ahupp/python-magic#installation)。
 - **Git**：请参阅[官方网站](https://git-scm.com/downloads)。
 
@@ -40,7 +40,7 @@ export JWT_SECRET=secret
 export EXAMPLE_URL=http://example.com:8000
 ```
 
-在 Windows 上，请在命令提示符中使用 `set NAME=value`，或在 PowerShell 中使用 `$env:NAME = "value"`，以代替 `export`。
+在 Windows 上，请在命令提示符中使用 `set NAME=value`，以代替 `export`。
 
 - `DOCUMENT_SERVER_PUBLIC_URL`：安装了 ONLYOFFICE 文档的服务器地址。请将 `documentserver` 替换为该服务器的名称或 IP 地址。如果示例访问 ONLYOFFICE 文档时使用的地址与浏览器不同，还需要将 `DOCUMENT_SERVER_PRIVATE_URL` 设置为该地址。
 - `STORAGE_PATH`：示例创建和存储文件的文件夹。默认为示例目录中的 `storage` 文件夹。您可以设置一个绝对路径。运行示例的用户需要对该文件夹具有读写权限。
@@ -60,7 +60,7 @@ pip install .
 python manage.py runserver 0.0.0.0:8000
 ```
 
-在 Windows 上，请运行 `python -m venv .venv` 和 `.venv\Scripts\activate`，以代替前两条命令。
+在 Windows 上，请在步骤 2 的命令提示符窗口中运行 `python -m venv .venv` 和 `.venv\Scripts\activate`，以代替前两条命令。
 
 在浏览器中打开 `http://localhost:8000`。您将看到示例的起始页面，可以在其中上传文件，或者新建文档、电子表格、演示文稿或 PDF 表单。
 

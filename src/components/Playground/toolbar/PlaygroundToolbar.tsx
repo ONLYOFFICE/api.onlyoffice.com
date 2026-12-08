@@ -14,7 +14,7 @@ const normalizeServerUrl = (url: string): string =>
     url.endsWith('/') ? url : `${url}/`;
 
 export const PlaygroundToolbar = () => {
-    const { editorType, modeType, scriptType, fileType, isScriptModified, theme, setTheme, dispatch, documentServerUrl, documentServerSecret, defaultDocumentServerUrl, defaultDocumentServerSecret } = usePlaygroundRootContext();
+    const { editorType, modeType, scriptType, fileType, isScriptModified, theme, setTheme, dispatch, documentServerUrl, documentServerSecret, defaultDocumentServerUrl } = usePlaygroundRootContext();
 
     const [dialogOpen, setDialogOpen] = useState(false);
     const [pendingEditorType, setPendingEditorType] = useState<EditorType | null>(null);
@@ -25,7 +25,7 @@ export const PlaygroundToolbar = () => {
     const [serverSecret, setServerSecret] = useState(documentServerSecret);
     const secretInputRef = useRef<HTMLInputElement>(null);
 
-    const isCustomServer = documentServerUrl !== defaultDocumentServerUrl || documentServerSecret !== defaultDocumentServerSecret;
+    const isCustomServer = documentServerUrl !== defaultDocumentServerUrl || !!documentServerSecret;
 
     const handleOpenSettings = useCallback(() => {
         setServerUrl(documentServerUrl);
@@ -36,22 +36,22 @@ export const PlaygroundToolbar = () => {
     const handleSaveSettings = useCallback(() => {
         const trimmedUrl = serverUrl.trim();
         const url = trimmedUrl ? normalizeServerUrl(trimmedUrl) : defaultDocumentServerUrl;
-        const secret = serverSecret.trim() || defaultDocumentServerSecret;
+        const secret = serverSecret.trim();
         dispatch({ type: 'SET_SERVER_CONFIG', payload: { documentServerUrl: url, documentServerSecret: secret } });
         try {
-            if (url !== defaultDocumentServerUrl || secret !== defaultDocumentServerSecret) {
+            if (url !== defaultDocumentServerUrl || secret) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({ url, secret }));
             } else {
                 localStorage.removeItem(STORAGE_KEY);
             }
         } catch {}
         setSettingsOpen(false);
-    }, [serverUrl, serverSecret, defaultDocumentServerUrl, defaultDocumentServerSecret, dispatch]);
+    }, [serverUrl, serverSecret, defaultDocumentServerUrl, dispatch]);
 
     const handleResetSettings = useCallback(() => {
         setServerUrl(defaultDocumentServerUrl);
-        setServerSecret(defaultDocumentServerSecret);
-    }, [defaultDocumentServerUrl, defaultDocumentServerSecret]);
+        setServerSecret('');
+    }, [defaultDocumentServerUrl]);
 
     const handleEditorTypeChange = useCallback((value: string) => {
         const newEditorType = value as EditorType;
@@ -308,7 +308,9 @@ export const PlaygroundToolbar = () => {
                     <div className={styles.DialogContent} style={{ maxWidth: 480 }} onKeyDown={(e) => { if (e.key === 'Escape') setSettingsOpen(false) }}>
                         <div className={styles.DialogTitle}>Document Server Settings</div>
                         <p className={styles.DialogDescription}>
-                            Connect to your own ONLYOFFICE Document Server to test the API with your instance.
+                            Connect to your own ONLYOFFICE Document Server to test the API with your instance
+                            and your own files. The secret stays in this browser and signs the editor config here.
+                            Leave both fields empty to use the default server.
                         </p>
                         <div className={styles.SettingsForm}>
                             <label className={styles.SettingsLabel}>
@@ -333,7 +335,9 @@ export const PlaygroundToolbar = () => {
                                     type="text"
                                     value={serverSecret}
                                     onChange={(e) => setServerSecret(e.target.value)}
-                                    placeholder={defaultDocumentServerSecret}
+                                    placeholder="Leave empty if JWT is disabled"
+                                    autoComplete="off"
+                                    spellCheck={false}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') handleSaveSettings()
                                     }}

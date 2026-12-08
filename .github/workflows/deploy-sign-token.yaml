@@ -1,0 +1,154 @@
+name: Deploy Sign Token
+
+run-name: "Deploy sign-token (site_mode: ${{ github.event.inputs.site_mode }})"
+
+# Deploys lambda/sign-token/index.mjs. The function, its Function URL, its
+# environment (DOCUMENT_SERVER_SECRET_ID, the name of the Secrets Manager secret
+# the function reads at run time, and the allow-lists) and the /sign-token
+# CloudFront behaviour are defined once in the infra repo; this workflow only
+# replaces the code and never sees the secret. The Function URL does not change between deploys, so
+# CloudFront needs no update.
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_mode:
+        description: Site mode
+        required: true
+        default: testing
+        type: choice
+        options:
+        - testing
+        - production
+
+concurrency:
+  group: terraform-api-site-${{ github.event.inputs.site_mode }}
+
+env:
+  AWS_REGION: us-east-1
+  mode: ${{ github.event.inputs.site_mode }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout api repo
+        uses: actions/checkout@v4
+
+      - name: Configure environment
+        run: |
+          if [ "${mode}" = "testing" ]; then
+            echo "LAMBDA_TF_DIR=infra/lambda-test/api-site-sign-token/tf-resources" >> "$GITHUB_ENV"
+            echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_TEST }}" >> "$GITHUB_ENV"
+            echo "AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_KEY_TEST }}" >> "$GITHUB_ENV"
+          elif [ "${mode}" = "production" ]; then
+            echo "LAMBDA_TF_DIR=infra/lambda-prod/api-site-sign-token/tf-resources" >> "$GITHUB_ENV"
+            echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_PROD }}" >> "$GITHUB_ENV"
+            echo "AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_KEY_PROD }}" >> "$GITHUB_ENV"
+          else
+            echo "Unknown site_mode: ${mode}" >&2
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the handler
+        working-directory: lambda/sign-token
+        run: |
+          node --check index.mjs
+          node --input-type=module - << 'EOF'
+          import { validate } from './index.mjs';
+
+          const doc = { url: 'https://static.onlyoffice.com/a.docx', key: 'k' };
+          const cases = [
+            ['editor config', { document: doc, documentType: 'word', editorConfig: { callbackUrl: '' }, width: '100%', height: '100%' }, true],
+            ['compare request', { c: 'compare', fileType: 'docx', url: 'https://static.onlyoffice.com/b.docx' }, true],
+            ['command service', { c: 'drop', key: 'k' }, false],
+            ['WOPI fields', { document: {}, fileInfo: {}, userAuth: {} }, false],
+            ['session token', { document: { key: 'k' }, editorConfig: { ds_sessionTimeConnect: 1 } }, false],
+            ['foreign file', { document: { url: 'https://example.com/a.docx' } }, false],
+          ];
+
+          let failed = 0;
+          for (const [name, payload, signed] of cases) {
+            const error = validate(payload);
+            if ((error === null) !== signed) {
+              console.error(`${name}: expected ${signed ? 'signed' : 'refused'}, got ${error ?? 'signed'}`);
+              failed++;
+            }
+          }
+          if (failed) process.exit(1);
+          console.log(`OK: ${cases.length} cases`);
+          EOF
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          github-api-url: https://api.github.com
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ secrets.INFRA_REPO_OWNER }}
+          repositories: ${{ secrets.INFRA_REPO_NAME }}
+
+      - name: Checkout infra repo
+        uses: actions/checkout@v4
+        with:
+          github-server-url: https://github.com
+          repository: ${{ secrets.INFRA_REPO_OWNER }}/${{ secrets.INFRA_REPO_NAME }}
+          token: ${{ steps.app-token.outputs.token }}
+          path: infra
+          sparse-checkout: |
+            lambda-test/api-site-sign-token
+            lambda-prod/api-site-sign-token
+
+      - name: Copy the handler into lambda package source
+        run: cp lambda/sign-token/index.mjs ${LAMBDA_TF_DIR}/../src/index.mjs
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy lambda
+        id: lambda
+        working-directory: ${{ env.LAMBDA_TF_DIR }}
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -input=false
+
+      - name: Check the deployed function
+        id: health
+        run: |
+          if [ "${mode}" = "testing" ]; then
+            URL=https://api.teamlab.info/sign-token
+          else
+            URL=https://api.onlyoffice.com/sign-token
+          fi
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors "$URL"
+
+      - name: Send alert message
+        if: always()
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          message: |
+            ${{ github.actor }} triggered sign-token deploy (${{ github.event.inputs.site_mode }}, branch ${{ github.ref_name }})
+
+            Repository: ${{ github.repository }}
+            Lambda apply: ${{ steps.lambda.outcome }}
+            Health check: ${{ steps.health.outcome }}
+
+            See commit changes: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+            See action run logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_number }}

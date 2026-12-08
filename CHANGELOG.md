@@ -1,5 +1,32 @@
 # Change log
 
+## 10.3.1
+
+### Improvements
+
+#### Docs API
+
+* Updated the Embedding FAQ: the embedded type is view-only and ignores `editorConfig.mode`, and a new example embeds an editor for editing with the desktop type
+
+#### Common
+
+* Sped up the S3 sync in the publish workflow with s5cmd
+
+#### Document Builder
+
+* Changed the Python library install to use a virtual environment with pip, which current Ubuntu, Debian and Homebrew Python accept, and removed the 3.12 upper limit: the page now asks for Python 3.10 or later. On Debian and Ubuntu, the page now says to install `python3-venv` first, and on Windows, to run the commands in Command Prompt
+* Wrote the JDK and GCC minimums as "X or later" instead of "≥ X" and listed the Linux GCC versions by architecture
+
+#### ONLYOFFICE Apps
+
+* Updated the UI Kit Agent skills page: the skill is now `apps-ui-kit` in the `onlyoffice-devtools` plugin, installed from the `ONLYOFFICE/agent-plugins` marketplace, with install steps for Codex and GitHub Copilot CLI
+* Moved the `llms.txt` links on the UI Kit API page from api.teamlab.info to api.onlyoffice.com, and changed how to get a page as Markdown: add `.md` to its URL
+* Updated the UI Kit screenshots, and pointed the templates link in the QuickActions example at templates.onlyoffice.com
+
+### Fixes
+
+* Fixed `generate-schema` failing with a type check error by pinning ts-json-schema-generator 2.9.0
+
 ## 10.3.0
 
 ### New features

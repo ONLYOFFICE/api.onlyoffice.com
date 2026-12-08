@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { signToken } from "@site/src/utils/signToken";
 import styles from './styles.module.css';
 
 export interface EditorPreviewRef {
@@ -7,7 +8,10 @@ export interface EditorPreviewRef {
 
 interface EditorPreviewProps {
     documentServerUrl: string;
+    /** The visitor's own secret: the config is signed in the browser. */
     documentServerSecret?: string;
+    /** Signs the config when there is no secret. */
+    tokenServer?: string;
     onReady?: () => void;
     ref?: Ref<EditorPreviewRef>;
 }
@@ -15,6 +19,7 @@ interface EditorPreviewProps {
 export const EditorPreview = ({
     documentServerUrl,
     documentServerSecret,
+    tokenServer,
     onReady,
     ref,
 }: EditorPreviewProps) => {
@@ -23,39 +28,6 @@ export const EditorPreview = ({
     const initializingRef = useRef(false);
     const onReadyRef = useRef(onReady);
     onReadyRef.current = onReady;
-
-    const createJWT = useCallback(
-        async (payload: object): Promise<string> => {
-            if (!documentServerSecret) return '';
-
-            const base64EncodeURL = (str: string): string =>
-                btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-
-            const encodedHeader = base64EncodeURL(JSON.stringify({ typ: 'JWT', alg: 'HS256' }));
-            const encodedPayload = base64EncodeURL(JSON.stringify(payload));
-
-            const encoder = new TextEncoder();
-            const algorithm = { name: 'HMAC', hash: 'SHA-256' };
-
-            const key = await crypto.subtle.importKey(
-                'raw',
-                encoder.encode(documentServerSecret),
-                algorithm,
-                false,
-                ['sign']
-            );
-
-            const signature = await crypto.subtle.sign(
-                algorithm.name,
-                key,
-                encoder.encode(`${encodedHeader}.${encodedPayload}`)
-            );
-
-            const hash = base64EncodeURL(String.fromCharCode(...new Uint8Array(signature)));
-            return `${encodedHeader}.${encodedPayload}.${hash}`;
-        },
-        [documentServerSecret]
-    );
 
     const destroyEditor = useCallback(() => {
         if (window.connector) {
@@ -91,9 +63,8 @@ export const EditorPreview = ({
                 const { events, ...cloneableConfig } = config;
                 const finalConfig = structuredClone(cloneableConfig);
 
-                if (documentServerSecret?.length) {
-                    finalConfig.token = await createJWT(finalConfig);
-                }
+                const token = await signToken(finalConfig, { secret: documentServerSecret, tokenServer });
+                if (token) finalConfig.token = token;
 
                 finalConfig.events = events;
 
@@ -117,7 +88,7 @@ export const EditorPreview = ({
                 initializingRef.current = false;
             }
         },
-        [createJWT, destroyEditor, documentServerSecret]
+        [destroyEditor, documentServerSecret, tokenServer]
     );
 
     useImperativeHandle(ref, () => ({ initEditor }), [initEditor]);
