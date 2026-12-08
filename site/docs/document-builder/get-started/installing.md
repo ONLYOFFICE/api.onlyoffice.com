@@ -22,6 +22,12 @@ Document Builder is included in [ONLYOFFICE Docs Developer](https://www.onlyoffi
 <Tabs>
     <TabItem value="python" label="Python">
         - [Python 3.10 or later](https://www.python.org/downloads/)
+
+        On Debian and Ubuntu, also install the `venv` module, which the system Python does not include:
+
+        ```bash
+        sudo apt install python3-venv
+        ```
     </TabItem>
     <TabItem value="c++" label="C++">
         - [Visual Studio](https://visualstudio.microsoft.com/vs/older-downloads/) for Windows

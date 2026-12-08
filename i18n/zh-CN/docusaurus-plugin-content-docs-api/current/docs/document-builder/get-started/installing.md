@@ -22,6 +22,12 @@ Document Builder 包含在 [ONLYOFFICE 文档开发者版](https://www.onlyoffic
 <Tabs>
     <TabItem value="python" label="Python">
         - [Python 3.10 或更高版本](https://www.python.org/downloads/)
+
+        在 Debian 和 Ubuntu 上，还需安装系统 Python 未包含的 `venv` 模块：
+
+        ```bash
+        sudo apt install python3-venv
+        ```
     </TabItem>
     <TabItem value="c++" label="C++">
         - 适用于 Windows 的 [Visual Studio](https://visualstudio.microsoft.com/vs/older-downloads/)
