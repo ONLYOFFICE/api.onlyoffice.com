@@ -451,7 +451,7 @@ const config: Config = {
       indexName: 'api-onlyoffice',
       contextualSearch: true,
 
-      askAi: 'SWpvi77fTWXN'
+      askAi: '32b7bad9-1d08-4403-b762-e98ac3b2874c'
     },
     languageTabs: [
       {
