@@ -60,7 +60,7 @@ To use the configuration file, open the [nuxeo.conf](https://doc.nuxeo.com/nxdoc
 onlyoffice.url=http://documentserver/
 ```
 
-where the **documentserver** is the name of the server with **ONLYOFFICE Docs** installed. The address must be accessible from both the user's browser and the Nuxeo server. The Nuxeo server address must also be accessible from **ONLYOFFICE Docs** for correct work. You can [register](https://www.onlyoffice.com/signup?from=api) a free ONLYOFFICE Cloud and use its public IP address or public DNS that can be found in the **Instances** section of the cloud console.
+where the **documentserver** is the name of the server with **ONLYOFFICE Docs** installed. The address must be accessible from both the user's browser and the Nuxeo server. The Nuxeo server address must also be accessible from **ONLYOFFICE Docs** for correct work. You can also [register](https://www.onlyoffice.com/signup?from=api) for ONLYOFFICE Docs Connect and use the ONLYOFFICE Docs address it provides.
 
 Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your own secret key on the **ONLYOFFICE Settings** page or by adding the **onlyoffice.security.key=yoursecret** line to the `nuxeo.conf` file. In the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), specify the same secret key and enable the validation.
 
