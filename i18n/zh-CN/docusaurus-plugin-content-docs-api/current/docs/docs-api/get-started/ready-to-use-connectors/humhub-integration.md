@@ -31,7 +31,7 @@ sidebar_custom_props:
 
 要配置该模块，请进入**管理->模块**。找到 ONLYOFFICE 模块并点击**配置**。
 
-从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 HumHub 配置页面指定您自己的 JWT **密钥**。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
+从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 HumHub 配置页面指定您自己的 JWT **密钥**。HumHub 1.18.7 和 1.19 要求密钥至少包含 32 个字符。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
 
 ## 工作原理
 
