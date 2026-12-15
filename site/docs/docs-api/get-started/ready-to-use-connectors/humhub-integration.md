@@ -13,9 +13,10 @@ The module is available in the official [HumHub Marketplace](https://marketplace
 
 ## Features
 
-- Currently, the following document formats can be opened and edited with this module: DOCX, XLSX, PPTX.
-- The following formats are available for viewing only: ODT, ODS, ODP, DOC, XLS, PPT, TXT, PDF.
-- The following formats can be converted into OOXML: ODT, ODS, ODP, DOC, XLS, PPT, TXT, CSV.
+- Currently, the following document formats can be opened and edited with this module: DOCM, DOCX, DOTM, DOTX, PDF, POTM, POTX, PPSM, PPSX, PPTM, PPTX, XLSB, XLSM, XLSX, XLTM, XLTX.
+- The following formats can also be edited if you select them in the module settings. Some data may be lost due to format restrictions: CSV, EPUB, FB2, HTML, MD, ODP, ODS, ODT, OTP, OTS, OTT, RTF, TSV, TXT, XLS.
+- The following formats are available for viewing only: DJVU, DOC, DOT, DPS, DPT, ET, ETT, FODP, FODS, FODT, HML, HTM, HWP, HWPX, KEY, MHT, MHTML, NUMBERS, ODG, OFD, OXPS, PAGES, POT, PPS, PPT, STW, SXC, SXI, SXW, VSDM, VSDX, VSSM, VSSX, VSTM, VSTX, WPS, WPT, XLT, XML, XPS.
+- The following formats can be converted into OOXML: DOC, DOT, DPS, DPT, EPUB, ET, ETT, FB2, FODP, FODS, FODT, HML, HTM, HTML, HWP, HWPX, KEY, MHT, MHTML, NUMBERS, ODG, ODP, ODS, ODT, OTP, OTS, OTT, PAGES, POT, PPS, PPT, RTF, STW, SXC, SXI, SXW, WPS, WPT, XLS, XLT, XML.
 - The module will create a new **Edit/View** menu option for Office documents. This allows multiple users to collaborate in real time and to save back those changes to HumHub.
 
 ## Installing ONLYOFFICE Docs
