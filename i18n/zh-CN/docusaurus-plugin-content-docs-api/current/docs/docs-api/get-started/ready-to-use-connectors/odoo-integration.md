@@ -9,13 +9,15 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 <YoutubeVideo videoId="wkLTlJpmLQg"/>
 
-该[应用程序](https://github.com/ONLYOFFICE/onlyoffice-odoo)允许用户在 [Odoo](https://www.odoo.com/) 的“文档”模块中，借助 ONLYOFFICE 文档进行办公文档的编辑与协作。
+该[应用程序](https://github.com/ONLYOFFICE/onlyoffice-odoo)允许用户在 [Odoo](https://www.odoo.com/) 中，借助 ONLYOFFICE 文档进行办公文档的编辑与协作。
 
 ## 功能特性
 
 - 目前，可使用此应用程序打开和编辑的文档格式有：DOCM、DOCX、DOTM、DOTX、PDF、POTM、POTX、PPSM、PPSX、PPTM、PPTX、XLSB、XLSM、XLSX、XLTM、XLTX。
 - 仅支持查看的文档格式如下：CSV、DJVU、DOC、DOT、DPS、DPT、EPUB、ET、ETT、FB2、FODP、FODS、FODT、HTM、HTML、HWP、HWPX、KEY、MD、MHT、MHTML、NUMBERS、ODG、ODP、ODS、ODT、OTP、OTS、OTT、OXPS、PAGES、POT、PPS、PPT、RTF、STW、SXC、SXI、SXW、TXT、VSDM、VSDX、VSSM、VSSX、VSTM、VSTX、WPS、WPT、XLS、XLT、XML、XPS。
-- 该应用程序会在文档库中为 Office 文档创建一个新的**在 ONLYOFFICE 中打开**菜单项。这使得多个用户能够实时协作，并将更改保存回 Odoo。
+- 主模块 **ONLYOFFICE**（*onlyoffice_odoo*）用于处理 Odoo 记录和消息中的附件，例如 CRM 和 Discuss 中的附件。
+- 如需处理**文档**应用（仅在 Odoo 企业版中提供）中的文件，请安装 **ONLYOFFICE Documents** 模块（*onlyoffice_odoo_documents*）。该模块依赖主模块。
+- 该应用程序会为 Office 文档创建一个新的**在 ONLYOFFICE 中打开**选项。这使得多个用户能够实时协作，并将更改保存回 Odoo。
 
 ## 安装 ONLYOFFICE 文档
 
