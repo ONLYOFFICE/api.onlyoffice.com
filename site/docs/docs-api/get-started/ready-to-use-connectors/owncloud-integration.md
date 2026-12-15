@@ -68,7 +68,7 @@ If the server with the ownCloud installed does not have the Internet access, or 
 
 ## Configuring ONLYOFFICE app for ownCloud
 
-In ownCloud, open the *\~/settings/admin?sectionid=additional#onlyoffice* page with administrative settings for **ONLYOFFICE** section. Enter the following address to connect ONLYOFFICE Docs:
+In ownCloud, open the *\~/settings/admin?sectionid=onlyoffice* page with administrative settings for **ONLYOFFICE** section. Enter the following address to connect ONLYOFFICE Docs:
 
 ```sh
 https://<documentserver>/

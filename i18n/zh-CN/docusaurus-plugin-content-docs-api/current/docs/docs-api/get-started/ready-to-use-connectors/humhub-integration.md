@@ -11,9 +11,10 @@ sidebar_custom_props:
 
 ## 功能特性
 
-- 目前，使用该模块可打开并编辑的文档格式有：DOCX、XLSX、PPTX。
-- 仅支持查看的文档格式如下：ODT、ODS、ODP、DOC、XLS、PPT、TXT、PDF。
-- 可转换为 OOXML 格式的文档如下：ODT、ODS、ODP、DOC、XLS、PPT、TXT、CSV。
+- 目前，使用该模块可打开并编辑的文档格式有：DOCM、DOCX、DOTM、DOTX、PDF、POTM、POTX、PPSM、PPSX、PPTM、PPTX、XLSB、XLSM、XLSX、XLTM、XLTX。
+- 在模块设置中选中以下格式后，也可以编辑这些格式。由于格式限制，可能会丢失部分数据：CSV、EPUB、FB2、HTML、MD、ODP、ODS、ODT、OTP、OTS、OTT、RTF、TSV、TXT、XLS。
+- 仅支持查看的文档格式如下：DJVU、DOC、DOT、DPS、DPT、ET、ETT、FODP、FODS、FODT、HML、HTM、HWP、HWPX、KEY、MHT、MHTML、NUMBERS、ODG、OFD、OXPS、PAGES、POT、PPS、PPT、STW、SXC、SXI、SXW、VSDM、VSDX、VSSM、VSSX、VSTM、VSTX、WPS、WPT、XLT、XML、XPS。
+- 可转换为 OOXML 格式的文档如下：DOC、DOT、DPS、DPT、EPUB、ET、ETT、FB2、FODP、FODS、FODT、HML、HTM、HTML、HWP、HWPX、KEY、MHT、MHTML、NUMBERS、ODG、ODP、ODS、ODT、OTP、OTS、OTT、PAGES、POT、PPS、PPT、RTF、STW、SXC、SXI、SXW、WPS、WPT、XLS、XLT、XML。
 - 该模块会为 Office 文档创建一个新的**编辑/查看**菜单项。这使得多个用户能够实时协作，并将更改保存回 HumHub。
 
 ## 安装 ONLYOFFICE 文档
@@ -30,7 +31,7 @@ sidebar_custom_props:
 
 要配置该模块，请进入**管理->模块**。找到 ONLYOFFICE 模块并点击**配置**。
 
-从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 HumHub 配置页面指定您自己的 JWT **密钥**。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
+从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 HumHub 配置页面指定您自己的 JWT **密钥**。HumHub 1.18.7 和 1.19 要求密钥至少包含 32 个字符。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
 
 ## 工作原理
 
