@@ -15,7 +15,7 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 - 目前，使用该应用可以打开和编辑以下文档格式：DOCM、DOCX、DOTM、DOTX、PDF、POTM、POTX、PPSM、PPSX、PPTM、PPTX、XLSB、XLSM、XLSX、XLTM、XLTX。
 - 以下格式仅支持查看：CSV、DJVU、DOC、DOT、DPS、DPT、EPUB、ET、ETT、FB2、FODP、FODS、FODT、HTM、HTML、HWP、HWPX、KEY、MD、MHT、MHTML、NUMBERS、ODG、ODP、ODS、ODT、OTP、OTS、OTT、OXPS、PAGES、POT、PPS、PPT、RTF、STW、SXC、SXI、SXW、TXT、VSDM、VSDX、VSSM、VSSX、VSTM、VSTX、WPS、WPT、XLS、XLT、XML、XPS。
-- 该应用将在**文档和媒体**部分为办公文档创建一个新的**在 ONLYOFFICE 中编辑**菜单选项。这使得多个用户能够实时协作，并将所做的更改保存回 Liferay 系统。
+- 该应用将在**文档和媒体**部分为办公文档创建一个新的**使用 ONLYOFFICE 编辑**菜单选项。这使得多个用户能够实时协作，并将所做的更改保存回 Liferay 系统。
 
 ## 安装 ONLYOFFICE 文档
 
@@ -41,7 +41,7 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 ONLYOFFICE 集成遵循[此处](../basic-concepts.md)记录的 API。
 
-1. 用户在 Liferay 中导航至**文档和媒体**部分，并选择在 **ONLYOFFICE 中编辑**操作。
+1. 用户在 Liferay 中导航至**文档和媒体**部分，并选择**使用 ONLYOFFICE 编辑**操作。
 
 2. Liferay 为 ONLYOFFICE 文档准备一个包含以下属性的 JSON 对象：
 
@@ -56,7 +56,7 @@ ONLYOFFICE 集成遵循[此处](../basic-concepts.md)记录的 API。
 
 5. ONLYOFFICE 文档向*callbackUrl*发送 POST 请求，通知 Liferay 有用户正在编辑文档。
 
-6. Liferay 锁定文档，但仍通过保留**在 ONLYOFFICE 中编辑**操作，允许具有写入权限的其他用户与 ONLYOFFICE 文档进行实时协作。
+6. Liferay 锁定文档，但仍通过保留**使用 ONLYOFFICE 编辑**操作，允许具有写入权限的其他用户与 ONLYOFFICE 文档进行实时协作。
 
 7. 当所有用户和客户端浏览器完成编辑后，他们关闭编辑窗口。
 
