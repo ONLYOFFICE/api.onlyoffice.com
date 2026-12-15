@@ -17,7 +17,7 @@ This [solution](https://github.com/ONLYOFFICE/onlyoffice-sharepoint) enables use
 
 - Currently, the following document formats can be edited: DOCX, XLSX, PPTX.
 - The following formats are available for viewing only: PDF, DJVU, TXT, CSV, ODT, ODS, ODP, DOC, XLS, PPT, PPS, EPUB, RTF, HTML, HTM, MHT, XPS.
-- The solution will create a new **Edit in ONLYOFFICE** menu option within the context menu of the file and the ribbon for Office documents. This allows multiple users to collaborate in real time and to save back those changes to SharePoint.
+- The solution will create a new **Open in ONLYOFFICE** menu option within the context menu of the file and the ribbon for Office documents. This allows multiple users to collaborate in real time and to save back those changes to SharePoint.
 
 ## Installing ONLYOFFICE Docs
 
@@ -107,7 +107,7 @@ There are two ways to compile ONLYOFFICE solution for SharePoint:
 
 The ONLYOFFICE integration follows the API documented [here](../basic-concepts.md).
 
-1. User navigates to a document within SharePoint and selects the **Edit in ONLYOFFICE** action on context menu or ribbon.
+1. User navigates to a document within SharePoint and selects the **Open in ONLYOFFICE** action on context menu or ribbon.
 
 2. SharePoint makes a request to the editor page (URL of the form: */\_layouts/15/Onlyoffice/editorPage.aspx?SPListItemId=\{ItemId\}\&SPListURLDir=\{ListUrlDir\}\&action=track*).
 
