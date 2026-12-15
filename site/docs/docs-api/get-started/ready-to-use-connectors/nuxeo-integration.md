@@ -15,9 +15,9 @@ This [package](https://github.com/ONLYOFFICE/onlyoffice-nuxeo) enables users to 
 
 ## Features
 
-- Currently, the following document formats can be edited: DOCM, DOCX, DOTM, DOTX, PDF, HTM, XML, XLSM, XLSX, XLTM, XLTX, POTM, POTX, PPSM, PPSX, PPTM, PPTX.
-- The following formats are available for viewing only: DJVU, DOC, DOT, EPUB, FB2, FODT, HTML, MHT, ODT, OTT, OXPS, RTF, TXT, XPS, CSV, FODS, ODS, OTS, XLS, XLT, FODP, ODP, OTP, POT, PPS, PPT.
-- The following formats are available for converting to Office Open XML formats: DOC, DOCM, DOT, DOTM, DOTX, EPUB, FB2, FODT, HTM, HTML, MHT, ODT, OTT, OXPS, PDF, RTF, XML, XPS, FODS, ODS, OTS, XLS, XLSM, XLT, XLTM, XLTX, FODP, ODP, OTP, POT, POTM, POTX, PPS, PPSM, PPSX, PPT, PPTM.
+- Currently, the following document formats can be edited: DOCM, DOCX, DOTM, DOTX, XLSB, XLSM, XLSX, XLTM, XLTX, POTM, POTX, PPSM, PPSX, PPTM, PPTX, PDF.
+- The following formats are available for viewing only: DOC, DOT, EPUB, FB2, FODT, GDOC, HML, HTM, HTML, HWP, HWPX, MD, MHT, MHTML, ODT, OTT, PAGES, RTF, STW, SXW, TXT, WPS, WPT, XML, CSV, ET, ETT, FODS, GSHEET, NUMBERS, ODS, OTS, SXC, TSV, XLS, XLT, DPS, DPT, FODP, GSLIDES, KEY, ODG, ODP, OTP, POT, PPS, PPT, SXI, DJVU, DOCXF, OFORM, OXPS, XPS, VSDM, VSDX, VSSM, VSSX, VSTM, VSTX.
+- The following formats are available for converting to Office Open XML formats: DOC, DOCM, DOT, DOTM, DOTX, EPUB, FB2, FODT, HML, HTM, HTML, HWP, HWPX, MD, MHT, MHTML, ODT, OTT, PAGES, RTF, STW, SXW, TXT, WPS, WPT, XML, CSV, ET, ETT, FODS, NUMBERS, ODS, OTS, SXC, TSV, XLS, XLSB, XLSM, XLT, XLTM, XLTX, DPS, DPT, FODP, KEY, ODG, ODP, OTP, POT, POTM, POTX, PPS, PPSM, PPSX, PPT, PPTM, SXI, DOCXF, OXPS, PDF, XPS.
 - The package allows multiple users to collaborate in real time and to save back those changes to Nuxeo.
 
 ## Installing ONLYOFFICE Docs
