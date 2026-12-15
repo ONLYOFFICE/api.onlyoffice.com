@@ -66,7 +66,7 @@ ownCloud 管理员可以从内置的应用市场安装集成应用程序。为�
 
 ## 配置 ownCloud ONLYOFFICE 集成应用程序 {#configuring-onlyoffice-app-for-owncloud}
 
-在 ownCloud 中，打开包含 **ONLYOFFICE** 部分管理设置的 *\~/settings/admin?sectionid=additional#onlyoffice* 页面。输入以下地址来连接 ONLYOFFICE 文档：
+在 ownCloud 中，打开包含 **ONLYOFFICE** 部分管理设置的 *\~/settings/admin?sectionid=onlyoffice* 页面。输入以下地址来连接 ONLYOFFICE 文档：
 
 ```sh
 https://<documentserver>/
