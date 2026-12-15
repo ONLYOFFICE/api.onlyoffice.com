@@ -13,8 +13,8 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 ## 功能特性
 
-- 目前，可编辑的文档格式有：DOCM、DOCX、DOTM、DOTX、HTM、XML、XLSM、XLSX、XLTM、XLTX、POTM、POTX、PPSM、PPSX、PPTM、PPTX。
-- 仅支持查看的文档格式如下：DJVU、DOC、DOT、EPUB、FB2、FODT、HTML、MHT、ODT、OTT、OXPS、PDF、RTF、TXT、XPS、CSV、FODS、ODS、OTS、XLS、XLT、FODP、ODP、OTP、POT、PPS、PPT。
+- 目前，可编辑的文档格式有：DOCM、DOCX、DOTM、DOTX、PDF、HTM、XML、XLSM、XLSX、XLTM、XLTX、POTM、POTX、PPSM、PPSX、PPTM、PPTX。
+- 仅支持查看的文档格式如下：DJVU、DOC、DOT、EPUB、FB2、FODT、HTML、MHT、ODT、OTT、OXPS、RTF、TXT、XPS、CSV、FODS、ODS、OTS、XLS、XLT、FODP、ODP、OTP、POT、PPS、PPT。
 - 以下格式可转换为 Office Open XML 格式：DOC、DOCM、DOT、DOTM、DOTX、EPUB、FB2、FODT、HTM、HTML、MHT、ODT、OTT、OXPS、PDF、RTF、XML、XPS、FODS、ODS、OTS、XLS、XLSM、XLT、XLTM、XLTX、FODP、ODP、OTP、POT、POTM、POTX、PPS、PPSM、PPSX、PPT、PPTM。
 - 该插件支持多个用户实时协作，并将更改保存回 Nuxeo。
 
@@ -30,9 +30,11 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 **方式一**：Nuxeo 应用市场（推荐）
 
-直接从 [Nuxeo 应用市场](https://connect.nuxeo.com/nuxeo/site/marketplace)安装。
+直接从 [Nuxeo 应用市场](https://connect.nuxeo.com/nuxeo/site/marketplace)安装。3.1.0 及更高版本适用于 Nuxeo 2025。对于 Nuxeo LTS 2021 和 LTS 2023，请使用方式二。
 
 **方式二**：[nuxeoctl](https://doc.nuxeo.com/nxdoc/installing-a-new-package-on-your-instance/)
+
+从 [GitHub 发布页面](https://github.com/ONLYOFFICE/onlyoffice-nuxeo/releases)下载插件包：Nuxeo 2025 使用 3.2.0 版本，Nuxeo LTS 2021 和 LTS 2023 使用 3.0.0 版本。然后进行安装：
 
 ```sh
 nuxeoctl mp-install /path/to/onlyoffice-nuxeo-package-x.x.zip
@@ -40,28 +42,46 @@ nuxeoctl mp-install /path/to/onlyoffice-nuxeo-package-x.x.zip
 
 ## 配置 Nuxeo ONLYOFFICE 集成插件
 
-打开 [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/)，输入安装了 ONLYOFFICE 文档的服务器名称：
+您可以在 Nuxeo 界面或 `nuxeo.conf` 文件中配置该插件。
+
+在 Nuxeo 界面中，进入**管理 -> ONLYOFFICE 设置**，并指定以下参数：
+
+- **文件编辑服务地址**。已安装的 ONLYOFFICE 文档的 URL。
+- **秘钥**。JWT 密钥。留空则禁用 JWT。
+- **授权标头**。JWT 标头名称。留空则使用默认的 **Authorization** 标头。
+- **用于服务器内部的 ONLYOFFICE Docs 的地址**。
+- **用于 ONLYOFFICE Docs 内部请求的服务器的地址**。
+
+如需使用配置文件，请打开 [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/)，输入安装了 ONLYOFFICE 文档的服务器名称：
 
 ``` ini
-onlyoffice.docserv.url=http://documentserver/
+onlyoffice.url=http://documentserver/
 ```
 
 其中，**documentserver** 是安装了 **ONLYOFFICE 文档**的服务器名称。该地址必须能被用户浏览器和 Nuxeo 服务器访问。Nuxeo 服务器地址也必须能被 **ONLYOFFICE 文档**访问，以确保正常工作。您可以[注册](https://www.onlyoffice.com/zh/signup?from=api)一个免费的 ONLYOFFICE 云，并使用其公共 IP 地址或公共 DNS，这些地址或 DNS 可以在云控制台的**实例**部分找到。
 
-从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在`nuxeo.conf`文件中添加 **onlyoffice.jwt.secret=yoursecret** 这一行来指定您自己的密钥。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
+从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 **ONLYOFFICE 设置**页面，或在 `nuxeo.conf` 文件中添加 **onlyoffice.security.key=yoursecret** 这一行，来指定您自己的密钥。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
+
+如需使用 **Authorization** 以外的 JWT 标头，请在 **ONLYOFFICE 设置**页面或 `nuxeo.conf` 文件的可选参数 **onlyoffice.security.header** 中指定其名称，并在 ONLYOFFICE 文档中设置相同的标头。
+
+:::note
+在该插件的 3.0.0 版本中，Nuxeo 会对默认的 **Authorization** 标头返回 401 错误。请在插件设置和 ONLYOFFICE 文档中指定自定义标头，例如 **AuthorizationJwt**。
+:::
 
 ## 编译 Nuxeo ONLYOFFICE 插件
 
 在 Ubuntu 系统上构建 Nuxeo 插件，必须执行以下步骤：
 
-1. 成功构建需要稳定的 Java 版本。如果未安装，可使用以下命令安装 **Open JDK 8**：
+1. 成功构建需要 Java 21。如果未安装，可使用以下命令安装 **OpenJDK 21**：
 
    ``` sh
    sudo apt-get update
-   sudo apt-get install openjdk-8-jdk
+   sudo apt-get install openjdk-21-jdk
    ```
 
-2. 安装最新版的 **Maven**。安装过程可参考[此处](https://maven.apache.org/install.html)。
+2. 安装 **Maven** 3.8.6 或更高版本。安装过程可参考[此处](https://maven.apache.org/install.html)。
+
+   部分 Nuxeo 构件需从 packages.nuxeo.com 的 `maven-private` 仓库下载，因此请将该仓库的 Nuxeo 凭据添加到 `~/.m2/settings.xml`。
 
 3. 下载 Nuxeo ONLYOFFICE 集成插件的源代码：
 

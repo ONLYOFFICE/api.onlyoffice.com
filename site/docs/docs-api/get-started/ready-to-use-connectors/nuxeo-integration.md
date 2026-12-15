@@ -15,8 +15,8 @@ This [package](https://github.com/ONLYOFFICE/onlyoffice-nuxeo) enables users to 
 
 ## Features
 
-- Currently, the following document formats can be edited: DOCM, DOCX, DOTM, DOTX, HTM, XML, XLSM, XLSX, XLTM, XLTX, POTM, POTX, PPSM, PPSX, PPTM, PPTX.
-- The following formats are available for viewing only: DJVU, DOC, DOT, EPUB, FB2, FODT, HTML, MHT, ODT, OTT, OXPS, PDF, RTF, TXT, XPS, CSV, FODS, ODS, OTS, XLS, XLT, FODP, ODP, OTP, POT, PPS, PPT.
+- Currently, the following document formats can be edited: DOCM, DOCX, DOTM, DOTX, PDF, HTM, XML, XLSM, XLSX, XLTM, XLTX, POTM, POTX, PPSM, PPSX, PPTM, PPTX.
+- The following formats are available for viewing only: DJVU, DOC, DOT, EPUB, FB2, FODT, HTML, MHT, ODT, OTT, OXPS, RTF, TXT, XPS, CSV, FODS, ODS, OTS, XLS, XLT, FODP, ODP, OTP, POT, PPS, PPT.
 - The following formats are available for converting to Office Open XML formats: DOC, DOCM, DOT, DOTM, DOTX, EPUB, FB2, FODT, HTM, HTML, MHT, ODT, OTT, OXPS, PDF, RTF, XML, XPS, FODS, ODS, OTS, XLS, XLSM, XLT, XLTM, XLTX, FODP, ODP, OTP, POT, POTM, POTX, PPS, PPSM, PPSX, PPT, PPTM.
 - The package allows multiple users to collaborate in real time and to save back those changes to Nuxeo.
 
@@ -32,9 +32,11 @@ You have two options:
 
 **Option 1**. Nuxeo Marketplace (recommended)
 
-Install directly from [Nuxeo Marketplace](https://connect.nuxeo.com/nuxeo/site/marketplace)
+Install directly from [Nuxeo Marketplace](https://connect.nuxeo.com/nuxeo/site/marketplace). Versions 3.1.0 and later are for Nuxeo 2025. For Nuxeo LTS 2021 and LTS 2023, use Option 2.
 
 **Option 2**. [nuxeoctl](https://doc.nuxeo.com/nxdoc/installing-a-new-package-on-your-instance/)
+
+Download the package from the [GitHub releases](https://github.com/ONLYOFFICE/onlyoffice-nuxeo/releases) page: version 3.2.0 for Nuxeo 2025, version 3.0.0 for Nuxeo LTS 2021 and LTS 2023. Then install it:
 
 ```sh
 nuxeoctl mp-install /path/to/onlyoffice-nuxeo-package-x.x.zip
@@ -42,28 +44,46 @@ nuxeoctl mp-install /path/to/onlyoffice-nuxeo-package-x.x.zip
 
 ## Configuring ONLYOFFICE addon package for Nuxeo
 
-Open the [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/) file and enter the name of the server with ONLYOFFICE Docs installed:
+You can configure the package in the Nuxeo interface or in the `nuxeo.conf` file.
+
+In the Nuxeo interface, go to **Administration -> ONLYOFFICE Settings** and specify the following parameters:
+
+- **Document Editing Service address**. The URL of the installed ONLYOFFICE Docs.
+- **Secret key**. The JWT secret key. Leave blank to disable JWT.
+- **Authorization header**. The JWT header name. Leave blank to use the default **Authorization** header.
+- **ONLYOFFICE Docs address for internal requests from the server**.
+- **Server address for internal requests from ONLYOFFICE Docs**.
+
+To use the configuration file, open the [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/) file and enter the name of the server with ONLYOFFICE Docs installed:
 
 ``` ini
-onlyoffice.docserv.url=http://documentserver/
+onlyoffice.url=http://documentserver/
 ```
 
 where the **documentserver** is the name of the server with **ONLYOFFICE Docs** installed. The address must be accessible from both the user's browser and the Nuxeo server. The Nuxeo server address must also be accessible from **ONLYOFFICE Docs** for correct work. You can [register](https://www.onlyoffice.com/signup?from=api) a free ONLYOFFICE Cloud and use its public IP address or public DNS that can be found in the **Instances** section of the cloud console.
 
-Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your own secret key by adding the **onlyoffice.jwt.secret=yoursecret** line to the `nuxeo.conf` file. In the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), specify the same secret key and enable the validation.
+Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your own secret key on the **ONLYOFFICE Settings** page or by adding the **onlyoffice.security.key=yoursecret** line to the `nuxeo.conf` file. In the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), specify the same secret key and enable the validation.
+
+To use a JWT header other than **Authorization**, specify its name on the **ONLYOFFICE Settings** page or in the optional **onlyoffice.security.header** parameter of the `nuxeo.conf` file, and set the same header in ONLYOFFICE Docs.
+
+:::note
+In version 3.0.0 of the package, Nuxeo responds to the default **Authorization** header with the 401 error. Specify a custom header, for example, **AuthorizationJwt**, in both the package settings and ONLYOFFICE Docs.
+:::
 
 ## Compiling ONLYOFFICE addon package for Nuxeo
 
 To build Nuxeo package, the following steps must be performed for Ubuntu:
 
-1. The stable Java version is necessary for the successful build. If you do not have it installed, use the following commands to install **Open JDK 8**:
+1. Java 21 is necessary for the successful build. If you do not have it installed, use the following commands to install **OpenJDK 21**:
 
    ``` sh
    sudo apt-get update
-   sudo apt-get install openjdk-8-jdk
+   sudo apt-get install openjdk-21-jdk
    ```
 
-2. Install the latest **Maven**. Installation process is described [here](https://maven.apache.org/install.html).
+2. Install **Maven** 3.8.6 or later. Installation process is described [here](https://maven.apache.org/install.html).
+
+   Some Nuxeo artifacts are downloaded from the `maven-private` repository at packages.nuxeo.com, so add your Nuxeo credentials for it to `~/.m2/settings.xml`.
 
 3. Download the ONLYOFFICE addon package for Nuxeo source code:
 
