@@ -2,13 +2,13 @@
 
 ONLYOFFICE 文档 API 的更改列表。
 
-## 版本 10.0.5
+## 版本 10.0.5 {#version-1005}
 
 - WOPI 发现中新增 [imagepreview](../using-wopi/wopi-discovery.md#imagepreview) 操作，用于将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。
 - 新增 [editorConfig.customization.symbols](../usage-api/config/editor/customization/customization-standard-branding.md#symbols) 参数，用于向**插入**选项卡上的**符号**菜单添加符号。
 - 为文档生成器 API 新增 [sign](../additional-api/document-builder-api.md#signing-the-output-pdf-file) 参数，用于使用服务器证书对输出的 PDF 文件签名。此前，服务器仅对从编辑器提交的表单签名。
 
-## 版本 10.0
+## 版本 10.0 {#version-100}
 
 ### 重大变更
 
@@ -37,7 +37,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 下载的文件现在会根据集成商发送的完整性响应头（例如 `Content-Digest`、`Repr-Digest`、`x-amz-checksum-*` 或 WOPI SHA256 哈希）进行校验。此功能由 `services.CoAuthoring.requestDefaults.checksumVerification` [服务器设置](../get-started/configuration/server-config/server-config.md#default-request)控制，默认为 `true`。
 - 传出请求默认的 `User-Agent` 请求头现在为 `DocumentServer`，不再是 `Node.js/6.13`。该值由 `services.CoAuthoring.requestDefaults.headers.User-Agent` [服务器设置](../get-started/configuration/server-config/server-config.md#default-request)指定。
 
-## 版本 9.4
+## 版本 9.4 {#version-94}
 
 - 新增[插件命令日志](../usage-api/automation-api/automation-api.md#command-logging)功能，用于在浏览器控制台中启用插件命令的调试输出。
 - 添加了 [editorConfig.plugins.disable](../usage-api/config/editor/plugins.md#disable) 参数，用于在加载时阻止指定插件。
@@ -46,7 +46,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 为 [onStartFilling](../usage-api/config/events.md#onstartfilling) 事件添加了 `roles` 参数，包含角色和用户信息。
 - 修复了 [destroyEditor](../usage-api/methods.md#destroyeditor) 方法中的内存泄漏问题，该问题导致无法完全释放内存。
 
-## 版本 9.1
+## 版本 9.1 {#version-91}
 
 - 如果文档无法在 WOPI 中被[锁定](../using-wopi/key-concepts.md#lock)，则文档将以查看器模式打开并显示错误消息。
 - 在 `CheckFileInfo` WOPI 操作中添加了 [UserCanOnlyComment](../using-wopi/wopi-rest-api/checkfileinfo.md#UserCanOnlyComment) 属性。
@@ -56,7 +56,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 新增从 [pptx](../additional-api/conversion-api/conversion-tables.md#presentation-file-formats) 格式到 `txt` 的转换。
 - 将 [editorConfig.customization.logo.image](../usage-api/config/editor/customization/customization-standard-branding.md#logoimage) 的尺寸要求更改为 300x20。
 
-## 版本 9.0
+## 版本 9.0 {#version-90}
 
 - 添加了 [editorConfig.customization.suggestFeature](../usage-api/config/editor/customization/customization-standard-branding.md#suggestfeature) 参数。
 - 更改了 [editorConfig.customization.macros](../usage-api/config/editor/customization/customization-standard-branding.md#macros)：在 9.0.3 版本中，此参数将完全禁用运行、添加和编辑宏（而不仅仅是自动启动）。
@@ -96,7 +96,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - [editorConfig.customization.layout.toolbar.insert](../usage-api/config/editor/customization/customization-white-label.md#layouttoolbarinsert) 参数现在可以用作带有 [file](../usage-api/config/editor/customization/customization-white-label.md#layouttoolbarinsertfile) 和 [field](../usage-api/config/editor/customization/customization-white-label.md#layouttoolbarinsertfield) 字段的对象。
 - [editorConfig.customization.layout.toolbar.layout](../usage-api/config/editor/customization/customization-white-label.md#layouttoolbarlayout) 参数现在可以用作带有 [pagecolor](../usage-api/config/editor/customization/customization-white-label.md#layouttoolbarlayoutpagecolor) 字段的对象。
 
-## 版本 8.2
+## 版本 8.2 {#version-82}
 
 - 参数 [editorConfig.customization.mobileForceView](../usage-api/config/editor/customization/customization-standard-branding.md#mobileforceview) 已弃用，请改用 [editorConfig.customization.mobile](../usage-api/config/editor/customization/customization-standard-branding.md#mobile) 参数。
 - 在 [WOPI conversion API](../using-wopi/conversion-api.md) 中新增 `Password` 和 `PasswordToOpen` 请求参数。
@@ -110,7 +110,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 在 `editorConfig.customization.logo` 参数中新增 [imageLight](../usage-api/config/editor/customization/customization-standard-branding.md#logoimagelight) 字段。
 - [editorConfig.customization.toolbarNoTabs](../usage-api/config/editor/customization/customization-standard-branding.md#toolbarnotabs) 字段已弃用，请改用 [editorConfig.customization.features.tabStyle](../usage-api/config/editor/customization/customization-standard-branding.md#featurestabstyle) 和 [editorConfig.customization.features.tabBackground](../usage-api/config/editor/customization/customization-standard-branding.md#featurestabbackground) 字段。
 
-## 版本 8.1
+## 版本 8.1 {#version-81}
 
 - 新增 [editorConfig.plugins.options](../usage-api/config/editor/plugins.md#options) 参数。
 - 新增支持将 `tif` / `tiff` 图像类型[插入](../usage-api/methods.md#insertimage)文件。
@@ -131,7 +131,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 向 WOPI 添加了 [Save Copy As](../using-wopi/wopi-rest-api/putrelativefile.md#save-copy-as) 功能。
 - 将 [editorConfig.customization.hideRightMenu](../usage-api/config/editor/customization/customization-standard-branding.md#hiderightmenu) 参数的默认值更改为 `true`。
 
-## 版本 8.0
+## 版本 8.0 {#version-80}
 
 - 添加了 [document.isForm](../usage-api/config/document/document.md#isform) 参数。
 - 在浏览器向服务器的请求中添加了 [WOPISrc](../using-wopi/key-concepts.md#wopisrc) 查询参数。
@@ -145,7 +145,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [editorConfig.customization.mobileForceView](../usage-api/config/editor/customization/customization-standard-branding.md#mobileforceview) 参数。
 - 将 `link` 字段添加到 `data` 对象，该对象发送到 [events.onRequestReferenceData](../usage-api/config/events.md#onrequestreferencedata) 事件。
 
-## 版本 7.5
+## 版本 7.5 {#version-75}
 
 - 为回调处理程序的 [forcesavetype](../usage-api/callback-handler.md#forcesavetype) 参数添加了类型 `3`。
 - 添加了 [editorConfig.customization.submitForm](../usage-api/config/editor/customization/customization-standard-branding.md#submitform) 参数。
@@ -160,14 +160,14 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [events.onRequestOpen](../usage-api/config/events.md#onrequestopen) 事件。
 - 添加了 [deleteForgotten](../additional-api/command-service/deleteforgotten.md)、 [getForgotten](../additional-api/command-service/getforgotten.md) 和 [getForgottenList](../additional-api/command-service/getforgottenlist.md) 命令。
 
-## 版本 7.4
+## 版本 7.4 {#version-74}
 
 - 在 WOPI discovery 中新增 [mobileView](../using-wopi/wopi-discovery.md#mobileView) 和 [mobileEdit](../using-wopi/wopi-discovery.md#mobileEdit) 操作。
 - 添加了打开 [dps、dpt、et、ett、mhtml、stw、sxc、sxi、sxw、wps、wpt](../usage-api/config/config.md#documenttype) 格式的功能。
 - 在 [setUsers](../usage-api/methods.md#setusers) 方法中添加了 `users.id` 字段。
 - 在 [setUsers](../usage-api/methods.md#setusers) 方法和 [events.onRequestUsers](../usage-api/config/events.md#onrequestusers) 事件中添加了 `c` 参数。
 
-## 版本 7.3
+## 版本 7.3 {#version-73}
 
 - 添加了 WOPI [转换 API](../using-wopi/conversion-api.md)。
 - 添加了 [setReferenceData](../usage-api/methods.md#setreferencedata) 方法。
@@ -178,7 +178,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 向 WOPI 发现添加了 [convert](../using-wopi/wopi-discovery.md#convert) 操作。
 - 添加了 [PutRelativeFile](../using-wopi/wopi-rest-api/putrelativefile.md) WOPI 操作。
 
-## 版本 7.2
+## 版本 7.2 {#version-72}
 
 - 添加了 [title](../usage-api/config/config.md#title) 参数。
 - 添加了 [editorConfig.customization.integrationMode](../usage-api/config/editor/customization/customization-standard-branding.md#integrationmode) 参数。
@@ -190,7 +190,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 将 [embedview](../using-wopi/wopi-discovery.md#embedview) 操作添加到 wopi 发现中。
 - [services.CoAuthoring.secret.browser.string](../additional-api/signature/signature.md#configuration-parameters) 参数已弃用，请改用 [services.CoAuthoring.secret.inbox.string](../additional-api/signature/signature.md#configuration-parameters) 参数。
 
-## 版本 7.1
+## 版本 7.1 {#version-71}
 
 - 用于启用[正文中令牌](../additional-api/signature/request/token-in-body.md)的 `services.CoAuthoring.token.inbox.inBody` 和 `services.CoAuthoring.token.outbox.inBody` 参数已经弃用。
 - 在 [PutFile](../using-wopi/wopi-rest-api/putfile.md) WOPI 操作中添加了 `X-LOOL-WOPI-IsModifiedByUser`、`X-LOOL-WOPI-IsAutosave` 和 `X-LOOL-WOPI-IsExitSave` 请求标头，以区分文档保存的类型。
@@ -207,7 +207,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了从 [djvu](../additional-api/conversion-api/conversion-tables.md#document-file-formats) 格式到 `pdf` 的转换。
 - 添加了对 [ppsm、ppsx](../additional-api/conversion-api/conversion-tables.md#presentation-file-formats) 格式的转换。
 
-## 版本 7.0
+## 版本 7.0 {#version-70}
 
 - 使用来自同一用户的最后一个标签的 [callbackUrl](../usage-api/callback-handler.md)。
 - 在 [editorConfig.customization.customer](../usage-api/config/editor/customization/customization-standard-branding.md#customer) 参数中添加了 `logoDark` 字段。
@@ -229,7 +229,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了查看电子表格文件的[文档历史记录](../get-started/how-it-works/document-history.md)的可能性。
 - 为 PostMessage WOPI 协议添加了 [UI\_InsertGraphic](../using-wopi/postmessage.md#UI_InsertGraphic) 消息。
 
-## 版本 6.4
+## 版本 6.4 {#version-64}
 
 - 增加了打开 [oxps](../usage-api/config/config.md#documenttype) 格式的功能。
 - 增加了对 [WOPI 协议](../using-wopi/overview.md)的支持。
@@ -244,7 +244,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [document.permissions.commentGroups](../usage-api/config/document/permissions.md#commentgroups) 字段。
 - 添加了 [events.onPluginsReady](../usage-api/config/events.md#onpluginsready) 事件。
 
-## 版本 6.3
+## 版本 6.3 {#version-63}
 
 - 添加了 [license](../additional-api/command-service/license.md) 命令。
 - 添加了 [editorConfig.customization.hideRulers](../usage-api/config/editor/customization/customization-standard-branding.md#hiderulers) 字段。
@@ -259,7 +259,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 移除了已弃用的 `document.info.author` 参数。
 - 移除了已弃用的 `document.info.created` 参数。
 
-## 版本 6.2
+## 版本 6.2 {#version-62}
 
 - 添加了一个新的 [actions.type](../usage-api/callback-handler.md#actions) 字段值（`actions.type = 2`）。
 - 添加了 `editorConfig.customization.trackChanges` 字段。
@@ -267,7 +267,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 根据 [forcesavetype](../usage-api/callback-handler.md) 选择 `status` `6` 的 `callbackUrl`。
 - 增加了打开 [fb2](../usage-api/config/config.md#documenttype) 格式的功能。
 
-## 版本 6.1
+## 版本 6.1 {#version-61}
 
 - [documentType](../usage-api/config/config.md#documenttype) 参数的 `text`、`spreadsheet` 和 `presentation` 值已弃用，请改用 `word`、`cell` 和 `slide` 值。
 - 将 `group` 字段添加到 [editorConfig.user](../usage-api/config/editor/editor.md#user)。
@@ -276,7 +276,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 移除了已弃用的 `document.permissions.changeHistory` 参数。
 - 移除了已弃用的 `document.permissions.rename` 参数。
 
-## 版本 6.0
+## 版本 6.0 {#version-60}
 
 - 在 [events.onRequestInsertImage](../usage-api/config/events.md#onrequestinsertimage) 事件中添加了插入类型。
 - 添加了 [editorConfig.templates](../usage-api/config/editor/editor.md#templates) 字段。
@@ -287,7 +287,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [document.permissions.copy](../usage-api/config/document/permissions.md#copy) 字段。
 - The `document.permissions.rename` 字段已弃用，请添加 [events.onRequestRename](../usage-api/config/events.md#onrequestrename) 字段。
 
-## 版本 5.5
+## 版本 5.5 {#version-55}
 
 - [转换服务](../additional-api/conversion-api/request.md)地址 `https://documentserver/ConvertService.ashx` 已替换为 `https://documentserver/converter`。
 - 添加了 [editorConfig.customization.spellcheck](../usage-api/config/editor/customization/customization-standard-branding.md#spellcheck) 字段。
@@ -307,7 +307,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - [status](../usage-api/callback-handler.md) 选择 `callbackUrl`>。
 - 添加了 [editorConfig.customization.compatibleFeatures](../usage-api/config/editor/customization/customization-standard-branding.md#compatiblefeatures) 字段。
 
-## 版本 5.4
+## 版本 5.4 {#version-54}
 
 - 添加了 [editorConfig.region](../usage-api/config/editor/editor.md#region) 字段。
 - `document.info.created` 字段已弃用，请改用 [document.info.uploaded](../usage-api/config/document/info.md#uploaded) 字段。
@@ -324,7 +324,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [setUsers](../usage-api/methods.md#setusers) 方法。
 - 添加了 [events.onRequestSendNotify](../usage-api/config/events.md#onrequestsendnotify) 事件。
 
-## 版本 5.3
+## 版本 5.3 {#version-53}
 
 - 添加了[转换](../additional-api/conversion-api/conversion-tables.md)到 OOXML（dotx、 xltx、potx）和 ODF（ott、ots、otp）模板的功能。
 - 添加了 `editorConfig.customization.reviewDisplay` 字段。
@@ -337,7 +337,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [setActionLink](../usage-api/methods.md#setactionlink) 方法。
 - 添加了 [events.onMakeActionLink](../usage-api/config/events.md#onmakeactionlink) 事件。
 
-## 版本 5.2
+## 版本 5.2 {#version-52}
 
 - 请求[正文](../additional-api/signature/request/token-in-body.md)参数中的令牌。
 - [document.permissions.comment](../usage-api/config/document/permissions.md#comment) 适用于所有类型的编辑器。
@@ -346,7 +346,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了使 [editorConfig.customization.logo](../usage-api/config/editor/customization/customization-standard-branding.md#logo) 不可点击的可能性。
 - 为转换的 [aspect](../additional-api/conversion-api/request.md#thumbnail.aspect) 字段添加值 `2`。
 
-## 版本 5.1
+## 版本 5.1 {#version-51}
 
 - 在 [downloadAs](../usage-api/methods.md#downloadas) 方法中添加了 `format` 参数。
 - 添加了 [document.permissions.modifyContentControl](../usage-api/config/document/permissions.md#modifycontentcontrol) 字段。
@@ -354,7 +354,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [events.onRequestClose](../usage-api/config/events.md#onrequestclose) 事件。
 - 添加了 [editorConfig.customization.goback.blank](../usage-api/config/editor/customization/customization-standard-branding.md#goback) 字段。
 
-## 版本 5.0
+## 版本 5.0 {#version-50}
 
 - 添加了 [document.permissions.modifyFilter](../usage-api/config/document/permissions.md#modifyfilter) 字段。
 - 添加了启用宏的文档、文档模板和平面文档[格式](../additional-api/conversion-api/conversion-tables.md)的转换。
@@ -364,7 +364,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [events.onWarning](../usage-api/config/events.md#onwarning) 事件。
 - 添加了[文档生成器服务](../additional-api/document-builder-api.md)。
 
-## 版本 4.4
+## 版本 4.4 {#version-44}
 
 - 更改了 [showMessage](../usage-api/methods.md#showmessage) 方法。
 - 添加了转换到 [odp](../additional-api/conversion-api/conversion-tables.md#presentation-file-formats) 格式的功能。
@@ -379,7 +379,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 添加了 [editorConfig.location](../usage-api/config/editor/editor.md#location) 字段。
 - 添加了 [editorConfig.embedded.autostart](../usage-api/config/editor/embedded.md#autostart) 字段。
 
-## 版本 4.3
+## 版本 4.3 {#version-43}
 
 - 添加了 [destroyEditor](../usage-api/methods.md#destroyeditor) 方法。
 - 从插件连接模式中删除了 `editorConfig.plugins.url` 方法。
@@ -389,7 +389,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 强制保存文件时，在回调处理程序请求中添加了 [forcesavetype](../usage-api/callback-handler.md#forcesavetype) 方法。
 - 为文档转换服务的添加了 [JSON 格式响应](../additional-api/conversion-api/response.md)。
 
-## 版本 4.2
+## 版本 4.2 {#version-42}
 
 - `firstname` 和 `lastname` 字段已弃用，请改用 [name](../usage-api/config/editor/editor.md#username) 字段。
 - 添加了在开源版本中为 [editorConfig.customization.chat](../usage-api/config/editor/customization/customization-standard-branding.md#chat) 和 [editorConfig.customization.comments](../usage-api/config/editor/customization/customization-standard-branding.md#comments) 指定值的可能性。
