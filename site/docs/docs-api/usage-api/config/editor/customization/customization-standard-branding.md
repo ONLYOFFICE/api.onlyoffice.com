@@ -962,6 +962,18 @@ Whether to display the **Suggest a Feature** menu button.
 
 **Example**: `true`
 
+## symbols
+
+**type**: `Array<number | string>`
+
+The symbols to add to the **Symbol** menu on the **Insert** tab of the document, spreadsheet, presentation, and PDF editors. A number is a Unicode code point, and a string adds its first character. Invalid values are ignored.
+
+The menu shows the recently used symbols first, then these symbols, and then the default ones. A symbol that is already in the menu is not added twice, and the menu shows up to 25 symbols. The other symbols are available in the **More symbols** dialog.
+
+This parameter is available starting from version 10.0.5.
+
+**Example**: `[8226, "€", 945]`
+
 ## toolbarHideFileName
 
 **type**: `boolean` | **default**: `false`
@@ -1148,6 +1160,7 @@ const config = {
         resultMessage: "Form submitted successfully",
       },
       suggestFeature: true,
+      symbols: [8226, "€", 945],
       toolbarHideFileName: false,
       uiTheme: "theme-dark",
       unit: "cm",
