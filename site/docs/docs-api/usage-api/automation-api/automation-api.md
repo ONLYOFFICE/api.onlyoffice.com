@@ -19,7 +19,7 @@ Explore interactive examples showing real-world use cases:
 | Use case | Description |
 | -------- | ----------- |
 | [Working with comments](../../samples/automation-api/working-with-comments.md) | Collect and display all document comments in a custom interface. Add, remove, and navigate between comments from your own UI. |
-| [Managing review changes](../../samples/automation-api/working-with-review-changes.md) | Control the review process externally — accept or reject tracked changes and navigate between revisions from a custom panel. |
+| [Managing review changes](../../samples/automation-api/working-with-review-changes.md) | Show the review changes and comments of a document in a custom panel, in document order, and accept, reject or resolve each of them from there. |
 | [Filling out forms](../../samples/automation-api/filling-out-the-form.md) | Auto-populate form fields with external data. Sync form values between your interface and the document in real-time. |
 | [Working with content controls](../../samples/automation-api/working-with-content-controls.md) | Add different types of content controls and inspect their properties from an external UI. |
 | [Working with watermark](../../samples/automation-api/working-with-watermark.md) | Change the watermark drawn over the document pages from a custom panel: text, color, opacity and angle. |
