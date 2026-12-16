@@ -5,7 +5,7 @@ Specifies the direction of the text flow for the current table cell.
 ## Syntax
 
 ```javascript
-expression.SetTextDirection(sType);
+expression.SetTextDirection(type);
 ```
 
 `expression` - A variable that represents an [ApiTableCell](../ApiTableCell.md) class.
@@ -14,11 +14,11 @@ expression.SetTextDirection(sType);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sType | Required | [TextFlowDirection](../../Enumeration/TextFlowDirection.md) |  | The type of the text flow direction. |
+| type | Required | [TextFlowDirection](../../Enumeration/TextFlowDirection.md) |  | The type of the text flow direction. |
 
 ## Returns
 
-This method doesn't return any data.
+boolean
 
 ## Example
 

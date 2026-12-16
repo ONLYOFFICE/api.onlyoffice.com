@@ -1,6 +1,6 @@
 # GetId
 
-Returns a unique ID for the current content control.
+Returns a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiInlineLvlSdt#GetInternalId](../../ApiInlineLvlSdt/Methods/GetInternalId.md) method.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-string
+number
 
 ## Example
 
@@ -33,7 +33,7 @@ let inlineLvlSdt = Api.CreateInlineLvlSdt();
 let run = Api.CreateRun();
 run.AddText("This is an inline text content control with an ID set to it.");
 inlineLvlSdt.AddElement(run, 0);
-inlineLvlSdt.SetId("4815162342");
+inlineLvlSdt.SetId(1234567890);
 paragraph.AddInlineLvlSdt(inlineLvlSdt);
 let contentControlId = inlineLvlSdt.GetId();
 paragraph = Api.CreateParagraph();

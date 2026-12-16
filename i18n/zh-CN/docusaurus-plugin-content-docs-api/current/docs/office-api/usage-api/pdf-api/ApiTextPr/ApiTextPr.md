@@ -17,6 +17,7 @@
 | [GetFontSize](./Methods/GetFontSize.md) | [hps](../Enumeration/hps.md) \| null \| undefined | 从当前文本属性获取字体大小。 |
 | [GetHighlight](./Methods/GetHighlight.md) | string \| null \| undefined | 从当前文本属性获取高亮属性。 |
 | [GetItalic](./Methods/GetItalic.md) | boolean \| null \| undefined | 从当前文本属性获取斜体属性。 |
+| [GetLanguage](./Methods/GetLanguage.md) | string \| null \| undefined | 从当前文本属性获取语言。 |
 | [GetOutLine](./Methods/GetOutLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) | 从当前文本属性获取文本轮廓。 |
 | [GetSmallCaps](./Methods/GetSmallCaps.md) | boolean \| null \| undefined | 返回具有当前文本属性的文本是否显示为比实际字体大小小两磅的大写字母。 |
 | [GetSpacing](./Methods/GetSpacing.md) | [twips](../Enumeration/twips.md) \| null \| undefined | 从当前文本属性获取文本间距，以磅的二十分之一为单位。 |

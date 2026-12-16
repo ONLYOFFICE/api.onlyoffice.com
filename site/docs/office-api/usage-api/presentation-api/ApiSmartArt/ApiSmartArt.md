@@ -14,13 +14,14 @@ The following table lists the available methods.
 | [Delete](./Methods/Delete.md) | boolean | Deletes the specified drawing object from the parent. |
 | [Fill](./Methods/Fill.md) | boolean | Sets the fill formatting properties to the current graphic object. |
 | [GetClassType](./Methods/GetClassType.md) | "smartArt" | Returns a type of the ApiSmartArt class. |
+| [GetContentFit](./Methods/GetContentFit.md) | [ContentFit](../Enumeration/ContentFit.md) \| null \| undefined | Measures whether the content of the current drawing fits: the shape text fits its text area and the drawing is within the slide. The drawing is not changed: the text is measured with the font scale saved in the shape, and autofit is not applied. |
 | [GetDescription](./Methods/GetDescription.md) | string \| null | Gets the description of the current drawing. |
 | [GetFill](./Methods/GetFill.md) | [ApiFill](../ApiFill/ApiFill.md) \| null | Gets the fill formatting properties from the current graphic object. |
 | [GetFlipH](./Methods/GetFlipH.md) | boolean \| null | Get horizontal flip of current drawing. |
 | [GetFlipV](./Methods/GetFlipV.md) | boolean \| null | Get vertical flip of current drawing. |
 | [GetHeight](./Methods/GetHeight.md) | [EMU](../Enumeration/EMU.md) | Returns the height of the current drawing. |
 | [GetHyperlink](./Methods/GetHyperlink.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md) \| null | Returns the hyperlink from the current drawing object (shape or image). |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current drawing object. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current drawing object. The internal ID is valid only for the current editing session: it stays the same while the presentation is open, but it is not saved to the file and can be different after the presentation is reopened. |
 | [GetLine](./Methods/GetLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) \| null | Gets the outline properties from the current graphic object. |
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | Returns whether the aspect ratio of the drawing is locked. |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | Returns the lock value for the specified lock type of the current drawing. |

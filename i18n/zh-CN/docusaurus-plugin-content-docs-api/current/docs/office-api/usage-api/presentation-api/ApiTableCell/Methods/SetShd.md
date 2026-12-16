@@ -25,7 +25,7 @@ expression.SetShd(shd);
 在演示文稿中为表格单元格应用背景颜色。
 
 ```javascript editor-pptx
-// How do I fill a table cell with a color in a presentation?
+// Use cell shading to highlight a table cell in a presentation.
 
 // Create a table and set a solid color background for a cell in a presentation.
 

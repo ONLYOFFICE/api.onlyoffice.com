@@ -14,7 +14,7 @@ expression.CreateDateForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [DateFormPr](../../Enumeration/DateFormPr.md) |  | Date form properties. |
+| formPr | Optional | [DateFormPr](../../Enumeration/DateFormPr.md) |  | Date form properties. |
 
 ## Returns
 

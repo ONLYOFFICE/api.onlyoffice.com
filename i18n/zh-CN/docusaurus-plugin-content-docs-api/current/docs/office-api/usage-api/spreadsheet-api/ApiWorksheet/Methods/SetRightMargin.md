@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.SetRightMargin(nPoints);
+expression.SetRightMargin(margin);
 ```
 
 `expression` - 表示 [ApiWorksheet](../ApiWorksheet.md) 类的变量。
@@ -14,7 +14,7 @@ expression.SetRightMargin(nPoints);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | 必需 | number |  | 以磅为单位的右边距大小。 |
+| margin | 必需 | number |  | 以毫米为单位的右边距大小。 |
 
 ## 返回值
 

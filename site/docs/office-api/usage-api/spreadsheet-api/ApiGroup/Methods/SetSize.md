@@ -7,7 +7,7 @@ Inherited from [ApiDrawing.SetSize](../../ApiDrawing/Methods/SetSize.md).
 ## Syntax
 
 ```javascript
-expression.SetSize(nWidth, nHeight);
+expression.SetSize(width, height);
 ```
 
 `expression` - A variable that represents an [ApiGroup](../ApiGroup.md) class.
@@ -16,8 +16,8 @@ expression.SetSize(nWidth, nHeight);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nWidth | Required | [EMU](../../Enumeration/EMU.md) |  | The object width measured in English measure units. |
-| nHeight | Required | [EMU](../../Enumeration/EMU.md) |  | The object height measured in English measure units. |
+| width | Required | [EMU](../../Enumeration/EMU.md) |  | The object width measured in English measure units. |
+| height | Required | [EMU](../../Enumeration/EMU.md) |  | The object height measured in English measure units. |
 
 ## Returns
 

@@ -17,7 +17,7 @@ expression.GetRange(Range1, Range2);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Range1 | 必需 | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | 当前工作表中的单元格范围。 |
-| Range2 | 必需 | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | 当前工作表中的单元格范围。 |
+| Range2 | 可选 | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | 当前工作表中的单元格范围。 |
 
 ## 返回值
 

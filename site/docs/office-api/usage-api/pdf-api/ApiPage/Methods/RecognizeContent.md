@@ -5,14 +5,16 @@ Recognizes content on the page and returns an array of recognized objects.
 ## Syntax
 
 ```javascript
-expression.RecognizeContent();
+expression.RecognizeContent(sMode);
 ```
 
 `expression` - A variable that represents an [ApiPage](../ApiPage.md) class.
 
 ## Parameters
 
-This method doesn't have any parameters.
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sMode | Optional | "block" \| "paragraph" | "block" | "block" puts every block of text (a column, a box) in one shape, "paragraph" puts every paragraph in a shape of its own. Since 10.0.5. |
 
 ## Returns
 

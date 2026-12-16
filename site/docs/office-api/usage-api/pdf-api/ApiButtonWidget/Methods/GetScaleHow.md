@@ -1,6 +1,6 @@
 # GetScaleHow
 
-Gets button widget scale when type
+Gets button widget scale how type
 
 ## Syntax
 

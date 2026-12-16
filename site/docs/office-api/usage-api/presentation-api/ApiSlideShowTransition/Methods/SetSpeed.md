@@ -40,7 +40,7 @@ const slide = presentation.GetSlideByIndex(0);
 
 const transition = Api.CreateSlideShowTransition();
 transition.SetEntryEffect('effectWipeLeft');
-transition.SetSpeed('slow');
+transition.SetSpeed('fast');
 
 slide.SetSlideShowTransition(transition);
 
@@ -52,6 +52,6 @@ const shape = Api.CreateShape(
 );
 const content = shape.GetContent();
 const paragraph = content.GetElement(0);
-paragraph.AddText('Transition Speed is "slow" which is 1 second by default.');
+paragraph.AddText('Transition speed is "fast".');
 slide.AddObject(shape);
 ```

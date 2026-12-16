@@ -22,9 +22,10 @@ The following table lists the available methods.
 | [GetOption](./Methods/GetOption.md) | [ListOption](../Enumeration/ListOption.md) | Gets option from list options. |
 | [GetOptions](./Methods/GetOptions.md) | [ListOption](../Enumeration/ListOption.md)[] | Gets all options from list options. |
 | [GetPartialName](./Methods/GetPartialName.md) | string | Gets field partial name. |
-| [GetPlaceholder](./Methods/GetPlaceholder.md) | string | Gets text field placeholder. |
-| [GetRegularExp](./Methods/GetRegularExp.md) | boolean | Gets text widget regular validate expression. |
-| [GetTooltip](./Methods/GetTooltip.md) | boolean | Gets field tooltip |
+| [GetPlaceholder](./Methods/GetPlaceholder.md) | string | Gets combobox field placeholder. |
+| [GetRegularExp](./Methods/GetRegularExp.md) | string \| null \| undefined | Gets regular expression validate string of field. |
+| [GetRole](./Methods/GetRole.md) | string | Returns the role of the current field. If the field isn't attached to any role explicitly, the default role name is returned. |
+| [GetTooltip](./Methods/GetTooltip.md) | string \| null \| undefined | Gets field tooltip |
 | [GetValue](./Methods/GetValue.md) | string \| string[] | Gets field value |
 | [GetValueIndexes](./Methods/GetValueIndexes.md) | number[] | Gets selected value indexes. |
 | [IsCommitOnSelChange](./Methods/IsCommitOnSelChange.md) | boolean | Checks if field can commit on selection change. |
@@ -41,10 +42,11 @@ The following table lists the available methods.
 | [SetNumberFormat](./Methods/SetNumberFormat.md) | boolean | Sets number format for field. |
 | [SetPartialName](./Methods/SetPartialName.md) | boolean | Sets new field partial name. |
 | [SetPercentageFormat](./Methods/SetPercentageFormat.md) | boolean | Sets percentage format for field. |
-| [SetPlaceholder](./Methods/SetPlaceholder.md) | boolean | Sets text field placeholder. |
+| [SetPlaceholder](./Methods/SetPlaceholder.md) | boolean | Sets combobox field placeholder. |
 | [SetReadOnly](./Methods/SetReadOnly.md) | boolean | Sets field read only |
 | [SetRegularExp](./Methods/SetRegularExp.md) | boolean | Sets regular expression validate string for field. |
 | [SetRequired](./Methods/SetRequired.md) | boolean | Sets field required |
+| [SetRole](./Methods/SetRole.md) | boolean | Sets the role to the current field. The role must be added to the document beforehand with the [ApiFormRoles#Add](../ApiFormRoles/Methods/Add.md) method. |
 | [SetSpecialFormat](./Methods/SetSpecialFormat.md) | boolean | Sets special format for field. |
 | [SetTimeFormat](./Methods/SetTimeFormat.md) | boolean | Sets time format for field. |
 | [SetTooltip](./Methods/SetTooltip.md) | boolean | Sets field tooltip |

@@ -1,20 +1,18 @@
 # GetPageFields
 
-Returns a collection that represents either a single pivot table page field or a collection of all visible page fields.
+Returns all the fields that are currently displayed as page fields in the pivot table.
 
 ## Syntax
 
 ```javascript
-expression.GetPageFields(field);
+expression.GetPageFields();
 ```
 
 `expression` - A variable that represents an [ApiPivotTable](../ApiPivotTable.md) class.
 
 ## Parameters
 
-| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| field | Required | number \| string \| undefined |  | The name or index of the field to be returned. |
+This method doesn't have any parameters.
 
 ## Returns
 

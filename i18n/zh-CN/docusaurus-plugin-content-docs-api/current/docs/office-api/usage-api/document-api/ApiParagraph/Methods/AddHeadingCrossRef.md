@@ -9,7 +9,7 @@
 ## 语法
 
 ```javascript
-expression.AddHeadingCrossRef(sRefType, oParaTo, bLink, bAboveBelow);
+expression.AddHeadingCrossRef(sRefTo, oParaTo, bLink, bAboveBelow);
 ```
 
 `expression` - 表示 [ApiParagraph](../ApiParagraph.md) 类的变量。
@@ -18,10 +18,10 @@ expression.AddHeadingCrossRef(sRefType, oParaTo, bLink, bAboveBelow);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sRefType | 必需 | [headingRefTo](../../Enumeration/headingRefTo.md) |  | 要插入的标题引用的文本或数值。 |
+| sRefTo | 必需 | [headingRefTo](../../Enumeration/headingRefTo.md) |  | 要插入的标题引用的文本或数值。 |
 | oParaTo | 必需 | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | 要引用的标题段落（必须在文档中）。 |
 | bLink | 可选 | boolean | true | 指定引用是否作为超链接插入。 |
-| bAboveBelow | 可选 | boolean | false | 指定是否应包含表示引用位置的“上方/下方”字样（不与 “text” 和 “aboveBelow” sRefType 一起使用）。 |
+| bAboveBelow | 可选 | boolean | false | 指定是否应包含表示引用位置的上方/下方字词（不与 "text" 和 "aboveBelow" sRefTo 一起使用）。 |
 
 ## 返回值
 

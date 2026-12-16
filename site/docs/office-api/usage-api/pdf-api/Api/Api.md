@@ -48,11 +48,11 @@ The following table lists the available methods.
 | [CreateRadialGradientFill](./Methods/CreateRadialGradientFill.md) | [ApiFill](../ApiFill/ApiFill.md) | Creates a radial gradient fill to apply to the object using the selected radial gradient as the object background. |
 | [CreateRadiobuttonField](./Methods/CreateRadiobuttonField.md) | [ApiRadiobuttonField](../ApiRadiobuttonField/ApiRadiobuttonField.md) | Creates a radiobutton field. |
 | [CreateRedactAnnot](./Methods/CreateRedactAnnot.md) | [ApiRedactAnnotation](../ApiRedactAnnotation/ApiRedactAnnotation.md) | Creates redact annotation. |
-| [CreateResetFormsAction](./Methods/CreateResetFormsAction.md) | [ApiHideShowFormsAction](../ApiHideShowFormsAction/ApiHideShowFormsAction.md) | Creates a reset forms action. |
-| [CreateRichParaPr](./Methods/CreateRichParaPr.md) | [ApiParaPr](../ApiParaPr/ApiParaPr.md) | Creates the empty rich paragraph properties. |
+| [CreateResetFormsAction](./Methods/CreateResetFormsAction.md) | [ApiResetFormsAction](../ApiResetFormsAction/ApiResetFormsAction.md) | Creates a reset forms action. |
+| [CreateRichParaPr](./Methods/CreateRichParaPr.md) | [ApiRichParaPr](../ApiRichParaPr/ApiRichParaPr.md) | Creates the empty rich paragraph properties. |
 | [CreateRichParagraph](./Methods/CreateRichParagraph.md) | [ApiRichParagraph](../ApiRichParagraph/ApiRichParagraph.md) | Creates a new rich paragraph. |
 | [CreateRichRun](./Methods/CreateRichRun.md) | [ApiRichRun](../ApiRichRun/ApiRichRun.md) | Creates a new rich run. |
-| [CreateRichTextPr](./Methods/CreateRichTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Creates the empty rich text properties. |
+| [CreateRichTextPr](./Methods/CreateRichTextPr.md) | [ApiRichTextPr](../ApiRichTextPr/ApiRichTextPr.md) | Creates the empty rich text properties. |
 | [CreateRun](./Methods/CreateRun.md) | [ApiRun](../ApiRun/ApiRun.md) | Creates a new smaller text block to be inserted to the current paragraph or table. |
 | [CreateSchemeColor](./Methods/CreateSchemeColor.md) | [ApiSchemeColor](../ApiSchemeColor/ApiSchemeColor.md) | Creates a complex color scheme selecting from one of the available schemes. |
 | [CreateShadow](./Methods/CreateShadow.md) | [ApiShadow](../ApiShadow/ApiShadow.md) | Creates a shadow which can be applied to a graphic object. |
@@ -73,8 +73,8 @@ The following table lists the available methods.
 | [CreateUriAction](./Methods/CreateUriAction.md) | [ApiUriAction](../ApiUriAction/ApiUriAction.md) | Creates an URI action. |
 | [EmusToMillimeters](./Methods/EmusToMillimeters.md) | [mm](../Enumeration/mm.md) | Converts English Metric Units (EMUs) to millimeters. |
 | [EmusToPoints](./Methods/EmusToPoints.md) | number | Converts EMUs (English Metric Units) to points. |
-| [GetByInternalId](./Methods/GetByInternalId.md) | [FloatObject](../Enumeration/FloatObject.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| [ApiTableCell](../ApiTableCell/ApiTableCell.md) | Returns the object by it's internal ID. |
-| [GetDocument](./Methods/GetDocument.md) | [ApiDocument](../ApiDocument/ApiDocument.md) | Creates a text field with the specified text field properties. |
+| [GetByInternalId](./Methods/GetByInternalId.md) | [FloatObject](../Enumeration/FloatObject.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| [ApiTableCell](../ApiTableCell/ApiTableCell.md) | Returns the object by its internal ID. Internal IDs are valid only for the current editing session: they stay the same while the document is open, but they are not saved to the file and can be different after the document is reopened. |
+| [GetDocument](./Methods/GetDocument.md) | [ApiDocument](../ApiDocument/ApiDocument.md) | Returns the current document. |
 | [GetFullName](./Methods/GetFullName.md) | string | Returns the full name of the currently opened file. |
 | [HexColor](./Methods/HexColor.md) | [ApiColor](../ApiColor/ApiColor.md) | Creates a color from a HEX string. |
 | [InchesToPoints](./Methods/InchesToPoints.md) | number | Converts inches to points. |

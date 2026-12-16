@@ -17,7 +17,7 @@ expression.Search(sText, isMatchCase);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sText | Required | string \| RegExp |  | Search string, or a regular expression to match. When a RegExp is passed, the isMatchCase parameter is ignored (control case sensitivity with the "i" flag instead). |
-| isMatchCase | Required | boolean |  | Case sensitive or not. |
+| isMatchCase | Optional | boolean | false | Case sensitive or not. |
 
 ## Returns
 

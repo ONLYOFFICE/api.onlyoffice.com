@@ -1,6 +1,6 @@
 # ShapeType
 
-This type specifies the preset shape geometry that will be used for a shape.
+This type specifies the preset shape geometry that will be used for a shape. Unknown values are replaced with "rect". The "textRect" value means a text box with the "rect" geometry.
 
 ## Type
 
@@ -186,8 +186,8 @@ Enumeration
 - "textRect"
 - "trapezoid"
 - "triangle"
+- "upArrow"
 - "upArrowCallout"
-- "upDownArrow"
 - "upDownArrow"
 - "upDownArrowCallout"
 - "uturnArrow"

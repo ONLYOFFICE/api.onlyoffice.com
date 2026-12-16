@@ -17,7 +17,7 @@ The following table lists the available methods.
 | [GetBorderEffectIntensity](./Methods/GetBorderEffectIntensity.md) | number | Gets annotation border effect intensity. |
 | [GetBorderEffectStyle](./Methods/GetBorderEffectStyle.md) | [AnnotBorderEffectStyle](../Enumeration/AnnotBorderEffectStyle.md) | Gets annotation border effect style. |
 | [GetBorderStyle](./Methods/GetBorderStyle.md) | [AnnotBorderStyle](../Enumeration/AnnotBorderStyle.md) | Gets annotation border style. |
-| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) | Gets annotation border width. |
+| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) \| null \| undefined | Gets annotation border width. |
 | [GetClassType](./Methods/GetClassType.md) | "caretAnnot" | Returns a type of the ApiCaretAnnotation class. |
 | [GetContents](./Methods/GetContents.md) | string \| null \| undefined | Gets annotation contents. |
 | [GetCreationDate](./Methods/GetCreationDate.md) | number | Gets annotation creation date. |
@@ -26,7 +26,7 @@ The following table lists the available methods.
 | [GetFillColor](./Methods/GetFillColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | Gets annotation fill color. |
 | [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current annotation. |
 | [GetModDate](./Methods/GetModDate.md) | number | Gets annotation last modification date. |
-| [GetOpacity](./Methods/GetOpacity.md) | string | Gets annotation opacity. |
+| [GetOpacity](./Methods/GetOpacity.md) | [percentage](../Enumeration/percentage.md) | Gets annotation opacity. |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | Gets annotation position. |
 | [GetQuads](./Methods/GetQuads.md) | [Quad](../Enumeration/Quad.md)[] | Gets quads from current markup annotation. |
 | [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Gets annotation rect. |

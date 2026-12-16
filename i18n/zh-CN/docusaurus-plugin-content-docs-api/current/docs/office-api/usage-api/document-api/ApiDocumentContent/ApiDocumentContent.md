@@ -27,12 +27,14 @@
 | [GetElement](./Methods/GetElement.md) | [DocumentElement](../Enumeration/DocumentElement.md) \| null \| undefined | 通过元素在文档中的位置返回元素。 |
 | [GetElementIndex](./Methods/GetElementIndex.md) | Number | 返回指定元素在当前文档内容中的位置（索引）。 |
 | [GetElementsCount](./Methods/GetElementsCount.md) | number | 返回当前文档中的元素数量。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前文档内容的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前文档内容的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示文档内容中包含的文档部分的 Range 对象。 |
 | [GetText](./Methods/GetText.md) | string | 返回当前文档内容对象的内部文本。 |
 | [IsEndnote](./Methods/IsEndnote.md) | boolean | 检查当前文档内容是否为尾注。 |
 | [IsFootnote](./Methods/IsFootnote.md) | boolean | 检查当前文档内容是否为脚注。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前文档内容的末尾。例如，页眉、页脚、脚注、表格单元格或形状的内容。 |
 | [MoveCursorToNoteReference](./Methods/MoveCursorToNoteReference.md) | boolean | 将光标移动到主文档中此脚注/尾注的引用处。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前文档内容的开头。例如，页眉、页脚、脚注、表格单元格或形状的内容。 |
 | [Push](./Methods/Push.md) | boolean | 推送段落或表格以将其实际添加到文档中。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前文档或当前文档元素中移除所有元素。 |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | 使用指定的位置移除元素。 |

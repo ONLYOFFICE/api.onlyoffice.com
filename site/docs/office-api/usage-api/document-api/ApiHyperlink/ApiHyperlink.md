@@ -17,6 +17,8 @@ The following table lists the available methods.
 | [GetPosInParent](./Methods/GetPosInParent.md) | Number | Returns the position (index) of the current hyperlink within its parent element. |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns a Range object that represents the document part contained in the specified hyperlink. |
 | [GetScreenTipText](./Methods/GetScreenTipText.md) | string | Returns the screen tip text of the hyperlink. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current hyperlink. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current hyperlink. |
 | [SetDefaultStyle](./Methods/SetDefaultStyle.md) | boolean | Sets the default hyperlink style. |
 | [SetDisplayedText](./Methods/SetDisplayedText.md) | boolean | Sets the hyperlink display text. |
 | [SetLink](./Methods/SetLink.md) | boolean | Sets the hyperlink address. |

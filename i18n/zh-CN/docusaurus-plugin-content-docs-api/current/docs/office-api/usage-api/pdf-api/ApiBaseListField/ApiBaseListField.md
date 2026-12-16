@@ -19,7 +19,8 @@ ApiBaseListField 是 [ApiBaseField](../ApiBaseField/ApiBaseField.md) 的子类�
 | [GetOption](./Methods/GetOption.md) | [ListOption](../Enumeration/ListOption.md) | 从列表选项获取选项。 |
 | [GetOptions](./Methods/GetOptions.md) | [ListOption](../Enumeration/ListOption.md)[] | 获取列表中的所有选项。 |
 | [GetPartialName](./Methods/GetPartialName.md) | string | 获取字段部分名称。 |
-| [GetTooltip](./Methods/GetTooltip.md) | boolean | 获取字段工具提示 |
+| [GetRole](./Methods/GetRole.md) | string | 返回当前字段的角色。如果字段未显式附加到任何角色，则返回默认角色名称。 |
+| [GetTooltip](./Methods/GetTooltip.md) | string \| null \| undefined | 获取字段工具提示 |
 | [GetValue](./Methods/GetValue.md) | string \| string[] | 获取字段值 |
 | [GetValueIndexes](./Methods/GetValueIndexes.md) | number[] | 获取选定值的索引。 |
 | [IsCommitOnSelChange](./Methods/IsCommitOnSelChange.md) | boolean | 检查字段是否可在选择更改时提交。 |
@@ -32,6 +33,7 @@ ApiBaseListField 是 [ApiBaseField](../ApiBaseField/ApiBaseField.md) 的子类�
 | [SetPartialName](./Methods/SetPartialName.md) | boolean | 设置新的字段部分名称。 |
 | [SetReadOnly](./Methods/SetReadOnly.md) | boolean | 设置字段为只读 |
 | [SetRequired](./Methods/SetRequired.md) | boolean | 设置字段为必填 |
+| [SetRole](./Methods/SetRole.md) | boolean | 为当前字段设置角色。必须事先使用 [ApiFormRoles#Add](../ApiFormRoles/Methods/Add.md) 方法将该角色添加到文档中。 |
 | [SetTooltip](./Methods/SetTooltip.md) | boolean | 设置字段工具提示 |
 | [SetValue](./Methods/SetValue.md) | boolean | 设置字段值 |
 | [SetValueIndexes](./Methods/SetValueIndexes.md) | boolean | 设置选定值的索引。 |

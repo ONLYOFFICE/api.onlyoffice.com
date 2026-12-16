@@ -15,7 +15,7 @@ expression.InsertPivotNewWorksheet(dataRef, newSheetName);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dataRef | Required | [ApiRange](../../ApiRange/ApiRange.md) |  | The source data range. |
-| newSheetName | Optional | [ApiRange](../../ApiRange/ApiRange.md) |  | A new worksheet name. |
+| newSheetName | Optional | string |  | A new worksheet name. |
 
 ## Returns
 

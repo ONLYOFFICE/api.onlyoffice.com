@@ -19,8 +19,10 @@
 | [GetText](./Methods/GetText.md) | string | 返回批注文本。 |
 | [GetTime](./Methods/GetTime.md) | Number | 返回批注创建时间戳（当前时区格式）。 |
 | [GetTimeUTC](./Methods/GetTimeUTC.md) | Number | 返回批注创建时间戳（UTC 格式）。 |
-| [GetUserId](./Methods/GetUserId.md) | string | 返回批注作者的用户 ID。 |
+| [GetUserId](./Methods/GetUserId.md) | string \| null | 返回批注作者的用户 ID。 |
 | [IsSolved](./Methods/IsSolved.md) | boolean | 检查批注是否已解决。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前批注所附加文本的末尾。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前批注所附加文本的开头。 |
 | [RemoveReplies](./Methods/RemoveReplies.md) | [ApiComment](../ApiComment/ApiComment.md) \| null \| undefined | 删除指定的批注回复。 |
 | [SetAuthorName](./Methods/SetAuthorName.md) | [ApiComment](../ApiComment/ApiComment.md) | 设置批注作者的姓名。 |
 | [SetSolved](./Methods/SetSolved.md) | [ApiComment](../ApiComment/ApiComment.md) | 将批注标记为已解决。 |

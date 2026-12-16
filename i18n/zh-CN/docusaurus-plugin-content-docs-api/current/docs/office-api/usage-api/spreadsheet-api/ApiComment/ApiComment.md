@@ -28,6 +28,7 @@
 | [GetClassType](./Methods/GetClassType.md) | "comment" | 返回 ApiComment 类的类型。 |
 | [GetId](./Methods/GetId.md) | string | 返回当前批注 ID。 |
 | [GetQuoteText](./Methods/GetQuoteText.md) | String \| null | 返回当前批注的引用文本。 |
+| [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 返回当前批注所附加的单元格。 |
 | [GetRepliesCount](./Methods/GetRepliesCount.md) | Number \| null \| undefined | 返回批注回复的数量。 |
 | [GetReply](./Methods/GetReply.md) | [ApiCommentReply](../ApiCommentReply/ApiCommentReply.md) \| null \| undefined | 返回指定的批注回复。 |
 | [GetText](./Methods/GetText.md) | string | 返回批注文本。 |
@@ -36,9 +37,9 @@
 | [GetUserId](./Methods/GetUserId.md) | string | 返回批注作者的用户 ID。 |
 | [IsSolved](./Methods/IsSolved.md) | boolean | 检查批注是否已解决。 |
 | [RemoveReplies](./Methods/RemoveReplies.md) | 无 | 删除指定的批注回复。 |
-| [SetAuthorName](./Methods/SetAuthorName.md) | 无 | 设置批注作者的姓名。 |
+| [SetAuthorName](./Methods/SetAuthorName.md) | boolean | 设置批注作者的姓名。 |
 | [SetSolved](./Methods/SetSolved.md) | 无 | 将批注标记为已解决。 |
-| [SetText](./Methods/SetText.md) | 无 | 设置批注文本。 |
+| [SetText](./Methods/SetText.md) | boolean | 设置批注文本。 |
 | [SetTime](./Methods/SetTime.md) | 无 | 设置批注创建时间戳（当前时区格式）。 |
 | [SetTimeUTC](./Methods/SetTimeUTC.md) | 无 | 设置批注创建时间戳（UTC 格式）。 |
 | [SetUserId](./Methods/SetUserId.md) | 无 | 设置批注作者的用户 ID。 |

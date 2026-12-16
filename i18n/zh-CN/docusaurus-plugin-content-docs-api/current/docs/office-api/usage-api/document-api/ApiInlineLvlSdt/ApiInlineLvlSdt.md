@@ -27,8 +27,8 @@
 | [GetElement](./Methods/GetElement.md) | [ParagraphContent](../Enumeration/ParagraphContent.md) \| null \| undefined | 使用指定位置返回当前内联文本内容控件的元素。 |
 | [GetElementIndex](./Methods/GetElementIndex.md) | Number | 返回指定元素在当前内联内容控件中的位置（索引）。 |
 | [GetElementsCount](./Methods/GetElementsCount.md) | number | 返回当前内联文本内容控件中的元素数量。 |
-| [GetId](./Methods/GetId.md) | string | 返回当前内容控件的唯一 ID。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前内容控件的内部 ID。 |
+| [GetId](./Methods/GetId.md) | number | 返回当前内容控件的唯一 ID。与 [ApiInlineLvlSdt#GetInternalId](../ApiInlineLvlSdt/Methods/GetInternalId.md) 方法返回的内部 ID 不同，此 ID 会保存到文件中。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前内容控件的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。要获取保存到文件中的 ID，请使用 [ApiInlineLvlSdt#GetId](../ApiInlineLvlSdt/Methods/GetId.md) 方法。 |
 | [GetLabel](./Methods/GetLabel.md) | number | 返回当前容器的标签属性。 |
 | [GetLock](./Methods/GetLock.md) | [SdtLock](../Enumeration/SdtLock.md) | 返回当前容器的锁定类型。 |
 | [GetParent](./Methods/GetParent.md) | [ParagraphLikeContainer](../Enumeration/ParagraphLikeContainer.md) \| null \| undefined | 返回直接包含当前内联内容控件的父元素（段落或内联内容控件）。 |
@@ -48,6 +48,8 @@
 | [IsForm](./Methods/IsForm.md) | boolean | 检查内容控件是否为表单。 |
 | [IsPicture](./Methods/IsPicture.md) | boolean | 检查内容控件是否为图片控件。 |
 | [MoveCursorOutside](./Methods/MoveCursorOutside.md) | boolean | 将光标放置在当前内容控件之前/之后。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前内容控件的末尾。光标放置在内容控件内部。要将其放置在内容控件之前或之后，请使用 MoveCursorOutside 方法。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前内容控件的开头。光标放置在内容控件内部。要将其放置在内容控件之前或之后，请使用 MoveCursorOutside 方法。 |
 | [Push](./Methods/Push.md) | boolean | 向内联文本内容控件的末尾添加元素。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前内联文本内容控件中删除所有元素。 |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | 使用指定位置从当前内联文本内容控件中删除元素。 |
@@ -63,7 +65,7 @@
 | [SetDataBinding](./Methods/SetDataBinding.md) | boolean | 设置当前内容控件的数据绑定。 |
 | [SetDate](./Methods/SetDate.md) | boolean | 设置日期选择器内容控件的值。 |
 | [SetDateFormat](./Methods/SetDateFormat.md) | boolean | 设置日期选择器内容控件的日期格式。 |
-| [SetId](./Methods/SetId.md) | boolean | 指定当前内容控件的唯一 ID。 |
+| [SetId](./Methods/SetId.md) | boolean | 为当前内容控件指定唯一 ID。与 [ApiInlineLvlSdt#GetInternalId](../ApiInlineLvlSdt/Methods/GetInternalId.md) 方法返回的内部 ID 不同，此 ID 会保存到文件中。 |
 | [SetLabel](./Methods/SetLabel.md) | boolean | 向当前内联文本内容控件添加字符串标签。 |
 | [SetLock](./Methods/SetLock.md) | boolean | 设置当前内联文本内容控件的锁定： |
 | [SetPicture](./Methods/SetPicture.md) | boolean | 设置图片内容控件的内容（图像）。 |

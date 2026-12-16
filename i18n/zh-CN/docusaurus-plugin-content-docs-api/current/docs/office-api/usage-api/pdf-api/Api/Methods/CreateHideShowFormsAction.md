@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.CreateHideShowFormsAction(isHidde, names);
+expression.CreateHideShowFormsAction(isHide, names);
 ```
 
 `expression` - 表示 [Api](../Api.md) 类的变量。
@@ -14,7 +14,7 @@ expression.CreateHideShowFormsAction(isHidde, names);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| isHidde | 必需 | boolean |  | 隐藏 - true，显示 - false |
+| isHide | 必需 | boolean |  | 隐藏 - true，显示 - false |
 | names | 可选 | string[] | [] | 字段名称 |
 
 ## 返回值

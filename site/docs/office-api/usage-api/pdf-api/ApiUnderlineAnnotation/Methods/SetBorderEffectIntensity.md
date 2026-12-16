@@ -20,7 +20,7 @@ expression.SetBorderEffectIntensity(value);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| value | Required | number |  | The border effect intensity. Must be greater than or equal to 0. |
+| value | Required | number |  | The border effect intensity from 0 to 2. |
 
 ## Returns
 

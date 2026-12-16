@@ -5,7 +5,7 @@ Creates a hide-show forms action.
 ## Syntax
 
 ```javascript
-expression.CreateHideShowFormsAction(isHidde, names);
+expression.CreateHideShowFormsAction(isHide, names);
 ```
 
 `expression` - A variable that represents an [Api](../Api.md) class.
@@ -14,7 +14,7 @@ expression.CreateHideShowFormsAction(isHidde, names);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| isHidde | Required | boolean |  | to hide - true, to show - false |
+| isHide | Required | boolean |  | to hide - true, to show - false |
 | names | Optional | string[] | [] | field names |
 
 ## Returns

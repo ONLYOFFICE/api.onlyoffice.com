@@ -40,6 +40,8 @@ ApiSmartArt 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [HasTextContent](./Methods/HasTextContent.md) | boolean | 检查绘图对象是否具有关联的文本主体。 |
 | [InsertInContentControl](./Methods/InsertInContentControl.md) | [ApiDrawing](../ApiDrawing/ApiDrawing.md) \| [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) | 用富文本内容控件包装图形对象。 |
 | [InsertParagraph](./Methods/InsertParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiDrawing](../ApiDrawing/ApiDrawing.md) | 在指定位置插入段落。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前绘图之后。要将光标移动到形状的文本中，请使用 GetDocContent 返回的内容的 MoveCursorToStart 或 MoveCursorToEnd 方法。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前绘图之前。要将光标移动到形状的文本中，请使用 GetDocContent 返回的内容的 MoveCursorToStart 或 MoveCursorToEnd 方法。 |
 | [ScaleHeight](./Methods/ScaleHeight.md) | boolean | 使用指定的系数缩放图形的高度。 |
 | [ScaleWidth](./Methods/ScaleWidth.md) | boolean | 使用指定的系数缩放图形的宽度。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前图形对象。 |

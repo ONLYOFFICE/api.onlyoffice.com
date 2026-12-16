@@ -29,6 +29,7 @@ Read the underlying value stored for a dropdown or combo box list entry in a doc
 
 let doc = Api.GetDocument();
 let cc = Api.CreateComboBoxContentControl([{display: "Mercury", value: "planet1"}, {display: "Venus", value: "planet2"}, {display: "Earth", value: "planet3"}, {display: "Mars", value: "planet4"}], 2);
+doc.GetElement(0).AddElement(cc);
 let contentControlList = cc.GetDropdownList();
 let listItem = contentControlList.GetItem(1);
 let paragraph = Api.CreateParagraph();

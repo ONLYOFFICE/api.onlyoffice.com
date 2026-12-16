@@ -1,6 +1,6 @@
 # GetRoleColor
 
-返回指定角色的 RGB 颜色。
+返回指定角色的颜色。
 
 ## 语法
 
@@ -18,7 +18,7 @@ expression.GetRoleColor(name);
 
 ## 返回值
 
-null \| Object
+[ApiColor](../../../document-api/ApiColor/ApiColor.md) \| null \| undefined
 
 ## 示例
 
@@ -34,5 +34,5 @@ let roles = doc.GetFormRoles();
 roles.Add("Customer");
 let color = roles.GetRoleColor("Customer");
 let paragraph = doc.GetElement(0);
-paragraph.AddText("Role color: rgb(" + color.r + ", " + color.g + ", " + color.b + ")");
+paragraph.AddText("Role color: #" + color.GetHex());
 ```

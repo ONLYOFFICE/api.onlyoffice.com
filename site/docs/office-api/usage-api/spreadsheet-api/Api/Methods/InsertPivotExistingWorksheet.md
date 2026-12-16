@@ -5,7 +5,7 @@ Inserts the specified pivot table into an existing worksheet.
 ## Syntax
 
 ```javascript
-expression.InsertPivotExistingWorksheet(dataRef, pivotRef, confirmation);
+expression.InsertPivotExistingWorksheet(dataRef, pivotRef);
 ```
 
 `expression` - A variable that represents an [Api](../Api.md) class.
@@ -15,8 +15,7 @@ expression.InsertPivotExistingWorksheet(dataRef, pivotRef, confirmation);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dataRef | Required | [ApiRange](../../ApiRange/ApiRange.md) |  | The source data range. |
-| pivotRef | Required | [ApiRange](../../ApiRange/ApiRange.md) |  | A range in which the pivot table will be located. |
-| confirmation | Required | boolean |  | Specifies whether to replace the data in the specified pivot table range (if it exists) or create a dialog box for this (if it exists). |
+| pivotRef | Required | [ApiRange](../../ApiRange/ApiRange.md) |  | A range in which the pivot table will be located. Existing data in the cells the pivot table needs is replaced. |
 
 ## Returns
 

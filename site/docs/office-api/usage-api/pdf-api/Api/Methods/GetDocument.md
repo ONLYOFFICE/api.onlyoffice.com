@@ -1,6 +1,6 @@
 # GetDocument
 
-Creates a text field with the specified text field properties.
+Returns the current document.
 
 ## Syntax
 

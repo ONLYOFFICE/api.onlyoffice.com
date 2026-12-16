@@ -31,5 +31,5 @@ Set the distance from the bottom of the page to the footer for printing in a spr
 
 let worksheet = Api.GetActiveSheet();
 let pageSetup = worksheet.GetPageSetup();
-pageSetup.SetFooterMargin(12.7);
+pageSetup.SetFooterMargin(10);
 ```

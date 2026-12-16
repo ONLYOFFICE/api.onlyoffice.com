@@ -15,8 +15,8 @@ expression.InsertParagraph(paragraph, sPosition, beRNewPara);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | paragraph | Required | string \| [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | Text or paragraph. |
-| sPosition | Required | string |  | The position where the text or paragraph will be inserted ("before" or "after" the drawing specified). |
-| beRNewPara | Required | boolean |  | Defines if this method returns a new paragraph (true) or the current ApiDrawing (false). |
+| sPosition | Optional | string | "after" | The position where the text or paragraph will be inserted ("before" or "after" the drawing specified). |
+| beRNewPara | Optional | boolean | false | Defines if this method returns a new paragraph (true) or the current ApiDrawing (false). |
 
 ## Returns
 

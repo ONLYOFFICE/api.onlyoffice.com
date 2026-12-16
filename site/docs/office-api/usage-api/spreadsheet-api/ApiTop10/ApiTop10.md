@@ -28,7 +28,7 @@ The following table lists the available methods.
 | [GetFormula2](./Methods/GetFormula2.md) | string | Returns the second formula used by the current conditional formatting rule. |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | Returns the number format for the top 10 conditional formatting rule. |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | Returns the format condition operator. |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | Returns the pivot table condition object. |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | Returns whether the conditional formatting rule is applied to a pivot table. |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the parent range object of the current format condition. |
 | [GetPercent](./Methods/GetPercent.md) | boolean | Returns whether the top 10 ranking is percentage-based. |
 | [GetPriority](./Methods/GetPriority.md) | number | Returns the priority value of the conditional formatting rule. |

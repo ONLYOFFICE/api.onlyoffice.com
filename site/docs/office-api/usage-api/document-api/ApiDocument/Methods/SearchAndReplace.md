@@ -5,7 +5,7 @@ Finds and replaces the text.
 ## Syntax
 
 ```javascript
-expression.SearchAndReplace(oProperties);
+expression.SearchAndReplace(props);
 ```
 
 `expression` - A variable that represents an [ApiDocument](../ApiDocument.md) class.
@@ -14,14 +14,14 @@ expression.SearchAndReplace(oProperties);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| oProperties | Required | Object |  | The properties to find and replace. |
-| oProperties.searchString | Required | string |  | Search string. |
-| oProperties.replaceString | Required | string |  | Replacement string. |
-| oProperties.matchCase | Optional | string | true | Case sensitive or not. |
+| props | Required | Object |  | The properties to find and replace. |
+| props.searchString | Required | string |  | Search string. |
+| props.replaceString | Required | string |  | Replacement string. |
+| props.matchCase | Optional | boolean | true | Case sensitive or not. |
 
 ## Returns
 
-boolean
+number
 
 ## Example
 

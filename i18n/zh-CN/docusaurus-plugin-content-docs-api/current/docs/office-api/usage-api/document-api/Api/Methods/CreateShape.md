@@ -14,7 +14,7 @@ expression.CreateShape(shapeType, width, height, fill, stroke);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| shapeType | 可选 | [ShapeType](../../Enumeration/ShapeType.md) | "rect" | 指定预设形状几何图形的形状类型。"textRect" 类型会以编辑器插入文本框的方式创建文本框：浅色填充和黑色细轮廓。 |
+| shapeType | 可选 | [ShapeType](../../Enumeration/ShapeType.md) | "rect" | 指定预设形状几何图形的形状类型。未知类型将被替换为 "rect"。"textRect" 类型会以编辑器插入文本框的方式创建几何图形为 "rect" 的文本框：浅色填充和黑色细轮廓。 |
 | width | 可选 | [EMU](../../Enumeration/EMU.md) | 914400 | 以英制度量单位表示的形状宽度。 |
 | height | 可选 | [EMU](../../Enumeration/EMU.md) | 914400 | 以英制度量单位表示的形状高度。 |
 | fill | 可选 | [ApiFill](../../ApiFill/ApiFill.md) |  | 用于填充形状的颜色或图案。如果未指定，则使用默认形状样式填充（主题强调色）。 |

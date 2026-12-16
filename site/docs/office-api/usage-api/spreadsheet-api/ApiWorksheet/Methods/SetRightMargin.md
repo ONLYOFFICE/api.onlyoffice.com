@@ -5,7 +5,7 @@ Sets the right margin of the sheet.
 ## Syntax
 
 ```javascript
-expression.SetRightMargin(nPoints);
+expression.SetRightMargin(margin);
 ```
 
 `expression` - A variable that represents an [ApiWorksheet](../ApiWorksheet.md) class.
@@ -14,7 +14,7 @@ expression.SetRightMargin(nPoints);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | Required | number |  | The right margin size measured in points. |
+| margin | Required | number |  | The right margin size measured in millimeters. |
 
 ## Returns
 

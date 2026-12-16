@@ -17,7 +17,7 @@ The following table lists the available methods.
 | [GetClassType](./Methods/GetClassType.md) | "tableRow" | Returns the type of the ApiTableRow class. |
 | [GetHeight](./Methods/GetHeight.md) | [EMU](../Enumeration/EMU.md) \| null | Returns the height of the current table row. |
 | [GetIndex](./Methods/GetIndex.md) | Number | Returns the current row index. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current table row. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current table row. The internal ID is valid only for the current editing session: it stays the same while the presentation is open, but it is not saved to the file and can be different after the presentation is reopened. |
 | [GetNext](./Methods/GetNext.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | Returns the next row if exists. |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | Returns the parent table of the current row. |
 | [GetPrevious](./Methods/GetPrevious.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | Returns the previous row if exists. |

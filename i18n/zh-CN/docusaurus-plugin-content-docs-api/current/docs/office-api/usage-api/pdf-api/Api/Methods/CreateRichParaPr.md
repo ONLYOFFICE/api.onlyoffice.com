@@ -16,7 +16,7 @@ expression.CreateRichParaPr();
 
 ## 返回值
 
-[ApiParaPr](../../ApiParaPr/ApiParaPr.md)
+[ApiRichParaPr](../../ApiRichParaPr/ApiRichParaPr.md)
 
 ## 示例
 

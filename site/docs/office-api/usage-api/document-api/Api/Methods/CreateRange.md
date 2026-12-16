@@ -16,9 +16,9 @@ expression.CreateRange(element, start, end);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| element | Required |  |  | The element from which the range will be taken. |
-| start | Required |  |  | Start range position. |
-| end | Required |  |  | End range position. |
+| element | Required | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) \| [ApiHyperlink](../../ApiHyperlink/ApiHyperlink.md) \| [ApiRun](../../ApiRun/ApiRun.md) \| [ApiTable](../../ApiTable/ApiTable.md) \| [ApiDocumentContent](../../ApiDocumentContent/ApiDocumentContent.md) \| [ApiDocument](../../ApiDocument/ApiDocument.md) \| [ApiInlineLvlSdt](../../ApiInlineLvlSdt/ApiInlineLvlSdt.md) \| [ApiBlockLvlSdt](../../ApiBlockLvlSdt/ApiBlockLvlSdt.md) |  | The element from which the range will be taken. |
+| start | Optional | number |  | Start range position. |
+| end | Optional | number |  | End range position. |
 
 ## Returns
 

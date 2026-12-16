@@ -1,6 +1,6 @@
 # SetPlaceholder
 
-Sets text field placeholder.
+Sets combobox field placeholder.
 
 :::note
 Makes combobox editable
@@ -9,7 +9,7 @@ Makes combobox editable
 ## Syntax
 
 ```javascript
-expression.SetPlaceholder(sPlaceholder);
+expression.SetPlaceholder(sText);
 ```
 
 `expression` - A variable that represents an [ApiComboboxField](../ApiComboboxField.md) class.
@@ -18,7 +18,7 @@ expression.SetPlaceholder(sPlaceholder);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sPlaceholder | Required | string |  | field placeholder |
+| sText | Required | string |  | field placeholder |
 
 ## Returns
 

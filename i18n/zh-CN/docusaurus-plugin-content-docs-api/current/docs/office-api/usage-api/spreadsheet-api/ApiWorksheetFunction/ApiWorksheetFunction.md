@@ -157,7 +157,7 @@
 | [FORECAST_ETS_CONFINT](./Methods/FORECAST_ETS_CONFINT.md) | number | 返回指定目标日期预测值的置信区间。 |
 | [FORECAST_ETS_SEASONALITY](./Methods/FORECAST_ETS_SEASONALITY.md) | number | 返回应用程序为指定时间序列检测到的重复模式的长度。 |
 | [FORECAST_ETS_STAT](./Methods/FORECAST_ETS_STAT.md) | number | 返回预测的请求统计量。 |
-| [FREQUENCY](./Methods/FREQUENCY.md) | number[][] | 计算值在值范围内出现的频率，然后返回返回的垂直数字数组的第一个值。 |
+| [FREQUENCY](./Methods/FREQUENCY.md) | number[][] | 计算值在某个值范围内出现的频率，然后返回一个垂直数字数组。返回的数组比区间数组多一个元素：最后一个元素是高于最高区间的值的数量。 |
 | [FV](./Methods/FV.md) | number | 基于定期、固定付款和固定利率返回投资的未来值。 |
 | [FVSCHEDULE](./Methods/FVSCHEDULE.md) | number | 在应用一系列复合利率后返回初始本金的未来值。 |
 | [F_DIST](./Methods/F_DIST.md) | number | 返回两个数据集的（左尾）F 概率分布（多样性程度）。 |

@@ -1,6 +1,6 @@
 # GetInternalId
 
-Returns an internal id of the current table row.
+Returns an internal ID of the current table row. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened.
 
 ## Syntax
 
@@ -23,19 +23,20 @@ string
 Get the internal identifier of a table row in a PDF.
 
 ```javascript editor-pdf
-// Get a unique identifier for a table row in a PDF.
+// Identify a specific table row by the ID that the editor assigns to it in a PDF.
 
-// Retrieve the internal id and display it in the first cell in a PDF.
+// Display the internal ID of the first table row, which stays valid only while the PDF is open.
 
 const doc = Api.GetDocument();
 const page = doc.GetPage(0);
 
-const table = Api.CreateTable(2, 3);
+const table = Api.CreateTable(2, 4);
 const row = table.GetRow(0);
 const cell = row.GetCell(0);
 const content = cell.GetContent();
 const paragraph = Api.CreateParagraph();
-paragraph.AddText('Internal id: ' + row.GetInternalId());
+const internalId = row.GetInternalId();
+paragraph.AddText("Row internal ID: " + internalId);
 content.Push(paragraph);
 
 page.AddObject(table);

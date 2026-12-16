@@ -19,7 +19,7 @@
 | [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前字段控件的内部 ID。 |
 | [GetParent](./Methods/GetParent.md) | [ApiField](../Enumeration/ApiField.md) | 获取父字段。 |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | 获取控件位置。 |
-| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 设置字段矩形。 |
+| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 获取控件矩形。 |
 | [GetTextAlign](./Methods/GetTextAlign.md) | [WidgetTextAlign](../Enumeration/WidgetTextAlign.md) \| undefined | 获取控件文本对齐方式。 |
 | [GetTextColor](./Methods/GetTextColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | 获取控件文本颜色。 |
 | [GetTextSize](./Methods/GetTextSize.md) | [hps](../Enumeration/hps.md) | 获取控件文本大小。 |

@@ -15,7 +15,7 @@
 | Formula2 | string | 返回或设置格式条件使用的第二个公式。 |
 | NumberFormat | string | 返回或设置当条件格式规则计算结果为 true 时应用于单元格的数字格式。 |
 | Operator | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| PTCondition | PTCondition | 返回数据透视表条件对象。 |
+| PTCondition | boolean \| null | 如果规则应用于数据透视表，则返回 true，否则返回 null。 |
 | Parent | [ApiRange](../ApiRange/ApiRange.md) | 返回格式条件的父区域对象。 |
 | PercentRank | boolean | 返回或设置排名是否基于百分比。 |
 | Priority | number | 返回或设置条件的优先级。 |
@@ -42,7 +42,7 @@
 | [GetFormula2](./Methods/GetFormula2.md) | string | 返回当前条件格式规则使用的第二个公式。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | 返回当条件格式规则计算结果为 true 时应用于单元格的数字格式。 |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | 返回数据透视表条件对象。 |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | 返回条件格式规则是否应用于数据透视表。 |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回当前格式条件的父区域对象。 |
 | [GetPriority](./Methods/GetPriority.md) | number | 返回条件格式规则的优先级值。 |
 | [GetScopeType](./Methods/GetScopeType.md) | [XlPivotConditionScope](../Enumeration/XlPivotConditionScope.md) | 返回条件格式规则的作用域类型。 |

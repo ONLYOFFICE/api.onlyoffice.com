@@ -2,6 +2,10 @@
 
 Adds reply on this annot.
 
+:::note
+If this annotation is itself a reply, the new reply is added to the thread of its root annotation (the reply then refers to the root and is listed by the root's [ApiBaseAnnotation#GetReplies](../../ApiBaseAnnotation/Methods/GetReplies.md)).
+:::
+
 ## Syntax
 
 ```javascript

@@ -1,11 +1,11 @@
 # SetTextFill
 
-设置当前文本块的文本填充。
+为当前文本块设置文本填充。此方法与 [ApiTextPr#SetFill](../../ApiTextPr/Methods/SetFill.md) 相同。
 
 ## 语法
 
 ```javascript
-expression.SetTextFill(oApiFill);
+expression.SetTextFill(fill);
 ```
 
 `expression` - 表示 [ApiTextPr](../ApiTextPr.md) 类的变量。
@@ -14,7 +14,7 @@ expression.SetTextFill(oApiFill);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| oApiFill | 必需 | [ApiFill](../../ApiFill/ApiFill.md) |  | 用于填充文本颜色的颜色或图案。 |
+| fill | 必需 | [ApiFill](../../ApiFill/ApiFill.md) |  | 用于填充文本颜色的颜色或图案。 |
 
 ## 返回值
 

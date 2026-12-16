@@ -1,6 +1,6 @@
 # GetInternalId
 
-返回当前绘图对象的内部 ID。
+返回当前绘图对象的内部 ID。内部 ID 仅在当前编辑会话中有效：在演示文稿打开期间保持不变，但不会保存到文件中，重新打开演示文稿后可能会不同。
 
 继承自 [ApiDrawing.GetInternalId](../../ApiDrawing/Methods/GetInternalId.md)。
 

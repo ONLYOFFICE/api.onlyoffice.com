@@ -20,7 +20,7 @@ expression.GetTooltip();
 
 ## 返回值
 
-boolean
+string \| null \| undefined
 
 ## 示例
 

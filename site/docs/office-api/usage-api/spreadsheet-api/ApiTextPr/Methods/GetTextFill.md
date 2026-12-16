@@ -1,6 +1,6 @@
 # GetTextFill
 
-Gets the text fill from the current text properties.
+Gets the text fill from the current text properties. This method is the same as [ApiTextPr#GetFill](../../ApiTextPr/Methods/GetFill.md).
 
 ## Syntax
 

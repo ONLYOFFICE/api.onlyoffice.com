@@ -14,7 +14,7 @@ expression.CreateComboBoxForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [ComboBoxFormPr](../../Enumeration/ComboBoxFormPr.md) |  | Combo box / dropdown list properties. |
+| formPr | Optional | [ComboBoxFormPr](../../Enumeration/ComboBoxFormPr.md) |  | Combo box / dropdown list properties. |
 
 ## Returns
 

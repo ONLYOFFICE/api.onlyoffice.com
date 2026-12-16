@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-[ApiTextPr](../../ApiTextPr/ApiTextPr.md)
+[ApiRichTextPr](../../ApiRichTextPr/ApiRichTextPr.md)
 
 ## Example
 

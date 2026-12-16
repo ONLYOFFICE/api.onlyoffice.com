@@ -15,7 +15,7 @@ expression.SetRoleColor(name, color);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | name | 必需 | string |  | 角色名称。 |
-| color | 必需 | string |  | 角色颜色。 |
+| color | 必需 | [ApiColor](../../../document-api/ApiColor/ApiColor.md) \| string |  | 角色颜色。 |
 
 ## 返回值
 
@@ -33,7 +33,7 @@ boolean
 let doc = Api.GetDocument();
 let roles = doc.GetFormRoles();
 roles.Add("Customer");
-roles.SetRoleColor("Customer", "#C6E0B3");
+roles.SetRoleColor("Customer", Api.RGB(198, 224, 179));
 doc.InsertTextForm({
 	key: "Name",
 	role: "Customer",

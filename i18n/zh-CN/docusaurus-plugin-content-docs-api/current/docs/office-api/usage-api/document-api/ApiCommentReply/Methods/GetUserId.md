@@ -16,7 +16,7 @@ expression.GetUserId();
 
 ## 返回值
 
-string
+string \| null
 
 ## 示例
 

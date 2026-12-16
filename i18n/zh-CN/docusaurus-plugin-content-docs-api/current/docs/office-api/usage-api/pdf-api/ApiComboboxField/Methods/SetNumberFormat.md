@@ -14,11 +14,11 @@ expression.SetNumberFormat(decimalPlaces, separatorStyle, negativeStyle, currenc
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| decimalPlaces | 必需 | number |  | 小数点后的位数。 |
+| decimalPlaces | 必需 | number |  | 小数点后的位数（非负整数）。 |
 | separatorStyle | 必需 | [NumberSepStyle](../../Enumeration/NumberSepStyle.md) |  | 数字分隔符样式。 |
 | negativeStyle | 必需 | [NumberNegStyle](../../Enumeration/NumberNegStyle.md) |  | 负数显示样式。 |
-| currency | 必需 | string |  | 货币符号。 |
-| currencyPrepend | 必需 | boolean |  | 如果为 true，则将货币符号放在数字前面（例如 $1,234.56）；如果为 false，则放在后面（例如 1,234.56$）。 |
+| currency | 可选 | string | "" | 货币符号。 |
+| currencyPrepend | 可选 | boolean | false | 如果为 true，则将货币符号放在数字前面（例如 $1,234.56）；如果为 false，则放在后面（例如 1,234.56$）。 |
 
 ## 返回值
 

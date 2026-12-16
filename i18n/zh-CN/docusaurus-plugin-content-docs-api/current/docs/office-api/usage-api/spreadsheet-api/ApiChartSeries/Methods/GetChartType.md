@@ -1,6 +1,6 @@
 # GetChartType
 
-返回当前系列的图表类型。
+使用旧版图表类型名称返回当前系列的图表类型。若要获取可传递给 ChangeChartType 方法的图表类型名称，请使用 GetType 方法。
 
 ## 语法
 

@@ -14,8 +14,8 @@ expression.CreateNumbering(numType, startAt);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| numType | Required | BulletType |  | The numbering type the paragraphs will be numbered with. |
-| startAt | Required | number |  | The number the first numbered paragraph will start with. |
+| numType | Required | [BulletType](../../Enumeration/BulletType.md) |  | The numbering type the paragraphs will be numbered with. |
+| startAt | Optional | number |  | The number the first numbered paragraph will start with. |
 
 ## Returns
 

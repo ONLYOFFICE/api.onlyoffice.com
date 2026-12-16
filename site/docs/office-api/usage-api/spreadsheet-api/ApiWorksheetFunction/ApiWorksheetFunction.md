@@ -157,7 +157,7 @@ The following table lists the available methods.
 | [FORECAST_ETS_CONFINT](./Methods/FORECAST_ETS_CONFINT.md) | number | Returns a confidence interval for the forecast value at the specified target date. |
 | [FORECAST_ETS_SEASONALITY](./Methods/FORECAST_ETS_SEASONALITY.md) | number | Returns the length of the repetitive pattern an application detects for the specified time series. |
 | [FORECAST_ETS_STAT](./Methods/FORECAST_ETS_STAT.md) | number | Returns the requested statistic for the forecast. |
-| [FREQUENCY](./Methods/FREQUENCY.md) | number[][] | Calculates how often values occur within a range of values and then returns the first value of the returned vertical array of numbers. |
+| [FREQUENCY](./Methods/FREQUENCY.md) | number[][] | Calculates how often values occur within a range of values and then returns a vertical array of numbers. The returned array contains one more element than the array of intervals: the last element is the number of values above the highest interval. |
 | [FV](./Methods/FV.md) | number | Returns the future value of an investment based on periodic, constant payments and a constant interest rate. |
 | [FVSCHEDULE](./Methods/FVSCHEDULE.md) | number | Returns the future value of an initial principal after applying a series of compound interest rates. |
 | [F_DIST](./Methods/F_DIST.md) | number | Returns the (left-tailed) F probability distribution (degree of diversity) for two data sets. |

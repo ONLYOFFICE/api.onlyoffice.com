@@ -28,7 +28,7 @@ ApiTop10 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) �
 | [GetFormula2](./Methods/GetFormula2.md) | string | 返回当前条件格式规则使用的第二个公式。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | 返回前 10 项条件格式规则的数字格式。 |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | 返回数据透视表条件对象。 |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | 返回条件格式规则是否应用于数据透视表。 |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回当前格式条件的父区域对象。 |
 | [GetPercent](./Methods/GetPercent.md) | boolean | 返回前 10 项排名是否基于百分比。 |
 | [GetPriority](./Methods/GetPriority.md) | number | 返回条件格式规则的优先级值。 |

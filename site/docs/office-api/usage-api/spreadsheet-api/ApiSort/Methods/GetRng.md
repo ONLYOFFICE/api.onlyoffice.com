@@ -1,6 +1,6 @@
 # GetRng
 
-Returns the data body range that the sort applies to.
+Returns the table range that the sort applies to, including the header row and excluding the totals row.
 
 :::note
 This functionality is available in paid ONLYOFFICE Docs editions.

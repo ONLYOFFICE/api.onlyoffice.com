@@ -53,6 +53,7 @@ Presentation API 的主类。用于获取当前演示文稿，以及创建幻灯
 | [EmusToMillimeters](./Methods/EmusToMillimeters.md) | [mm](../Enumeration/mm.md) | 将英制度量单位 (EMU) 转换为毫米。 |
 | [EmusToPoints](./Methods/EmusToPoints.md) | number | 将 EMU（英制度量单位）转换为磅。 |
 | [FromJSON](./Methods/FromJSON.md) | 无 | 将指定的 JSON 对象转换为相应类型的文档生成器对象。 |
+| [GetByInternalId](./Methods/GetByInternalId.md) | [Drawing](../Enumeration/Drawing.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiMaster](../ApiMaster/ApiMaster.md) \| null | 通过内部 ID 返回对象。内部 ID 仅在当前编辑会话中有效：在演示文稿打开期间保持不变，但不会保存到文件中，重新打开演示文稿后可能会不同。 |
 | [GetFirstSlide](./Methods/GetFirstSlide.md) | [ApiSlide](../ApiSlide/ApiSlide.md) \| null \| undefined | 返回演示文稿的第一张幻灯片。 |
 | [GetFullName](./Methods/GetFullName.md) | string | 返回当前打开文件的完整名称。 |
 | [GetLastSlide](./Methods/GetLastSlide.md) | [ApiSlide](../ApiSlide/ApiSlide.md) \| null \| undefined | 返回演示文稿的最后一张幻灯片。 |

@@ -1,6 +1,6 @@
 # GetId
 
-Returns a unique ID for the current content control.
+Returns a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiBlockLvlSdt#GetInternalId](../../ApiBlockLvlSdt/Methods/GetInternalId.md) method.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-string
+number
 
 ## Example
 
@@ -29,7 +29,7 @@ Read the ID assigned to a content control in a document.
 
 let doc = Api.GetDocument();
 let blockLvlSdt = Api.CreateBlockLvlSdt();
-blockLvlSdt.SetId("4815162342");
+blockLvlSdt.SetId(1234567890);
 blockLvlSdt.GetContent().GetElement(0).AddText("This is a block text content control with an ID set to it.");
 doc.AddElement(0, blockLvlSdt);
 

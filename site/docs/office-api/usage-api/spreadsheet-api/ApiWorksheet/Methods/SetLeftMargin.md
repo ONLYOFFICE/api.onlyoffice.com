@@ -5,7 +5,7 @@ Sets the left margin of the sheet.
 ## Syntax
 
 ```javascript
-expression.SetLeftMargin(nPoints);
+expression.SetLeftMargin(margin);
 ```
 
 `expression` - A variable that represents an [ApiWorksheet](../ApiWorksheet.md) class.
@@ -14,7 +14,7 @@ expression.SetLeftMargin(nPoints);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | Required | number |  | The left margin size measured in points. |
+| margin | Required | number |  | The left margin size measured in millimeters. |
 
 ## Returns
 

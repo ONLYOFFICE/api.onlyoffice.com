@@ -9,7 +9,7 @@
 ## 语法
 
 ```javascript
-expression.AddNumberedCrossRef(sRefType, oParaTo, bLink, bAboveBelow, sSepWith);
+expression.AddNumberedCrossRef(sRefTo, oParaTo, bLink, bAboveBelow, sSepWith);
 ```
 
 `expression` - 表示 [ApiParagraph](../ApiParagraph.md) 类的变量。
@@ -18,11 +18,11 @@ expression.AddNumberedCrossRef(sRefType, oParaTo, bLink, bAboveBelow, sSepWith);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sRefType | 必需 | [numberedRefTo](../../Enumeration/numberedRefTo.md) |  | 要插入的编号引用的文本或数值。 |
+| sRefTo | 必需 | [numberedRefTo](../../Enumeration/numberedRefTo.md) |  | 要插入的编号引用的文本或数值。 |
 | oParaTo | 必需 | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | 要引用的编号段落（必须在文档中）。 |
 | bLink | 可选 | boolean | true | 指定引用是否作为超链接插入。 |
-| bAboveBelow | 可选 | boolean | false | 指定是否应包含表示引用位置的“上方/下方”字样（不与 “text” 和 “aboveBelow” sRefType 一起使用）。 |
-| sSepWith | 可选 | string | "" | 数字分隔符（仅与 “fullCtxParaNum” sRefType 一起使用）。 |
+| bAboveBelow | 可选 | boolean | false | 指定是否应包含表示引用位置的上方/下方字词（不与 "text" 和 "aboveBelow" sRefTo 一起使用）。 |
+| sSepWith | 可选 | string | "" | 编号分隔符（仅与 "fullCtxParaNum" sRefTo 一起使用）。 |
 
 ## 返回值
 
@@ -43,7 +43,7 @@ for (let i = 0; i < 8; ++i) {
 	let numLvl = numbering.GetLevel(i);
 	let formatString = "";
 	for (let nTempLvl = 0; nTempLvl <= i; ++nTempLvl) 
-		formatString += "%" + nTempLvl + ".";
+		formatString += "%" + (nTempLvl + 1) + ".";
 	numLvl.SetCustomType("lowerRoman", formatString, "left");
 	numLvl.SetStart(i + 1);
 	numLvl.SetSuff("space");

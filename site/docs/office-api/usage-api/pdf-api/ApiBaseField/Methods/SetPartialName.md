@@ -2,6 +2,10 @@
 
 Sets new field partial name.
 
+:::note
+The name parameter must not contain a dot.
+:::
+
 ## Syntax
 
 ```javascript

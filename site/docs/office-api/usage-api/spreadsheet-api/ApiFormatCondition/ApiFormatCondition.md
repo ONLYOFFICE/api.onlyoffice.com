@@ -15,7 +15,7 @@ Class representing a single format condition.
 | Formula2 | string | Returns or sets the second formula used by the format condition. |
 | NumberFormat | string | Returns or sets the number format applied to a cell when the conditional formatting rule evaluates to true. |
 | Operator | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | Returns the format condition operator. |
-| PTCondition | PTCondition | Returns the pivot table condition object. |
+| PTCondition | boolean \| null | Returns true if the rule is applied to a pivot table, otherwise null. |
 | Parent | [ApiRange](../ApiRange/ApiRange.md) | Returns the parent range object of the format condition. |
 | PercentRank | boolean | Returns or sets whether the rank is percentage-based. |
 | Priority | number | Returns or sets the priority of the condition. |
@@ -42,7 +42,7 @@ The following table lists the available methods.
 | [GetFormula2](./Methods/GetFormula2.md) | string | Returns the second formula used by the current conditional formatting rule. |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | Returns the number format applied to a cell when the conditional formatting rule evaluates to true. |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | Returns the format condition operator. |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | Returns the pivot table condition object. |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | Returns whether the conditional formatting rule is applied to a pivot table. |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the parent range object of the current format condition. |
 | [GetPriority](./Methods/GetPriority.md) | number | Returns the priority value of the conditional formatting rule. |
 | [GetScopeType](./Methods/GetScopeType.md) | [XlPivotConditionScope](../Enumeration/XlPivotConditionScope.md) | Returns the scope type of the conditional formatting rule. |

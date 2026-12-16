@@ -31,5 +31,5 @@ Set the paper size used when printing a worksheet in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 let pageSetup = worksheet.GetPageSetup();
-pageSetup.SetPaperSize("xlPaperA4");
+pageSetup.SetPaperSize("xlPaperLetter");
 ```

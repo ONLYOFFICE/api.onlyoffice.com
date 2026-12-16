@@ -1,6 +1,6 @@
 # GetPlaceholder
 
-Gets text field placeholder.
+Gets combobox field placeholder.
 
 ## Syntax
 

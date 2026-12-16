@@ -5,7 +5,7 @@ Sets the border which shall be displayed at the left of the current table cell.
 ## Syntax
 
 ```javascript
-expression.SetCellBorderLeft(sType, fSize, oApiFill);
+expression.SetCellBorderLeft(type, size, fill);
 ```
 
 `expression` - A variable that represents an [ApiTableCell](../ApiTableCell.md) class.
@@ -14,9 +14,9 @@ expression.SetCellBorderLeft(sType, fSize, oApiFill);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sType | Required | [BorderType](../../Enumeration/BorderType.md) |  | The cell bottom border style. |
-| fSize | Required | [mm](../../Enumeration/mm.md) |  | The width of the current border. |
-| oApiFill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the current border. |
+| type | Required | [BorderType](../../Enumeration/BorderType.md) |  | The cell left border style. |
+| size | Required | [mm](../../Enumeration/mm.md) |  | The width of the current border. |
+| fill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the current border. |
 
 ## Returns
 
@@ -27,7 +27,7 @@ boolean
 Add a colored border to the left side of a table cell in a presentation.
 
 ```javascript editor-pptx
-// How do I add a colored border to the left side of a table cell in a presentation?
+// Set the border type, size, and color of the left edge of a cell in a presentation.
 
 // Create a table and apply a left border with a solid color fill in a presentation.
 

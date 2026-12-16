@@ -14,7 +14,7 @@ expression.InsertTextForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [TextFormInsertPr](../../Enumeration/TextFormInsertPr.md) |  | Properties for inserting a text field. |
+| formPr | Optional | [TextFormInsertPr](../../Enumeration/TextFormInsertPr.md) |  | Properties for inserting a text field. |
 
 ## Returns
 

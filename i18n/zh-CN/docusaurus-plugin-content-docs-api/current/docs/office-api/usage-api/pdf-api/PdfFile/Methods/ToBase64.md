@@ -16,4 +16,4 @@ expression.ToBase64();
 
 ## 返回值
 
-Base64
+[Base64](../../Enumeration/Base64.md)

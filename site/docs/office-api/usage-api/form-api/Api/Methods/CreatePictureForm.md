@@ -14,7 +14,7 @@ expression.CreatePictureForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [PictureFormPr](../../Enumeration/PictureFormPr.md) |  | Picture form properties. |
+| formPr | Optional | [PictureFormPr](../../Enumeration/PictureFormPr.md) |  | Picture form properties. |
 
 ## Returns
 

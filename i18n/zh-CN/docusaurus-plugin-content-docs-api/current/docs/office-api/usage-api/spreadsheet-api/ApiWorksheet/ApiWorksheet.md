@@ -10,7 +10,7 @@
 | ActiveCell | [ApiRange](../ApiRange/ApiRange.md) | 返回表示活动单元格的对象。 |
 | AllProtectedRanges | [ApiProtectedRange](../ApiProtectedRange/ApiProtectedRange.md)[] | 返回当前工作表中的所有受保护区域。 |
 | AutoFilter | [ApiAutoFilter](../ApiAutoFilter/ApiAutoFilter.md) | 返回表示所有已应用自动筛选的 AutoFilter |
-| BottomMargin | number | 返回或设置以磅为单位的工作表底边距大小。 |
+| BottomMargin | number | 返回或设置工作表下边距的大小，以毫米为单位。 |
 | Cells | [ApiRange](../ApiRange/ApiRange.md) | 返回表示工作表上所有单元格的 ApiRange（不仅限于当前正在使用的单元格）。 |
 | Cols | [ApiRange](../ApiRange/ApiRange.md) | 返回表示列区域中所有单元格的 ApiRange。 |
 | Comments | [ApiComment](../ApiComment/ApiComment.md)[] | 返回当前工作表中的所有批注。 |
@@ -18,17 +18,17 @@
 | FreezePanes | [ApiFreezePanes](../ApiFreezePanes/ApiFreezePanes.md) | 返回当前工作表的冻结窗格。 |
 | Hyperlinks | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | 返回工作表上所有超链接的数组。 |
 | Index | number | 返回工作表索引。 |
-| LeftMargin | number | 返回或设置以磅为单位的工作表左边距大小。 |
+| LeftMargin | number | 返回或设置工作表左边距的大小，以毫米为单位。 |
 | Name | string | 返回或设置活动工作表的名称。 |
 | PageOrientation | [PageOrientation](../Enumeration/PageOrientation.md) | 返回或设置页面方向。 |
 | PageSetup | [ApiPageSetup](../ApiPageSetup/ApiPageSetup.md) | 返回当前工作表的页面设置对象。 |
 | PivotTables | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md)[] | 返回当前工作表中的所有数据透视表。 |
 | PrintGridlines | boolean | 返回或设置页面的 PrintGridlines 属性。 |
 | PrintHeadings | boolean | 返回或设置页面的 PrintHeadings 属性。 |
-| RightMargin | number | 返回或设置以磅为单位的工作表右边距大小。 |
+| RightMargin | number | 返回或设置工作表右边距的大小，以毫米为单位。 |
 | Rows | [ApiRange](../ApiRange/ApiRange.md) | 返回表示行区域中所有单元格的 ApiRange。 |
 | Selection | [ApiRange](../ApiRange/ApiRange.md) | 返回表示所选范围的对象。 |
-| TopMargin | number | 返回或设置以磅为单位的工作表顶边距大小。 |
+| TopMargin | number | 返回或设置工作表上边距的大小，以毫米为单位。 |
 | UsedRange | [ApiRange](../ApiRange/ApiRange.md) | 返回表示指定工作表上已用区域的 ApiRange。 |
 | Visible | boolean | 返回或设置工作表的可见性状态。 |
 
@@ -47,6 +47,7 @@
 | [AddProtectedRange](./Methods/AddProtectedRange.md) | [ApiProtectedRange](../ApiProtectedRange/ApiProtectedRange.md) \| null | 从当前工作表的选定数据区域创建指定类型的受保护区域。 |
 | [AddShape](./Methods/AddShape.md) | [ApiShape](../ApiShape/ApiShape.md) \| null | 使用指定的参数向当前工作表添加形状。 |
 | [AddWordArt](./Methods/AddWordArt.md) | [ApiDrawing](../ApiDrawing/ApiDrawing.md) \| null | 使用指定的参数向当前工作表添加艺术字对象。 |
+| [Copy](./Methods/Copy.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) \| null | 将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 “before” 和 “after” 参数，副本将放置在当前工作表之后。 |
 | [Delete](./Methods/Delete.md) | boolean | 删除当前工作表。 |
 | [FormatAsTable](./Methods/FormatAsTable.md) | boolean | 将当前工作表中选定的单元格范围格式化为表格（第一行格式化为标题行）。 |
 | [GetActiveCell](./Methods/GetActiveCell.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示活动单元格的对象。 |
@@ -61,12 +62,13 @@
 | [GetBottomMargin](./Methods/GetBottomMargin.md) | number | 返回工作表的底边距。 |
 | [GetCells](./Methods/GetCells.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 返回表示工作表上所有单元格的 ApiRange（不仅限于当前正在使用的单元格）。 |
 | [GetCols](./Methods/GetCols.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示列区域中所有单元格的 ApiRange 对象。 |
+| [GetCommentRanges](./Methods/GetCommentRanges.md) | [ApiRange](../ApiRange/ApiRange.md)[] | 按 GetComments 方法的顺序返回当前工作表的批注所附加的单元格。 |
 | [GetComments](./Methods/GetComments.md) | [ApiComment](../ApiComment/ApiComment.md)[] | 返回当前工作表中的所有批注。 |
 | [GetCustomXmlParts](./Methods/GetCustomXmlParts.md) | [ApiCustomXmlParts](../ApiCustomXmlParts/ApiCustomXmlParts.md) \| null | 检索与当前工作表关联的自定义 XML 管理器。 |
 | [GetDefName](./Methods/GetDefName.md) | [ApiName](../ApiName/ApiName.md) \| null | 按工作表名称返回 ApiName 对象。 |
 | [GetDefNames](./Methods/GetDefNames.md) | [ApiName](../ApiName/ApiName.md)[] | 返回 ApiName 对象数组。 |
 | [GetFreezePanes](./Methods/GetFreezePanes.md) | [ApiFreezePanes](../ApiFreezePanes/ApiFreezePanes.md) | 返回当前工作表的冻结窗格。 |
-| [GetHyperlinks](./Methods/GetHyperlinks.md) | ApiHyperlinks | 返回工作表上所有超链接的集合。 |
+| [GetHyperlinks](./Methods/GetHyperlinks.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | 返回工作表上所有超链接的数组。 |
 | [GetIndex](./Methods/GetIndex.md) | number | 返回工作表索引。 |
 | [GetLeftMargin](./Methods/GetLeftMargin.md) | number | 返回工作表的左边距。 |
 | [GetListObjects](./Methods/GetListObjects.md) | [ApiListObject](../ApiListObject/ApiListObject.md)[] | 返回表示工作表上格式化表格的 ApiListObject 对象数组。 |
@@ -88,7 +90,7 @@
 | [GetUsedRange](./Methods/GetUsedRange.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示指定工作表上已用区域的 ApiRange 对象。 |
 | [GetVisible](./Methods/GetVisible.md) | boolean | 返回工作表的可见性状态。 |
 | [GroupDrawings](./Methods/GroupDrawings.md) | [ApiGroup](../ApiGroup/ApiGroup.md) \| null | 在当前工作表中将绘图对象数组组合在一起。 |
-| [Move](./Methods/Move.md) | 无 | 将当前工作表移动到工作簿中的另一个位置。 |
+| [Move](./Methods/Move.md) | 无 | 将当前工作表移动到工作簿中的其他位置。必须且只能指定 "before" 或 "after" 参数中的一个。 |
 | [Paste](./Methods/Paste.md) | boolean | 将剪贴板的内容粘贴到当前工作表。 |
 | [RefreshAllPivots](./Methods/RefreshAllPivots.md) | 无 | 刷新当前工作表上的所有数据透视表。 |
 | [ReplaceCurrentImage](./Methods/ReplaceCurrentImage.md) | boolean | 用新图像替换当前图像。 |

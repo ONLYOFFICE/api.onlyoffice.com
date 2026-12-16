@@ -1,6 +1,6 @@
 # GetHyperlinks
 
-Returns a collection of all the hyperlinks on the worksheet.
+Returns an array of all the hyperlinks on the worksheet.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-ApiHyperlinks
+[ApiHyperlink](../../ApiHyperlink/ApiHyperlink.md)[]
 
 ## Example
 

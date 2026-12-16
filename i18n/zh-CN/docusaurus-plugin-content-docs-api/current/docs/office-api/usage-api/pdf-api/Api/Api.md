@@ -48,11 +48,11 @@ PDF API 的主类。用于获取当前文档，以及创建段落、表格、图
 | [CreateRadialGradientFill](./Methods/CreateRadialGradientFill.md) | [ApiFill](../ApiFill/ApiFill.md) | 创建径向渐变填充，使用所选径向渐变作为对象背景应用于对象。 |
 | [CreateRadiobuttonField](./Methods/CreateRadiobuttonField.md) | [ApiRadiobuttonField](../ApiRadiobuttonField/ApiRadiobuttonField.md) | 创建单选按钮字段。 |
 | [CreateRedactAnnot](./Methods/CreateRedactAnnot.md) | [ApiRedactAnnotation](../ApiRedactAnnotation/ApiRedactAnnotation.md) | 创建涂黑批注。 |
-| [CreateResetFormsAction](./Methods/CreateResetFormsAction.md) | [ApiHideShowFormsAction](../ApiHideShowFormsAction/ApiHideShowFormsAction.md) | 创建重置表单操作。 |
-| [CreateRichParaPr](./Methods/CreateRichParaPr.md) | [ApiParaPr](../ApiParaPr/ApiParaPr.md) | 创建空的富文本段落属性。 |
+| [CreateResetFormsAction](./Methods/CreateResetFormsAction.md) | [ApiResetFormsAction](../ApiResetFormsAction/ApiResetFormsAction.md) | 创建重置表单操作。 |
+| [CreateRichParaPr](./Methods/CreateRichParaPr.md) | [ApiRichParaPr](../ApiRichParaPr/ApiRichParaPr.md) | 创建空的富文本段落属性。 |
 | [CreateRichParagraph](./Methods/CreateRichParagraph.md) | [ApiRichParagraph](../ApiRichParagraph/ApiRichParagraph.md) | 创建新的富文本段落。 |
 | [CreateRichRun](./Methods/CreateRichRun.md) | [ApiRichRun](../ApiRichRun/ApiRichRun.md) | 创建新的富文本文字部分。 |
-| [CreateRichTextPr](./Methods/CreateRichTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 创建空的富文本属性。 |
+| [CreateRichTextPr](./Methods/CreateRichTextPr.md) | [ApiRichTextPr](../ApiRichTextPr/ApiRichTextPr.md) | 创建空的富文本属性。 |
 | [CreateRun](./Methods/CreateRun.md) | [ApiRun](../ApiRun/ApiRun.md) | 创建要插入到当前段落或表格中的新的较小文本块。 |
 | [CreateSchemeColor](./Methods/CreateSchemeColor.md) | [ApiSchemeColor](../ApiSchemeColor/ApiSchemeColor.md) | 从可用的配色方案中选择创建复杂配色方案。 |
 | [CreateShadow](./Methods/CreateShadow.md) | [ApiShadow](../ApiShadow/ApiShadow.md) | 创建可应用于图形对象的阴影。 |
@@ -73,8 +73,8 @@ PDF API 的主类。用于获取当前文档，以及创建段落、表格、图
 | [CreateUriAction](./Methods/CreateUriAction.md) | [ApiUriAction](../ApiUriAction/ApiUriAction.md) | 创建 URI 操作。 |
 | [EmusToMillimeters](./Methods/EmusToMillimeters.md) | [mm](../Enumeration/mm.md) | 将英制度量单位 (EMU) 转换为毫米。 |
 | [EmusToPoints](./Methods/EmusToPoints.md) | number | 将 EMU（英制度量单位）转换为磅。 |
-| [GetByInternalId](./Methods/GetByInternalId.md) | [FloatObject](../Enumeration/FloatObject.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| [ApiTableCell](../ApiTableCell/ApiTableCell.md) | 通过内部 ID 返回对象。 |
-| [GetDocument](./Methods/GetDocument.md) | [ApiDocument](../ApiDocument/ApiDocument.md) | 使用指定的文本字段属性创建文本字段。 |
+| [GetByInternalId](./Methods/GetByInternalId.md) | [FloatObject](../Enumeration/FloatObject.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| [ApiTableCell](../ApiTableCell/ApiTableCell.md) | 通过内部 ID 返回对象。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
+| [GetDocument](./Methods/GetDocument.md) | [ApiDocument](../ApiDocument/ApiDocument.md) | 返回当前文档。 |
 | [GetFullName](./Methods/GetFullName.md) | string | 返回当前打开文件的完整名称。 |
 | [HexColor](./Methods/HexColor.md) | [ApiColor](../ApiColor/ApiColor.md) | 从十六进制字符串创建颜色。 |
 | [InchesToPoints](./Methods/InchesToPoints.md) | number | 将英寸转换为磅。 |

@@ -53,6 +53,7 @@ The following table lists the available methods.
 | [EmusToMillimeters](./Methods/EmusToMillimeters.md) | [mm](../Enumeration/mm.md) | Converts English Metric Units (EMUs) to millimeters. |
 | [EmusToPoints](./Methods/EmusToPoints.md) | number | Converts EMUs (English Metric Units) to points. |
 | [FromJSON](./Methods/FromJSON.md) | None | Converts the specified JSON object into the Document Builder object of the corresponding type. |
+| [GetByInternalId](./Methods/GetByInternalId.md) | [Drawing](../Enumeration/Drawing.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiMaster](../ApiMaster/ApiMaster.md) \| null | Returns an object by its internal ID. Internal IDs are valid only for the current editing session: they stay the same while the presentation is open, but they are not saved to the file and can be different after the presentation is reopened. |
 | [GetFirstSlide](./Methods/GetFirstSlide.md) | [ApiSlide](../ApiSlide/ApiSlide.md) \| null \| undefined | Returns the first slide of the presentation. |
 | [GetFullName](./Methods/GetFullName.md) | string | Returns the full name of the currently opened file. |
 | [GetLastSlide](./Methods/GetLastSlide.md) | [ApiSlide](../ApiSlide/ApiSlide.md) \| null \| undefined | Returns the last slide of the presentation. |

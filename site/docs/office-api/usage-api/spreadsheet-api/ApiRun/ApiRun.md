@@ -11,7 +11,7 @@ The following table lists the available methods.
 | Method | Returns | Description |
 | ------ | ------- | ----------- |
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | Adds a line break to the current run position and starts the next element from a new line. |
-| [AddTabStop](./Methods/AddTabStop.md) | boolean | Adds a tab stop to the current run. |
+| [AddTabStop](./Methods/AddTabStop.md) | boolean | Adds a tab character to the end of the current run. Use the AddText method with the "\t" character instead. |
 | [AddText](./Methods/AddText.md) | boolean | Adds some text to the current run. |
 | [ClearContent](./Methods/ClearContent.md) | boolean | Clears the content from the current run. |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | Creates a copy of the current run. |
@@ -25,11 +25,13 @@ The following table lists the available methods.
 | [GetFontNames](./Methods/GetFontNames.md) | string[] | Returns all font names from all elements inside the current run. |
 | [GetFontSize](./Methods/GetFontSize.md) | [hps](../Enumeration/hps.md) \| null \| undefined | Gets the font size from the current text properties. |
 | [GetItalic](./Methods/GetItalic.md) | boolean \| null \| undefined | Gets the italic property from the current text properties. |
+| [GetLanguage](./Methods/GetLanguage.md) | string \| null \| undefined | Gets the language from the current text properties. |
 | [GetOutLine](./Methods/GetOutLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) | Gets the text outline from the current text properties. |
 | [GetSmallCaps](./Methods/GetSmallCaps.md) | boolean \| null \| undefined | Returns whether the text with the current text properties are displayed capitalized two points smaller than the actual font size. |
 | [GetSpacing](./Methods/GetSpacing.md) | [twips](../Enumeration/twips.md) \| null \| undefined | Gets the text spacing from the current text properties measured in twentieths of a point. |
 | [GetStrikeout](./Methods/GetStrikeout.md) | boolean \| null \| undefined | Gets the strikeout property from the current text properties. |
-| [GetTextFill](./Methods/GetTextFill.md) | [ApiFill](../ApiFill/ApiFill.md) | Gets the text fill from the current text properties. |
+| [GetText](./Methods/GetText.md) | string | Returns a text from the text run. |
+| [GetTextFill](./Methods/GetTextFill.md) | [ApiFill](../ApiFill/ApiFill.md) | Gets the text fill from the current text properties. This method is the same as [ApiTextPr#GetFill](../ApiTextPr/Methods/GetFill.md). |
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Returns the text properties of the current run. |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | Returns an ApiTextRange object that represents the part of the text contained in the current run. The run must be attached to the document before calling this method. |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | Gets the underline property from the current text properties. |
@@ -48,7 +50,7 @@ The following table lists the available methods.
 | [SetSpacing](./Methods/SetSpacing.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the text spacing measured in twentieths of a point. |
 | [SetStrikeout](./Methods/SetStrikeout.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Specifies that the contents of the run are displayed with a single horizontal line through the center of the line. |
 | [SetText](./Methods/SetText.md) | [ApiRun](../ApiRun/ApiRun.md) | Replaces the whole text of the current run with the specified text, keeping the run properties. |
-| [SetTextFill](./Methods/SetTextFill.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the text fill to the current text run. |
+| [SetTextFill](./Methods/SetTextFill.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the text fill to the current text run. This method is the same as [ApiTextPr#SetFill](../ApiTextPr/Methods/SetFill.md). |
 | [SetTextPr](./Methods/SetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the text properties to the current run. |
 | [SetUnderline](./Methods/SetUnderline.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Specifies that the contents of the run are displayed along with a line appearing directly below the character (less than all the spacing above and below the characters on the line). |
 | [SetVertAlign](./Methods/SetVertAlign.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Specifies the alignment which will be applied to the contents of the run in relation to the default appearance of the run text: |

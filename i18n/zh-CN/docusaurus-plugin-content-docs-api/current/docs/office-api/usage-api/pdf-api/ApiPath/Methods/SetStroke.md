@@ -22,10 +22,10 @@ expression.SetStroke(bStroke);
 
 ## 示例
 
-在 PDF 中绘制形状路径的轮廓。
+移除 PDF 中形状路径周围的轮廓。
 
 ```javascript editor-pdf
-// Add a border to a shape in a PDF.
+// Remove the border from a shape in a PDF.
 
 // Enable or disable the outline of a custom shape in a PDF.
 
@@ -36,7 +36,7 @@ let customGeometry = Api.CreateCustomGeometry();
 let path = customGeometry.AddPath();
 path.SetWidth(50 * 36000);
 path.SetHeight(50 * 36000);
-path.SetStroke(true);
+path.SetStroke(false);
 path.SetFill("norm");
 path.MoveTo(50 * 36000, 0);
 path.LineTo(70 * 36000, 45 * 36000);

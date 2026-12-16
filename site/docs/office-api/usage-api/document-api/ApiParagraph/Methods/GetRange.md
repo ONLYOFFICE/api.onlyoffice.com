@@ -16,8 +16,8 @@ expression.GetRange(Start, End);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Start | Required | Number |  | Start position index in the current element. |
-| End | Required | Number |  | End position index in the current element. |
+| Start | Optional | Number |  | Start position index in the current element. |
+| End | Optional | Number |  | End position index in the current element. |
 
 ## Returns
 

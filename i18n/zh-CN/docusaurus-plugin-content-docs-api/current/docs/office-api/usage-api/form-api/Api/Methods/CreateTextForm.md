@@ -14,7 +14,7 @@ expression.CreateTextForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [TextFormPr](../../Enumeration/TextFormPr.md) |  | 文本字段属性。 |
+| formPr | 可选 | [TextFormPr](../../Enumeration/TextFormPr.md) |  | 文本字段属性。 |
 
 ## 返回值
 

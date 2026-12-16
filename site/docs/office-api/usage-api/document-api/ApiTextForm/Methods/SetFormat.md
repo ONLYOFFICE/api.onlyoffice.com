@@ -1,6 +1,6 @@
 # SetFormat
 
-Sets the format for the current text field.
+Sets the format for the current text field. Returns false and keeps the current format if the format type is unknown, the mask is empty, or the regular expression is invalid.
 
 ## Syntax
 

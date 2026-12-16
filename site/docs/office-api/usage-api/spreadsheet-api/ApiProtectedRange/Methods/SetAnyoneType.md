@@ -32,5 +32,5 @@ Set the default access level that applies to all users of a protected range in a
 let worksheet = Api.GetActiveSheet();
 worksheet.AddProtectedRange("protectedRange", "Sheet1!$A$1:$B$1");
 let protectedRange = worksheet.GetProtectedRange("protectedRange");
-protectedRange.SetAnyoneType("CanView");
+protectedRange.SetAnyoneType("NotView");
 ```

@@ -15,13 +15,13 @@ expression.SetSort(key1, sSortOrder1, key2, sSortOrder2, key3, sSortOrder3, sHea
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | key1 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| String |  | 第一排序字段。 |
-| sSortOrder1 | 必需 | [SortOrder](../../Enumeration/SortOrder.md) |  | Key1 中指定值的排序顺序。 |
-| key2 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| String |  | 第二排序字段。 |
-| sSortOrder2 | 必需 | [SortOrder](../../Enumeration/SortOrder.md) |  | Key2 中指定值的排序顺序。 |
-| key3 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| String |  | 第三排序字段。 |
-| sSortOrder3 | 必需 | [SortOrder](../../Enumeration/SortOrder.md) |  | Key3 中指定值的排序顺序。 |
-| sHeader | 必需 | [SortHeader](../../Enumeration/SortHeader.md) |  | 指定第一行是否包含标题信息。 |
-| sOrientation | 必需 | [SortOrientation](../../Enumeration/SortOrientation.md) |  | 指定排序应按行（默认）还是按列。 |
+| sSortOrder1 | 可选 | [SortOrder](../../Enumeration/SortOrder.md) | "xlAscending" | Key1 中指定值的排序顺序。 |
+| key2 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| String |  | 第二排序字段。 |
+| sSortOrder2 | 可选 | [SortOrder](../../Enumeration/SortOrder.md) | "xlAscending" | Key2 中指定值的排序顺序。 |
+| key3 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| String |  | 第三排序字段。 |
+| sSortOrder3 | 可选 | [SortOrder](../../Enumeration/SortOrder.md) | "xlAscending" | Key3 中指定值的排序顺序。 |
+| sHeader | 可选 | [SortHeader](../../Enumeration/SortHeader.md) | "xlNo" | 指定第一行是否包含标题信息。 |
+| sOrientation | 可选 | [SortOrientation](../../Enumeration/SortOrientation.md) | "xlSortColumns" | 指定是按列（默认）还是按行排序。 |
 
 ## 返回值
 

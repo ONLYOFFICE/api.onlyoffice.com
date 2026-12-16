@@ -1,6 +1,6 @@
 # GetPTCondition
 
-Returns the pivot table condition object.
+Returns whether the conditional formatting rule is applied to a pivot table.
 
 ## Syntax
 
@@ -16,4 +16,4 @@ This method doesn't have any parameters.
 
 ## Returns
 
-PTCondition \| null
+boolean \| null

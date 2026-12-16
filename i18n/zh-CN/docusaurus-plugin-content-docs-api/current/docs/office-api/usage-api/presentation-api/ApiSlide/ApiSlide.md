@@ -20,6 +20,7 @@
 | [FollowLayoutBackground](./Methods/FollowLayoutBackground.md) | boolean | 将版式背景设置为幻灯片的背景。 |
 | [FollowMasterBackground](./Methods/FollowMasterBackground.md) | boolean | 将母版背景设置为幻灯片的背景。 |
 | [GetAllCharts](./Methods/GetAllCharts.md) | [ApiChart](../ApiChart/ApiChart.md)[] | 返回幻灯片中所有图表对象的数组。 |
+| [GetAllComments](./Methods/GetAllComments.md) | [ApiComment](../ApiComment/ApiComment.md)[] | 返回当前幻灯片中的所有批注。 |
 | [GetAllDrawings](./Methods/GetAllDrawings.md) | [Drawing](../Enumeration/Drawing.md)[] | 返回幻灯片中所有绘图对象的数组。 |
 | [GetAllImages](./Methods/GetAllImages.md) | [ApiImage](../ApiImage/ApiImage.md)[] | 返回幻灯片中所有图像对象的数组。 |
 | [GetAllOleObjects](./Methods/GetAllOleObjects.md) | [ApiOleObject](../ApiOleObject/ApiOleObject.md)[] | 返回幻灯片中所有 OLE 对象的数组。 |

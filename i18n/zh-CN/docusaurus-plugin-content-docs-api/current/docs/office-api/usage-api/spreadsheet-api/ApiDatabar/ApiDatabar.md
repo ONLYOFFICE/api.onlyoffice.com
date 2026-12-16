@@ -49,7 +49,7 @@ ApiDatabar 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md)
 | [GetNegativeBorderColor](./Methods/GetNegativeBorderColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null | 返回数据条的负值条边框颜色。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | 返回当条件格式规则计算结果为 true 时应用于单元格的数字格式。 |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | 返回数据透视表条件对象。 |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | 返回条件格式规则是否应用于数据透视表。 |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回当前格式条件的父区域对象。 |
 | [GetPercentMax](./Methods/GetPercentMax.md) | number | 返回数据条的百分比最大值。 |
 | [GetPercentMin](./Methods/GetPercentMin.md) | number | 返回数据条的百分比最小值。 |
@@ -63,13 +63,13 @@ ApiDatabar 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md)
 | [Modify](./Methods/Modify.md) | [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) \| null | 使用指定的参数修改当前格式条件。 |
 | [ModifyAppliesToRange](./Methods/ModifyAppliesToRange.md) | 无 | 修改当前条件格式规则所应用的单元格范围。 |
 | [SetAxisColor](./Methods/SetAxisColor.md) | 无 | 设置数据条条件格式规则的轴颜色。 |
-| [SetAxisPosition](./Methods/SetAxisPosition.md) | 无 | 设置数据条条件格式规则的轴位置。 |
+| [SetAxisPosition](./Methods/SetAxisPosition.md) | boolean | 设置数据条条件格式规则的轴位置。 |
 | [SetBarBorderColor](./Methods/SetBarBorderColor.md) | 无 | 设置数据条的边框颜色。 |
 | [SetBarColor](./Methods/SetBarColor.md) | 无 | 设置数据条的颜色。 |
-| [SetBarFillType](./Methods/SetBarFillType.md) | 无 | 设置数据条的填充类型。 |
+| [SetBarFillType](./Methods/SetBarFillType.md) | boolean | 设置数据条的填充类型。 |
 | [SetBorders](./Methods/SetBorders.md) | 无 | 设置条件格式规则的边框样式。 |
 | [SetDateOperator](./Methods/SetDateOperator.md) | 无 | 设置时间段条件的日期运算符。 |
-| [SetDirection](./Methods/SetDirection.md) | 无 | 设置数据条的方向。 |
+| [SetDirection](./Methods/SetDirection.md) | boolean | 设置数据条的方向。 |
 | [SetFillColor](./Methods/SetFillColor.md) | 无 | 使用先前创建的颜色对象为格式条件设置背景颜色。 |
 | [SetFirstPriority](./Methods/SetFirstPriority.md) | 无 | 将当前条件格式规则的优先级值设置为“1”，使其在工作表上的所有其他规则之前计算。 |
 | [SetLastPriority](./Methods/SetLastPriority.md) | 无 | 设置当前条件格式规则的计算顺序，使其在工作表上的所有其他规则之后计算。 |
@@ -80,11 +80,11 @@ ApiDatabar 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md)
 | [SetNegativeBarColor](./Methods/SetNegativeBarColor.md) | 无 | 设置数据条的负值条颜色。 |
 | [SetNegativeBorderColor](./Methods/SetNegativeBorderColor.md) | 无 | 设置数据条的负值条边框颜色。 |
 | [SetNumberFormat](./Methods/SetNumberFormat.md) | 无 | 设置当条件格式规则计算结果为 true 时应用于单元格的数字格式。 |
-| [SetPercentMax](./Methods/SetPercentMax.md) | 无 | 设置数据条的百分比最大值。 |
-| [SetPercentMin](./Methods/SetPercentMin.md) | 无 | 设置数据条的百分比最小值。 |
+| [SetPercentMax](./Methods/SetPercentMax.md) | boolean | 设置数据条的百分比最大值。 |
+| [SetPercentMin](./Methods/SetPercentMin.md) | boolean | 设置数据条的百分比最小值。 |
 | [SetPriority](./Methods/SetPriority.md) | 无 | 设置条件格式规则的优先级值。 |
 | [SetScopeType](./Methods/SetScopeType.md) | 无 | 设置条件格式规则的作用域类型。 |
-| [SetShowValue](./Methods/SetShowValue.md) | 无 | 指定数据条是否显示单元格值。 |
+| [SetShowValue](./Methods/SetShowValue.md) | boolean | 指定数据条是否显示单元格值。 |
 | [SetStopIfTrue](./Methods/SetStopIfTrue.md) | 无 | 设置如果此规则计算结果为 true，编辑器是否停止计算其他格式规则。 |
 | [SetText](./Methods/SetText.md) | 无 | 设置基于文本的条件格式规则中使用的文本值。 |
 | [SetTextOperator](./Methods/SetTextOperator.md) | 无 | 设置基于文本的条件格式规则的文本运算符。 |

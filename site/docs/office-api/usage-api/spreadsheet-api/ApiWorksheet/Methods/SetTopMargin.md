@@ -5,7 +5,7 @@ Sets the top margin of the sheet.
 ## Syntax
 
 ```javascript
-expression.SetTopMargin(nPoints);
+expression.SetTopMargin(margin);
 ```
 
 `expression` - A variable that represents an [ApiWorksheet](../ApiWorksheet.md) class.
@@ -14,7 +14,7 @@ expression.SetTopMargin(nPoints);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | Required | number |  | The top margin size measured in points. |
+| margin | Required | number |  | The top margin size measured in millimeters. |
 
 ## Returns
 

@@ -32,7 +32,7 @@ Count all elements in the document and display the totals before and after addin
 let doc = Api.GetDocument();
 let paragraph = doc.GetElement(0);
 paragraph.AddText("Number of document elements at this point: ");
-paragraph.AddTabStop();
+paragraph.AddText("\t");
 paragraph.AddText("" + doc.GetElementsCount());
 paragraph = Api.CreateParagraph();
 paragraph.AddText("Now we add one more paragraph and push it.");
@@ -40,7 +40,7 @@ doc.Push(paragraph);
 paragraph = Api.CreateParagraph();
 paragraph.AddText("Number of document elements after we added the second paragraph ");
 paragraph.AddText("but before we push the third one: ");
-paragraph.AddTabStop();
+paragraph.AddText("\t");
 paragraph.AddText("" + doc.GetElementsCount());
 doc.Push(paragraph);
 ```

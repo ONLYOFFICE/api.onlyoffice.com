@@ -1,6 +1,6 @@
 # AddTabStop
 
-Adds a tab stop to the current paragraph.
+Adds a tab character to the end of the current paragraph. Use the AddText method with the "\t" character instead.
 
 ## Syntax
 

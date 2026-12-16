@@ -24,7 +24,7 @@ The following table lists the available methods.
 | [GetTime](./Methods/GetTime.md) | Number | Returns the timestamp of the comment reply creation in the current time zone format. |
 | [GetTimeUTC](./Methods/GetTimeUTC.md) | Number | Returns the timestamp of the comment reply creation in UTC format. |
 | [GetUserId](./Methods/GetUserId.md) | string | Returns the user ID of the comment reply author. |
-| [SetAuthorName](./Methods/SetAuthorName.md) | None | Sets the comment reply author's name. |
+| [SetAuthorName](./Methods/SetAuthorName.md) | boolean | Sets the comment reply author's name. |
 | [SetText](./Methods/SetText.md) | None | Sets the comment reply text. |
 | [SetTime](./Methods/SetTime.md) | None | Sets the timestamp of the comment reply creation in the current time zone format. |
 | [SetTimeUTC](./Methods/SetTimeUTC.md) | None | Sets the timestamp of the comment reply creation in UTC format. |

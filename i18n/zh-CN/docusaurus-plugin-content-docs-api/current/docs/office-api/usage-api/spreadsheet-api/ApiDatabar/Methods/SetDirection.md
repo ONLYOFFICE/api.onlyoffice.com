@@ -18,7 +18,7 @@ expression.SetDirection(direction);
 
 ## 返回值
 
-此方法不返回任何数据。
+boolean
 
 ## 示例
 
