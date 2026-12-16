@@ -17,7 +17,7 @@ This [app](https://github.com/ONLYOFFICE/onlyoffice-liferay) enables users to ed
 
 - Currently, the following document formats can be opened and edited with this app: DOCM, DOCX, DOTM, DOTX, PDF, POTM, POTX, PPSM, PPSX, PPTM, PPTX, XLSB, XLSM, XLSX, XLTM, XLTX.
 - The following formats are available for viewing only: CSV, DJVU, DOC, DOT, DPS, DPT, EPUB, ET, ETT, FB2, FODP, FODS, FODT, HTM, HTML, HWP, HWPX, KEY, MD, MHT, MHTML, NUMBERS, ODG, ODP, ODS, ODT, OTP, OTS, OTT, OXPS, PAGES, POT, PPS, PPT, RTF, STW, SXC, SXI, SXW, TXT, VSDM, VSDX, VSSM, VSSX, VSTM, VSTX, WPS, WPT, XLS, XLT, XML, XPS.
-- The app will create a new **Edit in ONLYOFFICE** menu option within the **Documents and Media** section for Office documents. This allows multiple users to collaborate in real time and to save back those changes to Liferay.
+- The app will create a new **Edit with ONLYOFFICE** menu option within the **Documents and Media** section for Office documents. This allows multiple users to collaborate in real time and to save back those changes to Liferay.
 
 ## Installing ONLYOFFICE Docs
 
@@ -43,7 +43,7 @@ Run `gradle build`. The output `.jar` will be placed inside the `build/libs` dir
 
 The ONLYOFFICE integration follows the API documented [here](../basic-concepts.md).
 
-1. The user navigates to the **Documents and Media** section within Liferay and selects the **Edit in ONLYOFFICE** action.
+1. The user navigates to the **Documents and Media** section within Liferay and selects the **Edit with ONLYOFFICE** action.
 
 2. Liferay prepares a JSON object for ONLYOFFICE Docs with the following properties:
 
@@ -58,7 +58,7 @@ The ONLYOFFICE integration follows the API documented [here](../basic-concepts.m
 
 5. ONLYOFFICE Docs sends a POST request to *callbackUrl* to inform Liferay that a user is editing the document.
 
-6. Liferay locks the document, but still allows other users with write access to collaborate in real time with ONLYOFFICE Docs by keeping the **Edit in ONLYOFFICE** action available.
+6. Liferay locks the document, but still allows other users with write access to collaborate in real time with ONLYOFFICE Docs by keeping the **Edit with ONLYOFFICE** action available.
 
 7. When all users and client browsers are done with editing, they close the editing window.
 

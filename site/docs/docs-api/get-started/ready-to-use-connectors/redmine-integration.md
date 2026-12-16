@@ -88,15 +88,17 @@ Configure the plugin via the Redmine interface. Go to **Administration -> Plugin
 
 ### Advanced server settings
 
-- **ONLYOFFICE Docs address for internal requests from the server.**
-- **Server address for internal requests from ONLYOFFICE Docs.**
-- **Connect to the demo ONLYOFFICE Docs server.**
+These settings are optional. The two address fields are needed only when Redmine and ONLYOFFICE Docs cannot reach each other at their public addresses, for example, inside a Docker network. Leave them blank to use the public addresses.
+
+- **ONLYOFFICE Docs address for internal requests from the server**. The ONLYOFFICE Docs address that the Redmine server uses for its own requests, for example, `http://documentserver-internal/`.
+- **Server address for internal requests from ONLYOFFICE Docs**. The Redmine address that ONLYOFFICE Docs uses to download files and send the callback, for example, `http://redmine-internal:3000/`. It replaces the public Redmine address in these requests, so include the Redmine path if Redmine runs in a subdirectory.
+- **Connect to the demo ONLYOFFICE Docs server**. Uses the public demo server for 30 days instead of your own ONLYOFFICE Docs. While it is on, the three address fields, **Secret key** and **Authorization header** cannot be changed. Do not store private data on the demo server.
 
 ### Security
 
 - **Secret key**. Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your secret key in the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), then specify the same key in the settings page of the plugin. Leave blank to disable authentication.
-- **Authorization header.**
-- **Disable certificate verification (insecure).**
+- **Authorization header**. The HTTP header that carries the JWT, **Authorization** by default. Specify the same header in ONLYOFFICE Docs.
+- **Disable certificate verification (insecure)**. Turns off the SSL certificate check for requests from Redmine to ONLYOFFICE Docs, for example, for a self-signed certificate. Use it only for testing.
 
 ### Editor customization settings
 

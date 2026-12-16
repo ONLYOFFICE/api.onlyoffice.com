@@ -9,13 +9,15 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 <YoutubeVideo videoId="wkLTlJpmLQg"/>
 
-该[应用程序](https://github.com/ONLYOFFICE/onlyoffice-odoo)允许用户在 [Odoo](https://www.odoo.com/) 的“文档”模块中，借助 ONLYOFFICE 文档进行办公文档的编辑与协作。
+该[应用程序](https://github.com/ONLYOFFICE/onlyoffice-odoo)允许用户在 [Odoo](https://www.odoo.com/) 中，借助 ONLYOFFICE 文档进行办公文档的编辑与协作。
 
 ## 功能特性
 
 - 目前，可使用此应用程序打开和编辑的文档格式有：DOCM、DOCX、DOTM、DOTX、PDF、POTM、POTX、PPSM、PPSX、PPTM、PPTX、XLSB、XLSM、XLSX、XLTM、XLTX。
-- 仅支持查看的文档格式如下：CSV、DJVU、DOC、DOCXF、DOT、DPS、DPT、EPUB、ET、ETT、FB2、FODP、FODS、FODT、HTM、HTML、HWP、HWPX、KEY、MD、MHT、MHTML、NUMBERS、ODG、ODP、ODS、ODT、OFORM、OTP、OTS、OTT、OXPS、PAGES、POT、PPS、PPT、RTF、STW、SXC、SXI、SXW、TXT、VSDM、VSDX、VSSM、VSSX、VSTM、VSTX、WPS、WPT、XLS、XLT、XML、XPS。
-- 该应用程序会在文档库中为 Office 文档创建一个新的**在 ONLYOFFICE 中打开**菜单项。这使得多个用户能够实时协作，并将更改保存回 Odoo。
+- 仅支持查看的文档格式如下：CSV、DJVU、DOC、DOT、DPS、DPT、EPUB、ET、ETT、FB2、FODP、FODS、FODT、HTM、HTML、HWP、HWPX、KEY、MD、MHT、MHTML、NUMBERS、ODG、ODP、ODS、ODT、OTP、OTS、OTT、OXPS、PAGES、POT、PPS、PPT、RTF、STW、SXC、SXI、SXW、TXT、VSDM、VSDX、VSSM、VSSX、VSTM、VSTX、WPS、WPT、XLS、XLT、XML、XPS。
+- 主模块 **ONLYOFFICE**（*onlyoffice_odoo*）用于处理 Odoo 记录和消息中的附件，例如 CRM 和 Discuss 中的附件。
+- 如需处理**文档**应用（仅在 Odoo 企业版中提供）中的文件，请安装 **ONLYOFFICE Documents** 模块（*onlyoffice_odoo_documents*）。该模块依赖主模块。
+- 该应用程序会为 Office 文档创建一个新的**在 ONLYOFFICE 中打开**选项。这使得多个用户能够实时协作，并将更改保存回 Odoo。
 
 ## 安装 ONLYOFFICE 文档
 
@@ -69,7 +71,7 @@ ONLYOFFICE 演示模板仅会添加到已安装的 Odoo 模块中（指 ONLYOFFI
 https://<documentserver>/
 ```
 
-其中，**文档服务器地址**是安装了 **ONLYOFFICE 文档**的服务器名称。该地址必须能被用户浏览器和 Odoo 服务器访问。Odoo 服务器地址也必须能被 **ONLYOFFICE 文档**访问，以确保正常工作。您可以[注册](https://www.onlyoffice.com/zh/signup?from=api)一个免费的 ONLYOFFICE 云，并使用其公共 IP 地址或公共 DNS，这些地址或 DNS 可以在云控制台的**实例**部分找到。
+其中，**文档服务器地址**是安装了 **ONLYOFFICE 文档**的服务器名称。该地址必须能被用户浏览器和 Odoo 服务器访问。Odoo 服务器地址也必须能被 **ONLYOFFICE 文档**访问，以确保正常工作。您也可以[注册](https://www.onlyoffice.com/zh/signup?from=api) ONLYOFFICE Docs Connect，并使用其提供的 ONLYOFFICE 文档地址。
 
 :::warning
 从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 Odoo 配置页面指定您自己的**密钥**。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。

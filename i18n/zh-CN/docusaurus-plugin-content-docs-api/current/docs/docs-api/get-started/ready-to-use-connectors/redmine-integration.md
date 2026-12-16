@@ -86,15 +86,17 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 ### 高级服务器设置
 
-- **服务器内部请求的 ONLYOFFICE 文档地址。**
-- **ONLYOFFICE 文档内部请求的服务器地址。**
-- **连接到演示 ONLYOFFICE 文档服务器。**
+这些设置是可选的。仅当 Redmine 和 ONLYOFFICE 文档无法通过公共地址相互访问时（例如，在 Docker 网络内部），才需要填写两个地址字段。将其留空则使用公共地址。
+
+- **服务器内部请求的 ONLYOFFICE 文档地址**：Redmine 服务器向 ONLYOFFICE 文档发送请求时使用的地址，例如 `http://documentserver-internal/`。
+- **ONLYOFFICE 文档内部请求的服务器地址**：ONLYOFFICE 文档下载文件和发送回调时使用的 Redmine 地址，例如 `http://redmine-internal:3000/`。该地址会替换这些请求中的 Redmine 公共地址，因此如果 Redmine 运行在子目录中，请包含 Redmine 路径。
+- **连接到演示 ONLYOFFICE 文档服务器**：在 30 天内使用公共演示服务器代替您自己的 ONLYOFFICE 文档。启用期间，三个地址字段、**密钥**和**授权标头**无法更改。请勿在演示服务器上存储隐私数据。
 
 ### 安全设置
 
 - **密钥**：从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中指定您的密钥，然后在插件的设置页面中指定相同的密钥。留空则会禁用身份验证。
-- **授权标头。**
-- **禁用证书验证（不安全）。**
+- **授权标头**：传递 JWT 的 HTTP 标头，默认为 **Authorization**。请在 ONLYOFFICE 文档中指定相同的标头。
+- **禁用证书验证（不安全）**：关闭 Redmine 向 ONLYOFFICE 文档发送请求时的 SSL 证书校验，例如在使用自签名证书时。仅用于测试。
 
 ### 编辑器自定义设置
 

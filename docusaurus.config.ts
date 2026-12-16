@@ -163,6 +163,7 @@ const config: Config = {
   ],
 
   plugins: [
+    '@docsearch/docusaurus-adapter',
     [
       '@docusaurus/plugin-google-gtag',
       {
@@ -444,14 +445,16 @@ const config: Config = {
       darkTheme: prismThemes.vsDark,
       additionalLanguages: ["bash", "batch", "php", "csharp", "java", "ruby", "json5"],
     },
-    algolia: {
+    // Read by @docsearch/docusaurus-adapter (see `plugins`). Naming the key `algolia` would
+    // make preset-classic load @docusaurus/theme-search-algolia beside it.
+    docsearch: {
       appId: '59O6KESY1Y',
       apiKey: 'b7dbab0357490826b892aeb2aad32810',
 
-      indexName: 'api-onlyoffice',
+      indices: [{name: 'api-onlyoffice'}],
       contextualSearch: true,
 
-      askAi: '32b7bad9-1d08-4403-b762-e98ac3b2874c'
+      askAi: {agentId: '32b7bad9-1d08-4403-b762-e98ac3b2874c'},
     },
     languageTabs: [
       {

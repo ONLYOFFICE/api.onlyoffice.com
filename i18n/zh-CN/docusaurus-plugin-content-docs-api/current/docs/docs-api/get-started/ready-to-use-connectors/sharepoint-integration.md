@@ -15,7 +15,7 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 - 目前，可编辑的文档格式有：DOCX、XLSX、PPTX。
 - 仅支持查看的文档格式如下：PDF、DJVU、TXT、CSV、ODT、ODS、ODP、DOC、XLS、PPT、PPS、EPUB、RTF、HTML、HTM、MHT、XPS。
-- 该插件会在 Office 文档的文件上下文菜单和功能区中新增一个**在 ONLYOFFICE 中编辑**的菜单项。这支持多个用户实时协作，并将更改保存回 SharePoint。
+- 该插件会在 Office 文档的文件上下文菜单和功能区中新增一个**在 ONLYOFFICE 中打开**的菜单项。这支持多个用户实时协作，并将更改保存回 SharePoint。
 
 ## 安装 ONLYOFFICE 文档
 
@@ -105,7 +105,7 @@ https://<documentserver>/
 
 ONLYOFFICE 集成遵循[此处](../basic-concepts.md)记录的 API 规范。
 
-1. 用户在 SharePoint 中导航到一个文档，然后在上下文菜单或功能区中选择**在 ONLYOFFICE 中编辑**操作。
+1. 用户在 SharePoint 中导航到一个文档，然后在上下文菜单或功能区中选择**在 ONLYOFFICE 中打开**操作。
 
 2. SharePoint 向编辑器页面发出请求（URL 格式为： */\_layouts/15/Onlyoffice/editorPage.aspx?SPListItemId=\{ItemId\}\&SPListURLDir=\{ListUrlDir\}\&action=track*）。
 

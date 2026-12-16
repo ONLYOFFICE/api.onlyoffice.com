@@ -17,9 +17,11 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@docsearch/core": "^4.6.3",
-    "@docsearch/css": "^4.6.3",
-    "@docsearch/sidepanel": "^4.6.3",
+    "@docsearch/core": "^5.3.0",
+    "@docsearch/css": "^5.3.0",
+    "@docsearch/docusaurus-adapter": "^5.3.0",
+    "@docsearch/react": "^5.3.0",
+    "@docsearch/sidepanel": "^5.3.0",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/plugin-google-gtag": "^3.10.2",

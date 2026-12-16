@@ -30,22 +30,26 @@ The easiest way to start an instance of ONLYOFFICE Docs is to use [Docker](https
 
 ## Installing ONLYOFFICE app for Confluence
 
-Upload the compiled *target/onlyoffice-confluence-plugin.jar* to Confluence on the **Manage add-ons** page.
+Upload the compiled *target/onlyoffice-confluence-plugin.jar* to Confluence on the **Manage apps** page.
 
 The latest compiled package files are available [here](https://github.com/onlyoffice/onlyoffice-confluence/releases) and on [Atlassian Marketplace](https://marketplace.atlassian.com/apps/1218214/onlyoffice-connector-for-confluence?tab=overview&hosting=datacenter).
 
 You can also install the app from Confluence administration panel:
 
 1. Log in to your Confluence instance as an administrator.
-2. Navigate to the **Manage add-ons** page.
+2. Navigate to the **Manage apps** page.
 3. Click **Find new apps** or **Find new add-ons** on the left panel.
-4. Locate **ONLYOFFICE Connector for Confluence** using search. Results will include the add-on versions compatible with your Confluence instance.
+4. Locate **ONLYOFFICE app for Confluence** using search. Results will include the app versions compatible with your Confluence instance.
 5. Click **Install** to download and install the app.
 6. Now you can click **Close** in the **Installed and ready to go** dialog.
 
+:::note
+On Confluence Data Center 11.0.0, the **Find new apps** search does not work, so upload the app file instead. The **Upload app** button is hidden by default. To show it, set the `upm.plugin.upload.enabled=true` system property.
+:::
+
 ## Configuring ONLYOFFICE app for Confluence
 
-Find the uploaded **ONLYOFFICE Connector for Confluence** on the **Manage add-ons** page. Click **Configure** and enter the name of the server with ONLYOFFICE Docs installed:
+Find the uploaded **ONLYOFFICE app for Confluence** on the **Manage apps** page. Click **Configure** and enter the name of the server with ONLYOFFICE Docs installed:
 
 ```sh
 https://<documentserver>/

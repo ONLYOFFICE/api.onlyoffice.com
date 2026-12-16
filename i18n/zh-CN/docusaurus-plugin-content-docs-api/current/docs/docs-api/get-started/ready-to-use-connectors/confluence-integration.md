@@ -28,22 +28,26 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 ## 安装 Confluence ONLYOFFICE 集成应用程序
 
-在 Confluence 的**管理插件**页面上传已编译的*target/onlyoffice-confluence-plugin.jar*文件。
+在 Confluence 的**管理应用**页面上传已编译的*target/onlyoffice-confluence-plugin.jar*文件。
 
 最新的编译包文件可在[这里](https://github.com/onlyoffice/onlyoffice-confluence/releases)以及 [Atlassian 应用市场](https://marketplace.atlassian.com/apps/1218214/onlyoffice-connector-for-confluence?tab=overview&hosting=datacenter)获取。
 
 您也可以从 Confluence 管理面板安装该应用程序：
 
 1. 以管理员身份登录您的 Confluence 实例。
-2. 导航至**管理插件**页面。
+2. 导航至**管理应用**页面。
 3. 点击左侧面板中的**查找新应用程序**或**查找新插件**。
-4. 通过搜索找到 **ONLYOFFICE Connector for Confluence**。搜索结果将包含与您的 Confluence 实例兼容的插件版本。
+4. 通过搜索找到 **ONLYOFFICE app for Confluence**。搜索结果将包含与您的 Confluence 实例兼容的应用版本。
 5. 点击**安装**以下载并安装该应用程序。
 6. 现在您可以在**已安装并准备就绪**对话框中点击**关闭**。
 
+:::note
+在 Confluence Data Center 11.0.0 中，**查找新应用程序**的搜索功能不可用，请改为上传应用文件。**上传应用**按钮默认隐藏。要显示该按钮，请设置系统属性 `upm.plugin.upload.enabled=true`。
+:::
+
 ## 配置 Confluence ONLYOFFICE 集成应用程序
 
-在**管理插件**页面找到已上传的 **ONLYOFFICE Connector for Confluence**。点击**配置**，然后输入安装了 ONLYOFFICE 文档的服务器名称：
+在**管理应用**页面找到已上传的 **ONLYOFFICE app for Confluence**。点击**配置**，然后输入安装了 ONLYOFFICE 文档的服务器名称：
 
 ```sh
 https://<documentserver>/

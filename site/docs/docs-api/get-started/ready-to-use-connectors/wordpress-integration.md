@@ -41,22 +41,22 @@ git clone https://github.com/ONLYOFFICE/onlyoffice-wordpress
 
 ## Configuring ONLYOFFICE Docs plugin for WordPress
 
-Configure the plugin via the WordPress interface. Go to the **WordPress administrative dashboard**, open the **ONLYOFFICE** section, and navigate to **Settings**. Specify the following parameters:
+Configure the plugin via the WordPress interface. Go to the **WordPress administrative dashboard**, open the **ONLYOFFICE Docs** section, and navigate to **Settings**. Specify the following parameters:
 
 - **Document Editing Service address**. The URL of the installed ONLYOFFICE Docs.
 - **Document server JWT secret key**. Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your own secret key in the WordPress administrative configuration. In the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), specify the same secret key and enable the validation.
 
 ## Using ONLYOFFICE Docs plugin for WordPress
 
-The ONLYOFFICE Docs plugin allows WordPress administrators to open files for collaborative editing using ONLYOFFICE Docs (online document editors). In published posts, the editors are visible to all WordPress site visitors (both authorized and unauthorized) in the **Embedded** mode only.
+The ONLYOFFICE Docs plugin allows WordPress users to open files for collaborative editing using ONLYOFFICE Docs (online document editors). In published posts, files are available to all WordPress site visitors (both authorized and unauthorized), either in the embedded editor or as a link that opens the file in the editor.
 
 ### Editing files uploaded to WordPress
 
-All uploaded files from the **Media** section will appear on the **ONLYOFFICE -> Files** page. The editor opens in the same tab by clicking on the file name. Users with administrator rights are able to co-edit documents. All the changes are saved in the same file.
+All uploaded files from the **Media** section will appear on the **ONLYOFFICE Docs -> Files** page. This page is available to users who can upload files. The editor opens in a new tab by clicking on the file name. Users can co-edit the files that their WordPress role allows them to edit, and open other files for viewing. All the changes are saved in the same file.
 
 ### Creating a post
 
-When creating a post, you can add the ONLYOFFICE element (block) and then upload a new file or select one from the **Media Library**. The added file will be displayed as the ONLYOFFICE logo with the file name in the currently edited post. After the post is published (when you press the **Publish** or **Update** button), your WordPress site visitors will have access to this file for viewing in the **Embedded** mode.
+When creating a post, you can add the ONLYOFFICE Docs element (block) and then upload a new file or select one from the **Media Library**. The added file will be displayed as the ONLYOFFICE logo with the file name in the currently edited post. After the post is published (when you press the **Publish** or **Update** button), your WordPress site visitors will have access to this file. In the block settings, choose how it is displayed: **Embedded** shows the file on the page for viewing, and **Link** adds a link and an **Open in ONLYOFFICE** button that open the file in the editor.
 
 ## How it works
 

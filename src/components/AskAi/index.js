@@ -1,20 +1,19 @@
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
-// The `askAi` config for the search modal and the sidepanel: DocSearch 4's experimental Agent
-// Studio backend, with `themeConfig.algolia.askAi` as the agent id. The agent takes search
-// parameters keyed by index name and rejects any other key, so the locale filter goes in as that
-// index's `filters` string. Only the locale: the theme's contextual hook also adds the docs
-// version tags, but it needs the docs providers, which Root.js sits outside of.
+// The Ask AI config shared by the search modal (src/theme/SearchBar) and the floating sidepanel
+// (src/theme/Root.js): the Agent Studio agent from `themeConfig.docsearch.askAi`, with the locale
+// filter as that index's `filters` string. Only the locale: the adapter's own contextual filters
+// would also restrict the agent to the current docs version tags, which hides the other sections
+// from a page outside the docs (the changelog), and Root.js sits outside the docs providers anyway.
 export function useAskAi() {
   const {siteConfig, i18n} = useDocusaurusContext();
-  const {algolia} = siteConfig.themeConfig;
+  const {docsearch} = siteConfig.themeConfig;
+  const indexName = docsearch.indices[0].name;
 
   return {
-    appId: algolia.appId,
-    apiKey: algolia.apiKey,
-    indexName: algolia.indexName,
-    assistantId: algolia.askAi.assistantId,
-    agentStudio: true,
-    searchParameters: {[algolia.indexName]: {filters: `language:"${i18n.currentLocale}"`}},
+    appId: docsearch.appId,
+    apiKey: docsearch.apiKey,
+    agentId: docsearch.askAi.agentId,
+    searchParameters: {[indexName]: {filters: `language:"${i18n.currentLocale}"`}},
   };
 }
