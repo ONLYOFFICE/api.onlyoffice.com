@@ -2,6 +2,550 @@
 
 The list of changes for Office JavaScript API.
 
+## Version 10.0.5
+
+### Breaking changes
+
+- Removed the `ApiShd` class, the `Api/CreateShd` method, and the `ShdType` type from Spreadsheet API, which does not support them. Document API, Presentation API, and PDF API still have [ApiShd](../usage-api/document-api/ApiShd/ApiShd.md).
+
+### Document methods
+
+#### ApiBlockLvlSdt methods
+
+- Added the [ApiBlockLvlSdt/MoveCursorToEnd](../usage-api/document-api/ApiBlockLvlSdt/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiBlockLvlSdt/MoveCursorToStart](../usage-api/document-api/ApiBlockLvlSdt/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiBookmark methods
+
+- Added the [ApiBookmark/MoveCursorToEnd](../usage-api/document-api/ApiBookmark/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiBookmark/MoveCursorToStart](../usage-api/document-api/ApiBookmark/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiChart methods
+
+- Added the [ApiChart/MoveCursorToEnd](../usage-api/document-api/ApiChart/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiChart/MoveCursorToStart](../usage-api/document-api/ApiChart/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiCheckBoxForm methods
+
+- Added the [ApiCheckBoxForm/GetId](../usage-api/document-api/ApiCheckBoxForm/Methods/GetId.md) method to Document API.
+- Added the [ApiCheckBoxForm/MoveCursorToEnd](../usage-api/document-api/ApiCheckBoxForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiCheckBoxForm/MoveCursorToStart](../usage-api/document-api/ApiCheckBoxForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiCheckBoxForm/SetId](../usage-api/document-api/ApiCheckBoxForm/Methods/SetId.md) method to Document API.
+
+#### ApiComboBoxForm methods
+
+- Added the [ApiComboBoxForm/GetId](../usage-api/document-api/ApiComboBoxForm/Methods/GetId.md) method to Document API.
+- Added the [ApiComboBoxForm/MoveCursorToEnd](../usage-api/document-api/ApiComboBoxForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiComboBoxForm/MoveCursorToStart](../usage-api/document-api/ApiComboBoxForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiComboBoxForm/SetId](../usage-api/document-api/ApiComboBoxForm/Methods/SetId.md) method to Document API.
+
+#### ApiComment methods
+
+- Added the [ApiComment/MoveCursorToEnd](../usage-api/document-api/ApiComment/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiComment/MoveCursorToStart](../usage-api/document-api/ApiComment/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiComplexForm methods
+
+- Added the [ApiComplexForm/GetId](../usage-api/document-api/ApiComplexForm/Methods/GetId.md) method to Document API.
+- Added the [ApiComplexForm/MoveCursorToEnd](../usage-api/document-api/ApiComplexForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiComplexForm/MoveCursorToStart](../usage-api/document-api/ApiComplexForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiComplexForm/SetId](../usage-api/document-api/ApiComplexForm/Methods/SetId.md) method to Document API.
+
+#### ApiCustomProperties methods
+
+- Added the [ApiCustomProperties/Delete](../usage-api/document-api/ApiCustomProperties/Methods/Delete.md) method to Document API.
+- Added the [ApiCustomProperties/DeleteAll](../usage-api/document-api/ApiCustomProperties/Methods/DeleteAll.md) method to Document API.
+
+#### ApiDateForm methods
+
+- Added the [ApiDateForm/GetId](../usage-api/document-api/ApiDateForm/Methods/GetId.md) method to Document API.
+- Added the [ApiDateForm/MoveCursorToEnd](../usage-api/document-api/ApiDateForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiDateForm/MoveCursorToStart](../usage-api/document-api/ApiDateForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiDateForm/SetId](../usage-api/document-api/ApiDateForm/Methods/SetId.md) method to Document API.
+
+#### ApiDocument methods
+
+- Added the [ApiDocument/MoveCursorToElement](../usage-api/document-api/ApiDocument/Methods/MoveCursorToElement.md) method to Document API.
+
+#### ApiDocumentContent methods
+
+- Added the [ApiDocumentContent/MoveCursorToEnd](../usage-api/document-api/ApiDocumentContent/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiDocumentContent/MoveCursorToStart](../usage-api/document-api/ApiDocumentContent/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiDocumentVisitor methods
+
+- Added the [ApiDocumentVisitor/BlockLevelSdt](../usage-api/document-api/ApiDocumentVisitor/Methods/BlockLevelSdt.md) method to Document API.
+- Added the [ApiDocumentVisitor/BlockLevelSdtEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/BlockLevelSdtEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/Form](../usage-api/document-api/ApiDocumentVisitor/Methods/Form.md) method to Document API.
+- Added the [ApiDocumentVisitor/InlineLevelSdt](../usage-api/document-api/ApiDocumentVisitor/Methods/InlineLevelSdt.md) method to Document API.
+- Added the [ApiDocumentVisitor/InlineLevelSdtEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/InlineLevelSdtEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/Paragraph](../usage-api/document-api/ApiDocumentVisitor/Methods/Paragraph.md) method to Document API.
+- Added the [ApiDocumentVisitor/ParagraphEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/ParagraphEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/Run](../usage-api/document-api/ApiDocumentVisitor/Methods/Run.md) method to Document API.
+- Added the [ApiDocumentVisitor/RunEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/RunEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/Table](../usage-api/document-api/ApiDocumentVisitor/Methods/Table.md) method to Document API.
+- Added the [ApiDocumentVisitor/TableCell](../usage-api/document-api/ApiDocumentVisitor/Methods/TableCell.md) method to Document API.
+- Added the [ApiDocumentVisitor/TableCellEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/TableCellEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/TableEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/TableEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/TableRow](../usage-api/document-api/ApiDocumentVisitor/Methods/TableRow.md) method to Document API.
+- Added the [ApiDocumentVisitor/TableRowEnd](../usage-api/document-api/ApiDocumentVisitor/Methods/TableRowEnd.md) method to Document API.
+- Added the [ApiDocumentVisitor/Text](../usage-api/document-api/ApiDocumentVisitor/Methods/Text.md) method to Document API.
+- Added the [ApiDocumentVisitor/Traverse](../usage-api/document-api/ApiDocumentVisitor/Methods/Traverse.md) method to Document API.
+
+#### ApiDrawing methods
+
+- Added the [ApiDrawing/MoveCursorToEnd](../usage-api/document-api/ApiDrawing/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiDrawing/MoveCursorToStart](../usage-api/document-api/ApiDrawing/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiFormBase methods
+
+- Added the [ApiFormBase/GetId](../usage-api/document-api/ApiFormBase/Methods/GetId.md) method to Document API.
+- Added the [ApiFormBase/MoveCursorToEnd](../usage-api/document-api/ApiFormBase/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiFormBase/MoveCursorToStart](../usage-api/document-api/ApiFormBase/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiFormBase/SetId](../usage-api/document-api/ApiFormBase/Methods/SetId.md) method to Document API.
+
+#### ApiGroup methods
+
+- Added the [ApiGroup/MoveCursorToEnd](../usage-api/document-api/ApiGroup/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiGroup/MoveCursorToStart](../usage-api/document-api/ApiGroup/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiHyperlink methods
+
+- Added the [ApiHyperlink/MoveCursorToEnd](../usage-api/document-api/ApiHyperlink/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiHyperlink/MoveCursorToStart](../usage-api/document-api/ApiHyperlink/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiImage methods
+
+- Added the [ApiImage/MoveCursorToEnd](../usage-api/document-api/ApiImage/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiImage/MoveCursorToStart](../usage-api/document-api/ApiImage/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiInlineLvlSdt methods
+
+- Added the [ApiInlineLvlSdt/MoveCursorToEnd](../usage-api/document-api/ApiInlineLvlSdt/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiInlineLvlSdt/MoveCursorToStart](../usage-api/document-api/ApiInlineLvlSdt/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiMath methods
+
+- Added the [ApiMath/MoveCursorToEnd](../usage-api/document-api/ApiMath/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiMath/MoveCursorToStart](../usage-api/document-api/ApiMath/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiOleObject methods
+
+- Added the [ApiOleObject/MoveCursorToEnd](../usage-api/document-api/ApiOleObject/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiOleObject/MoveCursorToStart](../usage-api/document-api/ApiOleObject/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiPictureForm methods
+
+- Added the [ApiPictureForm/GetId](../usage-api/document-api/ApiPictureForm/Methods/GetId.md) method to Document API.
+- Added the [ApiPictureForm/MoveCursorToEnd](../usage-api/document-api/ApiPictureForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiPictureForm/MoveCursorToStart](../usage-api/document-api/ApiPictureForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiPictureForm/SetId](../usage-api/document-api/ApiPictureForm/Methods/SetId.md) method to Document API.
+
+#### ApiRange methods
+
+- Added the [ApiRange/MoveCursorToEnd](../usage-api/document-api/ApiRange/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiRange/MoveCursorToStart](../usage-api/document-api/ApiRange/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiRun methods
+
+- Added the [ApiRun/MoveCursorToEnd](../usage-api/document-api/ApiRun/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiRun/MoveCursorToStart](../usage-api/document-api/ApiRun/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiShape methods
+
+- Added the [ApiShape/FitText](../usage-api/document-api/ApiShape/Methods/FitText.md) method to Document API.
+- Added the [ApiShape/MoveCursorToEnd](../usage-api/document-api/ApiShape/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiShape/MoveCursorToStart](../usage-api/document-api/ApiShape/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiSignatureForm methods
+
+- Added the [ApiSignatureForm/GetId](../usage-api/document-api/ApiSignatureForm/Methods/GetId.md) method to Document API.
+- Added the [ApiSignatureForm/MoveCursorToEnd](../usage-api/document-api/ApiSignatureForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiSignatureForm/MoveCursorToStart](../usage-api/document-api/ApiSignatureForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiSignatureForm/SetId](../usage-api/document-api/ApiSignatureForm/Methods/SetId.md) method to Document API.
+
+#### ApiSmartArt methods
+
+- Added the [ApiSmartArt/MoveCursorToEnd](../usage-api/document-api/ApiSmartArt/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiSmartArt/MoveCursorToStart](../usage-api/document-api/ApiSmartArt/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiTable methods
+
+- Added the [ApiTable/MoveCursorToEnd](../usage-api/document-api/ApiTable/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiTable/MoveCursorToStart](../usage-api/document-api/ApiTable/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiTableCell methods
+
+- Added the [ApiTableCell/MoveCursorToEnd](../usage-api/document-api/ApiTableCell/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiTableCell/MoveCursorToStart](../usage-api/document-api/ApiTableCell/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiTableRow methods
+
+- Added the [ApiTableRow/MoveCursorToEnd](../usage-api/document-api/ApiTableRow/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiTableRow/MoveCursorToStart](../usage-api/document-api/ApiTableRow/Methods/MoveCursorToStart.md) method to Document API.
+
+#### ApiTextForm methods
+
+- Added the [ApiTextForm/GetId](../usage-api/document-api/ApiTextForm/Methods/GetId.md) method to Document API.
+- Added the [ApiTextForm/MoveCursorToEnd](../usage-api/document-api/ApiTextForm/Methods/MoveCursorToEnd.md) method to Document API.
+- Added the [ApiTextForm/MoveCursorToStart](../usage-api/document-api/ApiTextForm/Methods/MoveCursorToStart.md) method to Document API.
+- Added the [ApiTextForm/SetId](../usage-api/document-api/ApiTextForm/Methods/SetId.md) method to Document API.
+
+### Form methods
+
+#### ApiCheckBoxForm methods
+
+- Added the [ApiCheckBoxForm/GetId](../usage-api/form-api/ApiCheckBoxForm/Methods/GetId.md) method to Form API.
+- Added the [ApiCheckBoxForm/SetId](../usage-api/form-api/ApiCheckBoxForm/Methods/SetId.md) method to Form API.
+
+#### ApiComboBoxForm methods
+
+- Added the [ApiComboBoxForm/GetId](../usage-api/form-api/ApiComboBoxForm/Methods/GetId.md) method to Form API.
+- Added the [ApiComboBoxForm/SetId](../usage-api/form-api/ApiComboBoxForm/Methods/SetId.md) method to Form API.
+
+#### ApiComplexForm methods
+
+- Added the [ApiComplexForm/GetId](../usage-api/form-api/ApiComplexForm/Methods/GetId.md) method to Form API.
+- Added the [ApiComplexForm/SetId](../usage-api/form-api/ApiComplexForm/Methods/SetId.md) method to Form API.
+
+#### ApiDateForm methods
+
+- Added the [ApiDateForm/GetId](../usage-api/form-api/ApiDateForm/Methods/GetId.md) method to Form API.
+- Added the [ApiDateForm/SetId](../usage-api/form-api/ApiDateForm/Methods/SetId.md) method to Form API.
+
+#### ApiFormBase methods
+
+- Added the [ApiFormBase/GetId](../usage-api/form-api/ApiFormBase/Methods/GetId.md) method to Form API.
+- Added the [ApiFormBase/SetId](../usage-api/form-api/ApiFormBase/Methods/SetId.md) method to Form API.
+
+#### ApiFormRoles methods
+
+- Added the [ApiFormRoles/CanFillRole](../usage-api/form-api/ApiFormRoles/Methods/CanFillRole.md) method to Form API.
+- Added the [ApiFormRoles/IsFinal](../usage-api/form-api/ApiFormRoles/Methods/IsFinal.md) method to Form API.
+- Added the [ApiFormRoles/IsRoleFilled](../usage-api/form-api/ApiFormRoles/Methods/IsRoleFilled.md) method to Form API.
+- Added the [ApiFormRoles/SetFinal](../usage-api/form-api/ApiFormRoles/Methods/SetFinal.md) method to Form API.
+- Added the [ApiFormRoles/SetRoleFilled](../usage-api/form-api/ApiFormRoles/Methods/SetRoleFilled.md) method to Form API.
+
+#### ApiPictureForm methods
+
+- Added the [ApiPictureForm/GetId](../usage-api/form-api/ApiPictureForm/Methods/GetId.md) method to Form API.
+- Added the [ApiPictureForm/SetId](../usage-api/form-api/ApiPictureForm/Methods/SetId.md) method to Form API.
+
+#### ApiSignatureForm methods
+
+- Added the [ApiSignatureForm/GetId](../usage-api/form-api/ApiSignatureForm/Methods/GetId.md) method to Form API.
+- Added the [ApiSignatureForm/SetId](../usage-api/form-api/ApiSignatureForm/Methods/SetId.md) method to Form API.
+
+#### ApiTextForm methods
+
+- Added the [ApiTextForm/GetId](../usage-api/form-api/ApiTextForm/Methods/GetId.md) method to Form API.
+- Added the [ApiTextForm/SetId](../usage-api/form-api/ApiTextForm/Methods/SetId.md) method to Form API.
+
+#### Form types
+
+- Added the [RoleUser](../usage-api/form-api/Enumeration/RoleUser.md) type to the simple type definitions.
+
+### Spreadsheet methods
+
+#### ApiChart methods
+
+- Added the [ApiChart/GetSeriesFormulas](../usage-api/spreadsheet-api/ApiChart/Methods/GetSeriesFormulas.md) method to Spreadsheet API.
+
+#### ApiComment methods
+
+- Added the [ApiComment/GetRange](../usage-api/spreadsheet-api/ApiComment/Methods/GetRange.md) method to Spreadsheet API.
+
+#### ApiCustomProperties methods
+
+- Added the [ApiCustomProperties/Delete](../usage-api/spreadsheet-api/ApiCustomProperties/Methods/Delete.md) method to Spreadsheet API.
+- Added the [ApiCustomProperties/DeleteAll](../usage-api/spreadsheet-api/ApiCustomProperties/Methods/DeleteAll.md) method to Spreadsheet API.
+
+#### ApiPivotTable methods
+
+- Added the [ApiPivotTable/GetDataCaption](../usage-api/spreadsheet-api/ApiPivotTable/Methods/GetDataCaption.md) method to Spreadsheet API.
+- Added the [ApiPivotTable/GetShowDrillIndicators](../usage-api/spreadsheet-api/ApiPivotTable/Methods/GetShowDrillIndicators.md) method to Spreadsheet API.
+- Added the [ApiPivotTable/SetDataCaption](../usage-api/spreadsheet-api/ApiPivotTable/Methods/SetDataCaption.md) method to Spreadsheet API.
+- Added the [ApiPivotTable/SetShowDrillIndicators](../usage-api/spreadsheet-api/ApiPivotTable/Methods/SetShowDrillIndicators.md) method to Spreadsheet API.
+
+#### ApiRun methods
+
+- Added the [ApiRun/GetLanguage](../usage-api/spreadsheet-api/ApiRun/Methods/GetLanguage.md) method to Spreadsheet API.
+- Added the [ApiRun/GetText](../usage-api/spreadsheet-api/ApiRun/Methods/GetText.md) method to Spreadsheet API.
+
+#### ApiShape methods
+
+- Added the [ApiShape/FitText](../usage-api/spreadsheet-api/ApiShape/Methods/FitText.md) method to Spreadsheet API.
+
+#### ApiTextPr methods
+
+- Added the [ApiTextPr/GetLanguage](../usage-api/spreadsheet-api/ApiTextPr/Methods/GetLanguage.md) method to Spreadsheet API.
+
+#### ApiWorksheet methods
+
+- Added the [ApiWorksheet/Copy](../usage-api/spreadsheet-api/ApiWorksheet/Methods/Copy.md) method to Spreadsheet API.
+- Added the [ApiWorksheet/GetCommentRanges](../usage-api/spreadsheet-api/ApiWorksheet/Methods/GetCommentRanges.md) method to Spreadsheet API.
+
+#### Spreadsheet types
+
+- Added the [ChartSeriesFormulas](../usage-api/spreadsheet-api/Enumeration/ChartSeriesFormulas.md) type to the simple type definitions.
+
+### Presentation methods
+
+#### Api methods
+
+- Added the [Api/GetByInternalId](../usage-api/presentation-api/Api/Methods/GetByInternalId.md) method to Presentation API.
+
+#### ApiChart methods
+
+- Added the [ApiChart/GetContentFit](../usage-api/presentation-api/ApiChart/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiComment methods
+
+- Added the [ApiComment/GetId](../usage-api/presentation-api/ApiComment/Methods/GetId.md) method to Presentation API.
+- Added the [ApiComment/GetReply](../usage-api/presentation-api/ApiComment/Methods/GetReply.md) method to Presentation API.
+
+#### ApiCommentReply methods
+
+- Added the [ApiCommentReply/GetUserId](../usage-api/presentation-api/ApiCommentReply/Methods/GetUserId.md) method to Presentation API.
+
+#### ApiCustomProperties methods
+
+- Added the [ApiCustomProperties/Delete](../usage-api/presentation-api/ApiCustomProperties/Methods/Delete.md) method to Presentation API.
+- Added the [ApiCustomProperties/DeleteAll](../usage-api/presentation-api/ApiCustomProperties/Methods/DeleteAll.md) method to Presentation API.
+
+#### ApiDrawing methods
+
+- Added the [ApiDrawing/GetContentFit](../usage-api/presentation-api/ApiDrawing/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiGroup methods
+
+- Added the [ApiGroup/GetContentFit](../usage-api/presentation-api/ApiGroup/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiImage methods
+
+- Added the [ApiImage/GetContentFit](../usage-api/presentation-api/ApiImage/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiMaster methods
+
+- Added the [ApiMaster/GetInternalId](../usage-api/presentation-api/ApiMaster/Methods/GetInternalId.md) method to Presentation API.
+
+#### ApiOleObject methods
+
+- Added the [ApiOleObject/GetContentFit](../usage-api/presentation-api/ApiOleObject/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiPresentation methods
+
+- Added the [ApiPresentation/GetCommentById](../usage-api/presentation-api/ApiPresentation/Methods/GetCommentById.md) method to Presentation API.
+
+#### ApiPresentationVisitor methods
+
+- Added the [ApiPresentationVisitor/Drawing](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Drawing.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/DrawingEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/DrawingEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Layout](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Layout.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/LayoutEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/LayoutEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Master](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Master.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/MasterEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/MasterEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Notes](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Notes.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/NotesEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/NotesEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Paragraph](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Paragraph.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/ParagraphEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/ParagraphEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Run](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Run.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/RunEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/RunEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Slide](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Slide.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/SlideEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/SlideEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Table](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Table.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/TableCell](../usage-api/presentation-api/ApiPresentationVisitor/Methods/TableCell.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/TableCellEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/TableCellEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/TableEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/TableEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/TableRow](../usage-api/presentation-api/ApiPresentationVisitor/Methods/TableRow.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/TableRowEnd](../usage-api/presentation-api/ApiPresentationVisitor/Methods/TableRowEnd.md) method to Presentation API.
+- Added the [ApiPresentationVisitor/Text](../usage-api/presentation-api/ApiPresentationVisitor/Methods/Text.md) method to Presentation API.
+
+#### ApiRun methods
+
+- Added the [ApiRun/GetLanguage](../usage-api/presentation-api/ApiRun/Methods/GetLanguage.md) method to Presentation API.
+- Added the [ApiRun/GetText](../usage-api/presentation-api/ApiRun/Methods/GetText.md) method to Presentation API.
+
+#### ApiShape methods
+
+- Added the [ApiShape/FitText](../usage-api/presentation-api/ApiShape/Methods/FitText.md) method to Presentation API.
+- Added the [ApiShape/GetContentFit](../usage-api/presentation-api/ApiShape/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiSlide methods
+
+- Added the [ApiSlide/GetAllComments](../usage-api/presentation-api/ApiSlide/Methods/GetAllComments.md) method to Presentation API.
+
+#### ApiSmartArt methods
+
+- Added the [ApiSmartArt/GetContentFit](../usage-api/presentation-api/ApiSmartArt/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiStyle methods
+
+- Added the [ApiStyle/GetConditionalTableStyle](../usage-api/presentation-api/ApiStyle/Methods/GetConditionalTableStyle.md) method to Presentation API.
+
+#### ApiTable methods
+
+- Added the [ApiTable/GetContentFit](../usage-api/presentation-api/ApiTable/Methods/GetContentFit.md) method to Presentation API.
+
+#### ApiTextPr methods
+
+- Added the [ApiTextPr/GetLanguage](../usage-api/presentation-api/ApiTextPr/Methods/GetLanguage.md) method to Presentation API.
+
+#### Presentation types
+
+- Added the [ContentFit](../usage-api/presentation-api/Enumeration/ContentFit.md) type to the simple type definitions.
+
+### PDF methods
+
+#### ApiBaseField methods
+
+- Added the [ApiBaseField/GetRole](../usage-api/pdf-api/ApiBaseField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiBaseField/SetRole](../usage-api/pdf-api/ApiBaseField/Methods/SetRole.md) method to PDF API.
+
+#### ApiBaseListField methods
+
+- Added the [ApiBaseListField/GetRole](../usage-api/pdf-api/ApiBaseListField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiBaseListField/SetRole](../usage-api/pdf-api/ApiBaseListField/Methods/SetRole.md) method to PDF API.
+
+#### ApiButtonField methods
+
+- Added the [ApiButtonField/GetRole](../usage-api/pdf-api/ApiButtonField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiButtonField/SetRole](../usage-api/pdf-api/ApiButtonField/Methods/SetRole.md) method to PDF API.
+
+#### ApiChart methods
+
+- Added the [ApiChart/ResetEmbeddedFonts](../usage-api/pdf-api/ApiChart/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiCheckboxField methods
+
+- Added the [ApiCheckboxField/GetRole](../usage-api/pdf-api/ApiCheckboxField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiCheckboxField/SetRole](../usage-api/pdf-api/ApiCheckboxField/Methods/SetRole.md) method to PDF API.
+
+#### ApiComboboxField methods
+
+- Added the [ApiComboboxField/GetRole](../usage-api/pdf-api/ApiComboboxField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiComboboxField/SetRole](../usage-api/pdf-api/ApiComboboxField/Methods/SetRole.md) method to PDF API.
+
+#### ApiDocument methods
+
+- Added the [ApiDocument/GetFieldsByRole](../usage-api/pdf-api/ApiDocument/Methods/GetFieldsByRole.md) method to PDF API.
+- Added the [ApiDocument/GetFormRoles](../usage-api/pdf-api/ApiDocument/Methods/GetFormRoles.md) method to PDF API.
+
+#### ApiDrawing methods
+
+- Added the [ApiDrawing/ResetEmbeddedFonts](../usage-api/pdf-api/ApiDrawing/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiFormRoles class
+
+- Added the [ApiFormRoles](../usage-api/pdf-api/ApiFormRoles/ApiFormRoles.md) class to PDF API.
+- Added the [ApiFormRoles/Add](../usage-api/pdf-api/ApiFormRoles/Methods/Add.md) method to PDF API.
+- Added the [ApiFormRoles/CanFillRole](../usage-api/pdf-api/ApiFormRoles/Methods/CanFillRole.md) method to PDF API.
+- Added the [ApiFormRoles/GetAllRoles](../usage-api/pdf-api/ApiFormRoles/Methods/GetAllRoles.md) method to PDF API.
+- Added the [ApiFormRoles/GetClassType](../usage-api/pdf-api/ApiFormRoles/Methods/GetClassType.md) method to PDF API.
+- Added the [ApiFormRoles/GetCount](../usage-api/pdf-api/ApiFormRoles/Methods/GetCount.md) method to PDF API.
+- Added the [ApiFormRoles/GetRoleColor](../usage-api/pdf-api/ApiFormRoles/Methods/GetRoleColor.md) method to PDF API.
+- Added the [ApiFormRoles/HaveRole](../usage-api/pdf-api/ApiFormRoles/Methods/HaveRole.md) method to PDF API.
+- Added the [ApiFormRoles/IsFinal](../usage-api/pdf-api/ApiFormRoles/Methods/IsFinal.md) method to PDF API.
+- Added the [ApiFormRoles/IsRoleFilled](../usage-api/pdf-api/ApiFormRoles/Methods/IsRoleFilled.md) method to PDF API.
+- Added the [ApiFormRoles/MoveDown](../usage-api/pdf-api/ApiFormRoles/Methods/MoveDown.md) method to PDF API.
+- Added the [ApiFormRoles/MoveUp](../usage-api/pdf-api/ApiFormRoles/Methods/MoveUp.md) method to PDF API.
+- Added the [ApiFormRoles/Remove](../usage-api/pdf-api/ApiFormRoles/Methods/Remove.md) method to PDF API.
+- Added the [ApiFormRoles/SetFinal](../usage-api/pdf-api/ApiFormRoles/Methods/SetFinal.md) method to PDF API.
+- Added the [ApiFormRoles/SetRoleColor](../usage-api/pdf-api/ApiFormRoles/Methods/SetRoleColor.md) method to PDF API.
+- Added the [ApiFormRoles/SetRoleFilled](../usage-api/pdf-api/ApiFormRoles/Methods/SetRoleFilled.md) method to PDF API.
+
+#### ApiGoToAction methods
+
+- Added the [ApiGoToAction/GetNext](../usage-api/pdf-api/ApiGoToAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiGoToAction/SetNext](../usage-api/pdf-api/ApiGoToAction/Methods/SetNext.md) method to PDF API.
+
+#### ApiGroup methods
+
+- Added the [ApiGroup/ResetEmbeddedFonts](../usage-api/pdf-api/ApiGroup/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiHideShowFormsAction methods
+
+- Added the [ApiHideShowFormsAction/GetNext](../usage-api/pdf-api/ApiHideShowFormsAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiHideShowFormsAction/SetNext](../usage-api/pdf-api/ApiHideShowFormsAction/Methods/SetNext.md) method to PDF API.
+
+#### ApiImage methods
+
+- Added the [ApiImage/ResetEmbeddedFonts](../usage-api/pdf-api/ApiImage/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiJsAction methods
+
+- Added the [ApiJsAction/GetNext](../usage-api/pdf-api/ApiJsAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiJsAction/SetNext](../usage-api/pdf-api/ApiJsAction/Methods/SetNext.md) method to PDF API.
+
+#### ApiListboxField methods
+
+- Added the [ApiListboxField/GetRole](../usage-api/pdf-api/ApiListboxField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiListboxField/SetRole](../usage-api/pdf-api/ApiListboxField/Methods/SetRole.md) method to PDF API.
+
+#### ApiNamedAction methods
+
+- Added the [ApiNamedAction/GetNext](../usage-api/pdf-api/ApiNamedAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiNamedAction/SetNext](../usage-api/pdf-api/ApiNamedAction/Methods/SetNext.md) method to PDF API.
+
+#### ApiParagraph methods
+
+- Added the [ApiParagraph/ResetEmbeddedFonts](../usage-api/pdf-api/ApiParagraph/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiRadiobuttonField methods
+
+- Added the [ApiRadiobuttonField/GetRole](../usage-api/pdf-api/ApiRadiobuttonField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiRadiobuttonField/SetRole](../usage-api/pdf-api/ApiRadiobuttonField/Methods/SetRole.md) method to PDF API.
+
+#### ApiResetFormsAction methods
+
+- Added the [ApiResetFormsAction/GetNext](../usage-api/pdf-api/ApiResetFormsAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiResetFormsAction/SetNext](../usage-api/pdf-api/ApiResetFormsAction/Methods/SetNext.md) method to PDF API.
+
+#### ApiRun methods
+
+- Added the [ApiRun/GetLanguage](../usage-api/pdf-api/ApiRun/Methods/GetLanguage.md) method to PDF API.
+- Added the [ApiRun/GetText](../usage-api/pdf-api/ApiRun/Methods/GetText.md) method to PDF API.
+- Added the [ApiRun/ResetEmbeddedFonts](../usage-api/pdf-api/ApiRun/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiShape methods
+
+- Added the [ApiShape/FitText](../usage-api/pdf-api/ApiShape/Methods/FitText.md) method to PDF API.
+- Added the [ApiShape/ResetEmbeddedFonts](../usage-api/pdf-api/ApiShape/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiSignatureField methods
+
+- Added the [ApiSignatureField/GetRole](../usage-api/pdf-api/ApiSignatureField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiSignatureField/SetRole](../usage-api/pdf-api/ApiSignatureField/Methods/SetRole.md) method to PDF API.
+
+#### ApiSmartArt methods
+
+- Added the [ApiSmartArt/ResetEmbeddedFonts](../usage-api/pdf-api/ApiSmartArt/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiTable methods
+
+- Added the [ApiTable/ResetEmbeddedFonts](../usage-api/pdf-api/ApiTable/Methods/ResetEmbeddedFonts.md) method to PDF API.
+
+#### ApiTextField methods
+
+- Added the [ApiTextField/GetRole](../usage-api/pdf-api/ApiTextField/Methods/GetRole.md) method to PDF API.
+- Added the [ApiTextField/SetRole](../usage-api/pdf-api/ApiTextField/Methods/SetRole.md) method to PDF API.
+
+#### ApiTextPr methods
+
+- Added the [ApiTextPr/GetLanguage](../usage-api/pdf-api/ApiTextPr/Methods/GetLanguage.md) method to PDF API.
+
+#### ApiUriAction methods
+
+- Added the [ApiUriAction/GetNext](../usage-api/pdf-api/ApiUriAction/Methods/GetNext.md) method to PDF API.
+- Added the [ApiUriAction/SetNext](../usage-api/pdf-api/ApiUriAction/Methods/SetNext.md) method to PDF API.
+
+#### PDF types
+
+- Added the [Base64](../usage-api/pdf-api/Enumeration/Base64.md) type to the simple type definitions.
+- Added the [BulletType](../usage-api/pdf-api/Enumeration/BulletType.md) type to the simple type definitions.
+- Added the [RoleProperties](../usage-api/pdf-api/Enumeration/RoleProperties.md) type to the simple type definitions.
+- Added the [RoleUser](../usage-api/pdf-api/Enumeration/RoleUser.md) type to the simple type definitions.
+
 ## Version 10.0
 
 ### Breaking changes
@@ -472,7 +1016,7 @@ The list of changes for Office JavaScript API.
 - Added the [Api/Calculate](../usage-api/spreadsheet-api/Api/Methods/Calculate.md) method to Spreadsheet API.
 - Added the [Api/CreateMath](../usage-api/spreadsheet-api/Api/Methods/CreateMath.md) method to Spreadsheet API.
 - Added the [Api/CreateShadow](../usage-api/spreadsheet-api/Api/Methods/CreateShadow.md) method to Spreadsheet API.
-- Added the [Api/CreateShd](../usage-api/spreadsheet-api/Api/Methods/CreateShd.md) method to Spreadsheet API.
+- Added the `Api/CreateShd` method to Spreadsheet API.
 - Added the [Api/GetByInternalId](../usage-api/spreadsheet-api/Api/Methods/GetByInternalId.md) method to Spreadsheet API.
 - Added the [Api/MergeShapes](../usage-api/spreadsheet-api/Api/Methods/MergeShapes.md) method to Spreadsheet API.
 - Added the [Api/Redraw](../usage-api/spreadsheet-api/Api/Methods/Redraw.md) method to Spreadsheet API.
@@ -795,10 +1339,10 @@ The list of changes for Office JavaScript API.
 
 #### ApiShd class
 
-- Added the [ApiShd](../usage-api/spreadsheet-api/ApiShd/ApiShd.md) class to Spreadsheet API.
-- Added the [ApiShd/GetClassType](../usage-api/spreadsheet-api/ApiShd/Methods/GetClassType.md) method to Spreadsheet API.
-- Added the [ApiShd/GetColor](../usage-api/spreadsheet-api/ApiShd/Methods/GetColor.md) method to Spreadsheet API.
-- Added the [ApiShd/GetType](../usage-api/spreadsheet-api/ApiShd/Methods/GetType.md) method to Spreadsheet API.
+- Added the `ApiShd` class to Spreadsheet API.
+- Added the `ApiShd/GetClassType` method to Spreadsheet API.
+- Added the `ApiShd/GetColor` method to Spreadsheet API.
+- Added the `ApiShd/GetType` method to Spreadsheet API.
 
 #### ApiSmartArt methods
 
@@ -911,7 +1455,7 @@ The list of changes for Office JavaScript API.
 - Added the [PaperSize](../usage-api/spreadsheet-api/Enumeration/PaperSize.md) type to the simple type definitions.
 - Added the [ShadowSettings](../usage-api/spreadsheet-api/Enumeration/ShadowSettings.md) type to the simple type definitions.
 - Added the [ShapesMergeOperation](../usage-api/spreadsheet-api/Enumeration/ShapesMergeOperation.md) type to the simple type definitions.
-- Added the [ShdType](../usage-api/spreadsheet-api/Enumeration/ShdType.md) type to the simple type definitions.
+- Added the `ShdType` type to the simple type definitions.
 - Added the [ToHtmlOptions](../usage-api/spreadsheet-api/Enumeration/ToHtmlOptions.md) type to the simple type definitions.
 
 ### Presentation methods
