@@ -3,7 +3,7 @@
 遍历进入段落时调用的钩子函数。为其指定一个函数即可处理段落。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法
@@ -28,7 +28,7 @@ boolean
 
 ## 示例
 
-使用文档访问者将所有以“Note”开头的段落设为粗体。
+使用文档访问者将所有以"Note"开头的段落设为粗体。
 
 ```javascript editor-docx
 // The Paragraph hook receives each paragraph of the document, including the paragraphs inside table cells.

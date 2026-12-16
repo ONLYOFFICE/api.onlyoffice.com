@@ -3,7 +3,7 @@
 按 GetComments 方法的顺序返回当前工作表的批注所附加的单元格。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法

@@ -1,6 +1,6 @@
 # Copy
 
-将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 “before” 和 “after” 参数，副本将放置在当前工作表之后。
+将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 "before" 和 "after" 参数，副本将放置在当前工作表之后。
 
 ## 语法
 
@@ -14,8 +14,8 @@ expression.Copy(before, after);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| before | 可选 | [ApiWorksheet](../../ApiWorksheet/ApiWorksheet.md) |  | 副本将放置在其前面的工作表。如果指定了 “after”，则不能指定 “before”。 |
-| after | 可选 | [ApiWorksheet](../../ApiWorksheet/ApiWorksheet.md) |  | 副本将放置在其后面的工作表。如果指定了 “before”，则不能指定 “after”。 |
+| before | 可选 | [ApiWorksheet](../../ApiWorksheet/ApiWorksheet.md) |  | 副本将放置在其前面的工作表。如果指定了 "after"，则不能指定 "before"。 |
+| after | 可选 | [ApiWorksheet](../../ApiWorksheet/ApiWorksheet.md) |  | 副本将放置在其后面的工作表。如果指定了 "before"，则不能指定 "after"。 |
 
 ## 返回值
 

@@ -153,5 +153,5 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [onRemoveComment](./Events/onRemoveComment.md) | 使用 [RemoveComments](./../../../../docs/plugins/interacting-with-editors/document-api/Methods/RemoveComments.md) 方法删除指定批注时调用的函数。 |
 | [onReviewOutlineUpdate](./Events/onReviewOutlineUpdate.md) | 审阅修订和批注的公共列表更新时调用的函数。每次插件订阅此事件时，都会使用整个当前列表调用该函数：先是 "Clear" 更新，然后是 "Add" 更新。 |
 | [onShowContentControlTrack](./Events/onShowContentControlTrack.md) | 当内容控件获得焦点并显示其轨道时调用的函数。 |
-| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击"完成并提交"按钮时调用的函数。 |
+| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击“完成并提交”按钮时调用的函数。 |
 | [onTargetPositionChanged](./Events/onTargetPositionChanged.md) | 当编辑器中的目标位置发生更改时调用的函数。 |

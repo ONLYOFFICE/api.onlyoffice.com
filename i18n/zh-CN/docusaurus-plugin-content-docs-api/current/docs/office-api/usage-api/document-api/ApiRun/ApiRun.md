@@ -1,6 +1,6 @@
 # ApiRun
 
-表示称为“run”的小文本块的类。
+表示称为"run"的小文本块的类。
 
 ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 

@@ -1,6 +1,6 @@
 # SelectionInfo
 
-所选内容的描述，所有类型均包含 "slide"："none" - 幻灯片上未选中任何内容；"drawing" - drawings；"drawingText" - drawing、text；"tableCells" - drawing、text、cells；"slides" - slides；"notesText" | "outlineText" - text。普通视图和大纲视图以外的视图返回不含 "slide" 的 "none"。
+所选内容的描述，所有类型均包含 "slide"："none"：幻灯片上未选中任何内容；"drawing"：drawings；"drawingText"：drawing、text；"tableCells"：drawing、text、cells；"slides"：slides；"notesText" | "outlineText"：text。普通视图和大纲视图以外的视图返回不含 "slide" 的 "none"。
 
 ## 类型
 

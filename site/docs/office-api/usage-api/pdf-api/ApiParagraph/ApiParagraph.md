@@ -14,7 +14,6 @@ The following table lists the available methods.
 | [AddLineBreak](./Methods/AddLineBreak.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds a line break to the current position and starts the next element from a new line. |
 | [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds a tab character to the end of the current paragraph. Use the AddText method with the "\t" character instead. |
 | [AddText](./Methods/AddText.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds some text to the current paragraph. |
-| [AscBuilder.ApiParagraph#ResetEmbeddedFonts](./Methods/AscBuilder.ApiParagraph#ResetEmbeddedFonts.md) | boolean | Replaces the fonts embedded in the PDF in the paragraph with the fonts chosen for them when the page was recognized, as editing the text does (see ApiDrawing.ResetEmbeddedFonts). |
 | [Copy](./Methods/Copy.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | Creates a paragraph copy. |
 | [Delete](./Methods/Delete.md) | boolean | Deletes the current paragraph. |
 | [GetClassType](./Methods/GetClassType.md) | "paragraph" | Returns a type of the ApiParagraph class. |
@@ -46,6 +45,7 @@ The following table lists the available methods.
 | [Push](./Methods/Push.md) | boolean | Adds an element to the current paragraph. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Removes all the elements from the current paragraph. |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | Removes an element using the position specified. |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | Replaces the fonts embedded in the PDF in the paragraph with the fonts chosen for them when the page was recognized, as editing the text does (see ApiDrawing.ResetEmbeddedFonts). |
 | [Select](./Methods/Select.md) | boolean | Selects the current paragraph. |
 | [SetBold](./Methods/SetBold.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | Sets the bold property to the text character. |
 | [SetBullet](./Methods/SetBullet.md) | None | Sets the bullet or numbering to the current paragraph. |

@@ -20,7 +20,7 @@
 | [AMORLINC](./Methods/AMORLINC.md) | number | 返回资产在每个会计期间的按比例分配的线性折旧。 |
 | [AND](./Methods/AND.md) | boolean | 检查测试中的所有条件是否都为 **true**。 |
 | [ARABIC](./Methods/ARABIC.md) | number | 将罗马数字转换为阿拉伯数字。 |
-| [ASC](./Methods/ASC.md) | string | 对于双字节字符集 (DBCS) 语言，该函数将全角（双字节）字符转换为半角（单字节）字符。 |
+| [ASC](./Methods/ASC.md) | string | 对于双字节字符集（DBCS）语言，该函数将全角（双字节）字符转换为半角（单字节）字符。 |
 | [ASIN](./Methods/ASIN.md) | number | 返回数字的反正弦值，以弧度表示，范围从 *-Pi/2* 到 *Pi/2*。 |
 | [ASINH](./Methods/ASINH.md) | number | 返回数字的反双曲正弦值。 |
 | [ATAN](./Methods/ATAN.md) | number | 返回数字的反正切值，以弧度表示，范围从 *-Pi/2* 到 *Pi/2*。 |
@@ -37,9 +37,9 @@
 | [BESSELK](./Methods/BESSELK.md) | number | 返回修正贝塞尔函数 Kn(x)。 |
 | [BESSELY](./Methods/BESSELY.md) | number | 返回贝塞尔函数 Yn(x)。 |
 | [BETADIST](./Methods/BETADIST.md) | number | 返回累积贝塔概率密度函数。 |
-| [BETAINV](./Methods/BETAINV.md) | number | 返回指定贝塔分布 (BETADIST) 的累积贝塔概率密度函数的逆函数。 |
+| [BETAINV](./Methods/BETAINV.md) | number | 返回指定贝塔分布（BETADIST）的累积贝塔概率密度函数的逆函数。 |
 | [BETA_DIST](./Methods/BETA_DIST.md) | number | 返回贝塔概率分布函数。 |
-| [BETA_INV](./Methods/BETA_INV.md) | number | 返回累积贝塔概率密度函数 (BETA_DIST) 的逆函数。 |
+| [BETA_INV](./Methods/BETA_INV.md) | number | 返回累积贝塔概率密度函数（BETA_DIST）的逆函数。 |
 | [BIN2DEC](./Methods/BIN2DEC.md) | number | 将二进制数转换为十进制数。 |
 | [BIN2HEX](./Methods/BIN2HEX.md) | string | 将二进制数转换为十六进制数。 |
 | [BIN2OCT](./Methods/BIN2OCT.md) | string | 将二进制数转换为八进制数。 |
@@ -145,7 +145,7 @@
 | [FALSE](./Methods/FALSE.md) | boolean | 返回 **false** 逻辑值。 |
 | [FDIST](./Methods/FDIST.md) | number | 返回两个数据集的（右尾）F 概率分布（多样性程度）。 |
 | [FIND](./Methods/FIND.md) | number | 返回一个文本字符串在另一个文本字符串中的起始位置。此函数区分大小写。 |
-| [FINDB](./Methods/FINDB.md) | number | 在另一个字符串中查找指定的子字符串，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [FINDB](./Methods/FINDB.md) | number | 在另一个字符串中查找指定的子字符串，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [FINV](./Methods/FINV.md) | number | 返回（右尾）F 概率分布的逆函数：如果 p = FDIST(x,...)，则 FINV(p,...) = x。 |
 | [FISHER](./Methods/FISHER.md) | number | 返回费雪变换。 |
 | [FISHERINV](./Methods/FISHERINV.md) | number | 返回费雪变换的逆函数：如果 y = FISHER(x)，则 FISHERINV(y) = x。 |
@@ -153,7 +153,7 @@
 | [FLOOR](./Methods/FLOOR.md) | number | 将数字向下舍入到最接近的基数倍数。 |
 | [FLOOR_MATH](./Methods/FLOOR_MATH.md) | number | 将数字向下舍入到最接近的整数或最接近的基数倍数。 |
 | [FLOOR_PRECISE](./Methods/FLOOR_PRECISE.md) | number | 返回向下舍入到最接近的整数或最接近的基数倍数的数字。无论数字的符号如何，都始终向下舍入。 |
-| [FORECAST_ETS](./Methods/FORECAST_ETS.md) | number | 使用指数平滑 (ETS) 算法的 AAA 版本根据现有（历史）值计算或预测未来值。 |
+| [FORECAST_ETS](./Methods/FORECAST_ETS.md) | number | 使用指数平滑（ETS）算法的 AAA 版本根据现有（历史）值计算或预测未来值。 |
 | [FORECAST_ETS_CONFINT](./Methods/FORECAST_ETS_CONFINT.md) | number | 返回指定目标日期预测值的置信区间。 |
 | [FORECAST_ETS_SEASONALITY](./Methods/FORECAST_ETS_SEASONALITY.md) | number | 返回应用程序为指定时间序列检测到的重复模式的长度。 |
 | [FORECAST_ETS_STAT](./Methods/FORECAST_ETS_STAT.md) | number | 返回预测的请求统计量。 |
@@ -236,9 +236,9 @@
 | [LARGE](./Methods/LARGE.md) | number | 返回数据集中第 k 个最大值。 |
 | [LCM](./Methods/LCM.md) | number | 返回最小公倍数。 |
 | [LEFT](./Methods/LEFT.md) | string | 从文本字符串的开头返回指定数量的字符。 |
-| [LEFTB](./Methods/LEFTB.md) | string | 从指定字符串的左侧字符开始提取子字符串，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [LEFTB](./Methods/LEFTB.md) | string | 从指定字符串的左侧字符开始提取子字符串，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [LEN](./Methods/LEN.md) | number | 返回文本字符串中的字符数。 |
-| [LENB](./Methods/LENB.md) | number | 分析指定的字符串并返回其包含的字符数，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [LENB](./Methods/LENB.md) | number | 分析指定的字符串并返回其包含的字符数，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [LINEST](./Methods/LINEST.md) | number[][] | 通过使用最小二乘法拟合直线，返回描述与已知数据点匹配的线性趋势的统计信息。 |
 | [LN](./Methods/LN.md) | number | 返回数字的自然对数。 |
 | [LOG](./Methods/LOG.md) | number | 返回数字以指定底数的对数。 |
@@ -256,7 +256,7 @@
 | [MDURATION](./Methods/MDURATION.md) | number | 返回假定面值为 $100 的有价证券的修正麦考利久期。 |
 | [MEDIAN](./Methods/MEDIAN.md) | number | 返回中位数，即给定数字集合中间的数字。 |
 | [MID](./Methods/MID.md) | string | 根据起始位置和长度，返回文本字符串中间的字符。 |
-| [MIDB](./Methods/MIDB.md) | string | 从指定字符串的任意位置开始提取字符，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [MIDB](./Methods/MIDB.md) | string | 从指定字符串的任意位置开始提取字符，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [MIN](./Methods/MIN.md) | number | 返回一组值中的最小数字。忽略逻辑值和文本。 |
 | [MINA](./Methods/MINA.md) | number | 返回一组值中的最小值。不忽略逻辑值和文本。 |
 | [MINUTE](./Methods/MINUTE.md) | number | 返回分钟数，从 0 到 59。 |
@@ -330,10 +330,10 @@
 | [RATE](./Methods/RATE.md) | number | 返回贷款或投资的每期利率。 |
 | [RECEIVED](./Methods/RECEIVED.md) | number | 返回完全投资的有价证券到期时收到的金额。 |
 | [REPLACE](./Methods/REPLACE.md) | string | 用不同的文本字符串替换文本字符串的一部分。 |
-| [REPLACEB](./Methods/REPLACEB.md) | string | 根据指定的字符数和起始位置，用新的字符集替换一组字符，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [REPLACEB](./Methods/REPLACEB.md) | string | 根据指定的字符数和起始位置，用新的字符集替换一组字符，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [REPT](./Methods/REPT.md) | string | 将文本重复指定的次数。 |
 | [RIGHT](./Methods/RIGHT.md) | string | 从文本字符串的末尾返回指定数量的字符。 |
-| [RIGHTB](./Methods/RIGHTB.md) | string | 根据指定的字符数，从字符串的最右侧字符开始提取子字符串，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [RIGHTB](./Methods/RIGHTB.md) | string | 根据指定的字符数，从字符串的最右侧字符开始提取子字符串，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [ROMAN](./Methods/ROMAN.md) | string | 将阿拉伯数字转换为字符串格式的罗马数字。 |
 | [ROUND](./Methods/ROUND.md) | number | 将数字舍入到指定的位数。 |
 | [ROUNDDOWN](./Methods/ROUNDDOWN.md) | number | 将数字向零方向向下舍入。 |
@@ -341,7 +341,7 @@
 | [ROWS](./Methods/ROWS.md) | number | 返回范围中的行数。 |
 | [RRI](./Methods/RRI.md) | number | 返回投资增长的等效利率。 |
 | [SEARCH](./Methods/SEARCH.md) | number | 返回从左到右读取时首次找到特定字符或文本字符串的字符位置（不区分大小写）。 |
-| [SEARCHB](./Methods/SEARCHB.md) | number | 返回指定子字符串在字符串中的位置，适用于使用双字节字符集 (DBCS) 的语言，如日语、中文、韩语等。 |
+| [SEARCHB](./Methods/SEARCHB.md) | number | 返回指定子字符串在字符串中的位置，适用于使用双字节字符集（DBCS）的语言，如日语、中文、韩语等。 |
 | [SEC](./Methods/SEC.md) | number | 返回角度的正割值。 |
 | [SECH](./Methods/SECH.md) | number | 返回角度的双曲正割值。 |
 | [SECOND](./Methods/SECOND.md) | number | 返回秒数，从 0 到 59。 |

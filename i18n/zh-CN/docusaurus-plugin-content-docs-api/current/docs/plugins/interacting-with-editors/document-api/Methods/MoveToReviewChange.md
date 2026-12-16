@@ -14,7 +14,7 @@ expression.MoveToReviewChange(id, isSelect);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| id | 必需 | string |  | 在 "onReviewOutlineUpdate" 事件中收到的审阅修订 ID。 |
+| id | 必需 | string |  | 在 "onReviewOutlineUpdate" 事件中收到的审阅修订 ID。该 ID 在包含此审阅修订的段落或表格下次更新之前有效。 |
 | isSelect | 可选 | boolean | false | 指定是选中审阅修订（**true**）还是仅将光标移动到其开头（**false**）。 |
 
 ## 返回值

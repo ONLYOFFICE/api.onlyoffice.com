@@ -3,7 +3,7 @@
 测量当前绘图的内容是否适合：形状文本是否适合其文本区域，以及绘图是否位于幻灯片内。绘图不会被更改：文本按形状中保存的字体缩放比例测量，且不应用自动调整。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 继承自 [ApiDrawing.GetContentFit](../../ApiDrawing/Methods/GetContentFit.md)。

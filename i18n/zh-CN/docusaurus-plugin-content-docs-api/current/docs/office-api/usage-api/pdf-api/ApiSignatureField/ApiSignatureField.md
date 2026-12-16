@@ -10,7 +10,7 @@ ApiSignatureField 是 [ApiButtonField](../ApiButtonField/ApiButtonField.md) 的�
 
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
-| [AddWidget](./Methods/AddWidget.md) | [ApiWidget](../Enumeration/ApiWidget.md) \| null \| undefined | 添加新控件 - 字段的可视化表示 |
+| [AddWidget](./Methods/AddWidget.md) | [ApiWidget](../Enumeration/ApiWidget.md) \| null \| undefined | 添加新控件：字段的可视化表示 |
 | [Delete](./Methods/Delete.md) | boolean | 从文档中移除字段。 |
 | [GetAllWidgets](./Methods/GetAllWidgets.md) | [ApiWidget](../Enumeration/ApiWidget.md)[] | 获取当前字段的控件数组。 |
 | [GetClassType](./Methods/GetClassType.md) | "signatureField" | 返回 ApiSignatureField 类的类型。 |

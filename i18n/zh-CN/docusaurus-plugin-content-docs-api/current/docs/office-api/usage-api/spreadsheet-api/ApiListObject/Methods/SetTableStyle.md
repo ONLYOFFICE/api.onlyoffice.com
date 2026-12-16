@@ -3,7 +3,7 @@
 按名称设置表格样式。内置表格样式名称：TableStyleLight1-21、TableStyleMedium1-28、TableStyleDark1-11。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法

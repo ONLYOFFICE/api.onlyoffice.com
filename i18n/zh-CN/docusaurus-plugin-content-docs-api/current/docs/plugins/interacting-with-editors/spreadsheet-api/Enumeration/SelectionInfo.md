@@ -1,6 +1,6 @@
 # SelectionInfo
 
-所选内容的描述，所有类型均包含 "sheet"："cell" - address、value；"range" | "columns" | "rows" | "sheet" - address、activeCell，对于单个区域还包含 cols、rows、values（最多 3 列 4 行）；"cellText" - address、text；"drawing" - drawings；"drawingText" - drawing、text。
+所选内容的描述，所有类型均包含 "sheet"："cell"：address、value；"range" | "columns" | "rows" | "sheet"：address、activeCell，对于单个区域还包含 cols、rows、values（最多 3 列 4 行）；"cellText"：address、text；"drawing"：drawings；"drawingText"：drawing、text。
 
 ## 类型
 

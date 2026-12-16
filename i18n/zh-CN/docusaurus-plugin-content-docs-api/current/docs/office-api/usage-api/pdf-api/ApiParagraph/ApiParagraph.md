@@ -14,7 +14,6 @@ ApiParagraph 是 [ApiParaPr](../ApiParaPr/ApiParaPr.md) 的子类。
 | [AddLineBreak](./Methods/AddLineBreak.md) | [ApiRun](../ApiRun/ApiRun.md) | 在当前位置添加换行符，并从新行开始下一个元素。 |
 | [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | 在当前段落末尾添加制表符。请改用带有 "\t" 字符的 AddText 方法。 |
 | [AddText](./Methods/AddText.md) | [ApiRun](../ApiRun/ApiRun.md) | 向当前段落添加文本。 |
-| [AscBuilder.ApiParagraph#ResetEmbeddedFonts](./Methods/AscBuilder.ApiParagraph#ResetEmbeddedFonts.md) | boolean | 将段落中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同（参见 ApiDrawing.ResetEmbeddedFonts）。 |
 | [Copy](./Methods/Copy.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | 创建段落副本。 |
 | [Delete](./Methods/Delete.md) | boolean | 删除当前段落。 |
 | [GetClassType](./Methods/GetClassType.md) | "paragraph" | 返回 ApiParagraph 类的类型。 |
@@ -46,6 +45,7 @@ ApiParagraph 是 [ApiParaPr](../ApiParaPr/ApiParaPr.md) 的子类。
 | [Push](./Methods/Push.md) | boolean | 向当前段落添加元素。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前段落中移除所有元素。 |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | 使用指定的位置移除元素。 |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | 将段落中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同（参见 ApiDrawing.ResetEmbeddedFonts）。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前段落。 |
 | [SetBold](./Methods/SetBold.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | 为文本字符设置粗体属性。 |
 | [SetBullet](./Methods/SetBullet.md) | 无 | 设置当前段落的项目符号或编号。 |

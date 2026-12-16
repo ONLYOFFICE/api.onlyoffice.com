@@ -14,7 +14,7 @@ expression.MoveToReviewChange(id, isSelect);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| id | Required | string |  | The review change ID received in the "onReviewOutlineUpdate" event. |
+| id | Required | string |  | The review change ID received in the "onReviewOutlineUpdate" event. The ID is valid until the next update of the paragraph or table which contains the review change. |
 | isSelect | Optional | boolean | false | Specifies whether to select the review change (**true**) or only move a cursor to its start (**false**). |
 
 ## Returns

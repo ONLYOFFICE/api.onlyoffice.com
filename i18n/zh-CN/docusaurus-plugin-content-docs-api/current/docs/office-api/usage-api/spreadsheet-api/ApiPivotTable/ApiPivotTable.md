@@ -23,7 +23,7 @@
 | Parent | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) | 返回当前数据透视表的父对象。 |
 | PivotFields | [ApiPivotField](../ApiPivotField/ApiPivotField.md)[] | 返回数据透视表中的所有透视字段。 |
 | RepeatAllLabels | boolean | 指定是否为指定数据透视表中的所有透视字段重复项目标签。 |
-| RowAxisLayout | object | 设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| RowAxisLayout | object | 设置指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | RowFields | [ApiPivotField](../ApiPivotField/ApiPivotField.md)[] | 返回当前在数据透视表中显示为行字段的数组。 |
 | RowGrand | boolean | 返回或设置数据透视表行的 **总计** 设置。 |
 | RowRange | [ApiRange](../ApiRange/ApiRange.md) \| null | 返回表示数据透视表报表中行区域的 Range 对象。 |
@@ -98,7 +98,7 @@
 | [SetLayoutSubtotals](./Methods/SetLayoutSubtotals.md) | 无 | 设置指定是否显示分类汇总的设置。 |
 | [SetName](./Methods/SetName.md) | 无 | 设置数据透视表名称。 |
 | [SetRepeatAllLabels](./Methods/SetRepeatAllLabels.md) | 无 | 指定是否为指定数据透视表中的所有透视字段重复项目标签。 |
-| [SetRowAxisLayout](./Methods/SetRowAxisLayout.md) | 无 | 设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| [SetRowAxisLayout](./Methods/SetRowAxisLayout.md) | 无 | 设置指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | [SetRowGrand](./Methods/SetRowGrand.md) | 无 | 为数据透视表行设置 **总计** 设置。 |
 | [SetShowDrillIndicators](./Methods/SetShowDrillIndicators.md) | 无 | 设置数据透视表中是否显示展开和折叠按钮。 |
 | [SetSource](./Methods/SetSource.md) | 无 | 设置数据透视表的源区域。 |

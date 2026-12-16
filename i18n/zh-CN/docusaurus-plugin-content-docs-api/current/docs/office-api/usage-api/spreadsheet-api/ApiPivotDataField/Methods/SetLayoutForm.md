@@ -1,6 +1,6 @@
 # SetLayoutForm
 
-设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。
+设置指定数据透视表项目的显示方式：表格格式或大纲格式。
 
 继承自 [ApiPivotField.SetLayoutForm](../../ApiPivotField/Methods/SetLayoutForm.md)。
 

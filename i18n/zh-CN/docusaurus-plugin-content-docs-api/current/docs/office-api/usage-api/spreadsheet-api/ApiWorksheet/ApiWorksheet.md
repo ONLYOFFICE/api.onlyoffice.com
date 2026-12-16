@@ -47,7 +47,7 @@
 | [AddProtectedRange](./Methods/AddProtectedRange.md) | [ApiProtectedRange](../ApiProtectedRange/ApiProtectedRange.md) \| null | 从当前工作表的选定数据区域创建指定类型的受保护区域。 |
 | [AddShape](./Methods/AddShape.md) | [ApiShape](../ApiShape/ApiShape.md) \| null | 使用指定的参数向当前工作表添加形状。 |
 | [AddWordArt](./Methods/AddWordArt.md) | [ApiDrawing](../ApiDrawing/ApiDrawing.md) \| null | 使用指定的参数向当前工作表添加艺术字对象。 |
-| [Copy](./Methods/Copy.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) \| null | 将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 “before” 和 “after” 参数，副本将放置在当前工作表之后。 |
+| [Copy](./Methods/Copy.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) \| null | 将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 "before" 和 "after" 参数，副本将放置在当前工作表之后。 |
 | [Delete](./Methods/Delete.md) | boolean | 删除当前工作表。 |
 | [FormatAsTable](./Methods/FormatAsTable.md) | boolean | 将当前工作表中选定的单元格范围格式化为表格（第一行格式化为标题行）。 |
 | [GetActiveCell](./Methods/GetActiveCell.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示活动单元格的对象。 |

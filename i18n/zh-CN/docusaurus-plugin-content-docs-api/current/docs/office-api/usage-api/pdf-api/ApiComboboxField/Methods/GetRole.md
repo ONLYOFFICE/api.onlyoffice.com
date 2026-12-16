@@ -3,7 +3,7 @@
 返回当前字段的角色。如果字段未显式附加到任何角色，则返回默认角色名称。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 继承自 [ApiBaseField.GetRole](../../ApiBaseField/Methods/GetRole.md)。

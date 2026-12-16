@@ -14,7 +14,7 @@ expression.RejectReviewChange(id);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| id | Required | string |  | The review change ID received in the "onReviewOutlineUpdate" event. |
+| id | Required | string |  | The review change ID received in the "onReviewOutlineUpdate" event. The ID is valid until the next update of the paragraph or table which contains the review change. |
 
 ## Returns
 

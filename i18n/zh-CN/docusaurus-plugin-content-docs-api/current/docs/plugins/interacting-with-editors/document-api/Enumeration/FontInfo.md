@@ -14,7 +14,7 @@ Object
 | m_bBold | boolean | 指定字体字符是否为粗体。 |
 | m_bIsFixed | boolean | 指定当前字体是否为等宽字体。 |
 | m_bItalic | boolean | 指定字体字符是否为斜体。 |
-| m_eFontFormat | number | 用于存储字体数据的特定文件类型：**0** - *.fon，**1** - *.ttf，**2** - *.ttf、*.otf (CFF)，**3** - 未知字体格式。 |
+| m_eFontFormat | number | 用于存储字体数据的特定文件类型：**0** - *.fon，**1** - *.ttf，**2** - *.ttf、*.otf（CFF），**3**：未知字体格式。 |
 | m_lIndex | number | 如果文件中有多个字体，则为文件中的字体编号。 |
 | m_sFamilyClass | number | 由 IBM 分配给每个字体系列的字体系列类值。 |
 | m_shAscent | number | 裁剪区域基线以上的高度。 |

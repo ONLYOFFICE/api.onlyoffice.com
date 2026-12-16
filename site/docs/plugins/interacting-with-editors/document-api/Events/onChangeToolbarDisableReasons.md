@@ -6,7 +6,7 @@ The function called when the list of reasons for disabling the editor toolbar ch
 
 | **Name** | **Data type** | **Description** |
 | --------- | ------------- | ----------- |
-| reasons | string[] | The reasons why the editor toolbar is disabled. An empty array means that the editor toolbar is not disabled. |
+| reasons | string[] | The reasons why the editor toolbar is disabled. An empty array means that the editor toolbar is not disabled. Possible values: `not-loaded` - the document is still loading, `reconnect` - the connection to the server is lost and the editor is reconnecting, `refresh-file` - the document is being reloaded from the server, `disconnect` - editing has ended, for example, when the version history is opened or the editing session expires, `background-open` - the spreadsheet is still opening in the background, `show-about` - the About panel is open, `send-for-signing` - the document is being sent for signing, `unknown` - any other reason. The `not-loaded`, `refresh-file`, `background-open` and `show-about` reasons disable the plugin toolbar buttons even if their `ignoreDisabledToolbar` property is set. |
 
 ## Example
 

@@ -24,7 +24,7 @@ number
 
 ## 示例
 
-在电子表格中将文本时间转换为时间序列号，从 0 (12:00:00 AM) 到 0.999988426 (11:59:59 PM)。输入公式后以时间格式格式化数字。
+在电子表格中将文本时间转换为时间序列号，从 0（12:00:00 AM）到 0.999988426（11:59:59 PM）。输入公式后以时间格式格式化数字。
 
 ```javascript editor-xlsx
 // Parse a text string representing a time and convert it to a serial number.

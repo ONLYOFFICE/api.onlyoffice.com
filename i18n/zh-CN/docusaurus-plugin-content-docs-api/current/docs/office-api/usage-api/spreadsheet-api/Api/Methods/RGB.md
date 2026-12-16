@@ -14,9 +14,9 @@ expression.RGB(r, g, b);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| r | 必需 | [byte](../../Enumeration/byte.md) |  | 红色分量 (0-255)。 |
-| g | 必需 | [byte](../../Enumeration/byte.md) |  | 绿色分量 (0-255)。 |
-| b | 必需 | [byte](../../Enumeration/byte.md) |  | 蓝色分量 (0-255)。 |
+| r | 必需 | [byte](../../Enumeration/byte.md) |  | 红色分量（0-255）。 |
+| g | 必需 | [byte](../../Enumeration/byte.md) |  | 绿色分量（0-255）。 |
+| b | 必需 | [byte](../../Enumeration/byte.md) |  | 蓝色分量（0-255）。 |
 
 ## 返回值
 

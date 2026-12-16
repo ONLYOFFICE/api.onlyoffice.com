@@ -11,7 +11,7 @@ ApiBaseListField 是 [ApiBaseField](../ApiBaseField/ApiBaseField.md) 的子类�
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
 | [AddOption](./Methods/AddOption.md) | boolean | 向列表选项添加新选项。 |
-| [AddWidget](./Methods/AddWidget.md) | [ApiWidget](../Enumeration/ApiWidget.md) \| null \| undefined | 添加新控件 - 字段的可视化表示 |
+| [AddWidget](./Methods/AddWidget.md) | [ApiWidget](../Enumeration/ApiWidget.md) \| null \| undefined | 添加新控件：字段的可视化表示 |
 | [Delete](./Methods/Delete.md) | boolean | 从文档中移除字段。 |
 | [GetAllWidgets](./Methods/GetAllWidgets.md) | [ApiWidget](../Enumeration/ApiWidget.md)[] | 获取当前字段的控件数组。 |
 | [GetFullName](./Methods/GetFullName.md) | string | 获取字段完整名称。 |

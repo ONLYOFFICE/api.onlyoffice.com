@@ -13,7 +13,6 @@ The following table lists the available methods.
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | Adds a line break to the current run position and starts the next element from a new line. |
 | [AddTabStop](./Methods/AddTabStop.md) | boolean | Adds a tab character to the end of the current run. Use the AddText method with the "\t" character instead. |
 | [AddText](./Methods/AddText.md) | boolean | Adds some text to the current run. |
-| [AscBuilder.ApiRun#ResetEmbeddedFonts](./Methods/AscBuilder.ApiRun#ResetEmbeddedFonts.md) | boolean | Replaces the font embedded in the PDF in the run with the font chosen for it when the page was recognized, as editing the text does (see ApiDrawing.ResetEmbeddedFonts). |
 | [ClearContent](./Methods/ClearContent.md) | boolean | Clears the content from the current run. |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | Creates a copy of the current run. |
 | [Delete](./Methods/Delete.md) | boolean | Deletes the current run. |
@@ -38,6 +37,7 @@ The following table lists the available methods.
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | Returns an ApiTextRange object that represents the part of the text contained in the current run. The run must be attached to the document before calling this method. |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | Gets the underline property from the current text properties. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Removes all the elements from the current run. |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | Replaces the font embedded in the PDF in the run with the font chosen for it when the page was recognized, as editing the text does (see ApiDrawing.ResetEmbeddedFonts). |
 | [SetBold](./Methods/SetBold.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the bold property to the text character. |
 | [SetCaps](./Methods/SetCaps.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Specifies that any lowercase characters in the text run are formatted for display only as their capital letter character equivalents. |
 | [SetColor](./Methods/SetColor.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the text color to the current text run. |

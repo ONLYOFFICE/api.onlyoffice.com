@@ -15,7 +15,7 @@ expression.MoveCursorOutsideField(fieldId, isBefore);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | fieldId | 可选 | string |  | 字段 ID。如果未指定，则使用当前字段。 |
-| isBefore | 可选 | boolean | true | 定义光标是移动到字段之前 (**true**) 还是之后 (**false**)。 |
+| isBefore | 可选 | boolean | true | 定义光标是移动到字段之前（**true**）还是之后（**false**）。 |
 
 ## 返回值
 

@@ -14,7 +14,7 @@ expression.AcceptReviewChange(id);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| id | 必需 | string |  | 在 "onReviewOutlineUpdate" 事件中收到的审阅修订 ID。 |
+| id | 必需 | string |  | 在 "onReviewOutlineUpdate" 事件中收到的审阅修订 ID。该 ID 在包含此审阅修订的段落或表格下次更新之前有效。 |
 
 ## 返回值
 

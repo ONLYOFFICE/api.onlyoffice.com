@@ -1,6 +1,6 @@
 # ApiRichRun
 
-表示称为“run”的小文本块的类。
+表示称为"run"的小文本块的类。
 
 ApiRichRun 是 [ApiRichTextPr](../ApiRichTextPr/ApiRichTextPr.md) 的子类。
 

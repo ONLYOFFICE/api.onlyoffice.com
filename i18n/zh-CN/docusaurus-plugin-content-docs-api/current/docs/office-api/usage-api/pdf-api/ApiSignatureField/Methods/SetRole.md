@@ -3,7 +3,7 @@
 为当前字段设置角色。必须事先使用 [ApiFormRoles#Add](../../ApiFormRoles/Methods/Add.md) 方法将该角色添加到文档中。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 继承自 [ApiBaseField.SetRole](../../ApiBaseField/Methods/SetRole.md)。
