@@ -2,6 +2,10 @@
 
 ONLYOFFICE 文档 API 的更改列表。
 
+## 版本 10.0.5
+
+- WOPI 发现中新增 [imagepreview](../using-wopi/wopi-discovery.md#imagepreview) 操作，用于将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。
+
 ## 版本 10.0
 
 ### 重大变更
