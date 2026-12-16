@@ -51,8 +51,13 @@ In the Nuxeo interface, go to **Administration -> ONLYOFFICE Settings** and spec
 - **Document Editing Service address**. The URL of the installed ONLYOFFICE Docs.
 - **Secret key**. The JWT secret key. Leave blank to disable JWT.
 - **Authorization header**. The JWT header name. Leave blank to use the default **Authorization** header.
-- **ONLYOFFICE Docs address for internal requests from the server**.
-- **Server address for internal requests from ONLYOFFICE Docs**.
+
+The optional **Advanced server settings** block is needed only when Nuxeo and ONLYOFFICE Docs cannot reach each other at their public addresses, for example, inside a Docker network. Leave the fields blank to use the public addresses.
+
+- **ONLYOFFICE Docs address for internal requests from the server**. The ONLYOFFICE Docs address that the Nuxeo server uses for its own requests, for example, `http://documentserver-internal/`.
+- **Server address for internal requests from ONLYOFFICE Docs**. The Nuxeo address that ONLYOFFICE Docs uses to download documents and send the callback, for example, `http://nuxeo-internal:8080/`. Specify it without the `/nuxeo` path, which the package appends.
+
+Settings saved on this page are stored in the `nxserver/config/onlyoffice.properties` file.
 
 To use the configuration file, open the [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/) file and enter the name of the server with ONLYOFFICE Docs installed:
 
@@ -65,6 +70,15 @@ where the **documentserver** is the name of the server with **ONLYOFFICE Docs** 
 Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict access to ONLYOFFICE Docs and for security reasons and data integrity. Specify your own secret key on the **ONLYOFFICE Settings** page or by adding the **onlyoffice.security.key=yoursecret** line to the `nuxeo.conf` file. In the ONLYOFFICE Docs [config file](../../additional-api/signature/signature.md), specify the same secret key and enable the validation.
 
 To use a JWT header other than **Authorization**, specify its name on the **ONLYOFFICE Settings** page or in the optional **onlyoffice.security.header** parameter of the `nuxeo.conf` file, and set the same header in ONLYOFFICE Docs.
+
+If Nuxeo and ONLYOFFICE Docs must reach each other at addresses other than the public ones, add the internal addresses to the `nuxeo.conf` file:
+
+``` ini
+onlyoffice.innerUrl=http://documentserver-internal/
+onlyoffice.productInnerUrl=http://nuxeo-internal:8080/
+```
+
+where `onlyoffice.innerUrl` is the ONLYOFFICE Docs address used by the Nuxeo server, and `onlyoffice.productInnerUrl` is the Nuxeo address used by ONLYOFFICE Docs, without the `/nuxeo` path.
 
 :::note
 In version 3.0.0 of the package, Nuxeo responds to the default **Authorization** header with the 401 error. Specify a custom header, for example, **AuthorizationJwt**, in both the package settings and ONLYOFFICE Docs.

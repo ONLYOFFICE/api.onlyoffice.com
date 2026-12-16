@@ -49,8 +49,13 @@ nuxeoctl mp-install /path/to/onlyoffice-nuxeo-package-x.x.zip
 - **文件编辑服务地址**。已安装的 ONLYOFFICE 文档的 URL。
 - **秘钥**。JWT 密钥。留空则禁用 JWT。
 - **授权标头**。JWT 标头名称。留空则使用默认的 **Authorization** 标头。
-- **用于服务器内部的 ONLYOFFICE Docs 的地址**。
-- **用于 ONLYOFFICE Docs 内部请求的服务器的地址**。
+
+可选的**高级服务器设置**部分仅在 Nuxeo 和 ONLYOFFICE 文档无法通过公共地址相互访问时（例如，在 Docker 网络内部）才需要填写。将这些字段留空则使用公共地址。
+
+- **用于服务器内部的 ONLYOFFICE Docs 的地址**。Nuxeo 服务器向 ONLYOFFICE 文档发送请求时使用的地址，例如 `http://documentserver-internal/`。
+- **用于 ONLYOFFICE Docs 内部请求的服务器的地址**。ONLYOFFICE 文档下载文档和发送回调时使用的 Nuxeo 地址，例如 `http://nuxeo-internal:8080/`。请勿包含 `/nuxeo` 路径，插件会自动添加。
+
+在此页面保存的设置存储在 `nxserver/config/onlyoffice.properties` 文件中。
 
 如需使用配置文件，请打开 [nuxeo.conf](https://doc.nuxeo.com/nxdoc/configuration-parameters-index-nuxeoconf/)，输入安装了 ONLYOFFICE 文档的服务器名称：
 
@@ -63,6 +68,15 @@ onlyoffice.url=http://documentserver/
 从 7.2 版本开始，JWT 默认启用，并且会自动生成密钥，用于限制对 ONLYOFFICE 文档的访问，保障安全性和数据完整性。在 **ONLYOFFICE 设置**页面，或在 `nuxeo.conf` 文件中添加 **onlyoffice.security.key=yoursecret** 这一行，来指定您自己的密钥。在 ONLYOFFICE 文档的[配置文件](../../additional-api/signature/signature.md)中，指定相同的密钥并启用验证。
 
 如需使用 **Authorization** 以外的 JWT 标头，请在 **ONLYOFFICE 设置**页面或 `nuxeo.conf` 文件的可选参数 **onlyoffice.security.header** 中指定其名称，并在 ONLYOFFICE 文档中设置相同的标头。
+
+如果 Nuxeo 和 ONLYOFFICE 文档必须通过公共地址以外的地址相互访问，请在 `nuxeo.conf` 文件中添加内部地址：
+
+``` ini
+onlyoffice.innerUrl=http://documentserver-internal/
+onlyoffice.productInnerUrl=http://nuxeo-internal:8080/
+```
+
+其中，`onlyoffice.innerUrl` 是 Nuxeo 服务器使用的 ONLYOFFICE 文档地址，`onlyoffice.productInnerUrl` 是 ONLYOFFICE 文档使用的 Nuxeo 地址，不包含 `/nuxeo` 路径。
 
 :::note
 在该插件的 3.0.0 版本中，Nuxeo 会对默认的 **Authorization** 标头返回 401 错误。请在插件设置和 ONLYOFFICE 文档中指定自定义标头，例如 **AuthorizationJwt**。
