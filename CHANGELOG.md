@@ -1,5 +1,25 @@
 # Change log
 
+## 10.3.2
+
+### Improvements
+
+#### Docs API
+
+* Updated the Nuxeo connector page for version 3.x of the package: which package version fits which Nuxeo version, the ONLYOFFICE Settings page, the current `nuxeo.conf` keys and format lists, OpenJDK 21 and Maven 3.8.6 for the build, editable PDF files, and the custom JWT header that version 3.0.0 needs
+* Explained the optional internal address settings on the Nuxeo page, with their `nuxeo.conf` keys
+* Described the Redmine connector's advanced server and security settings: the internal addresses, the 30-day demo server and the fields it locks, the JWT header and certificate verification
+* Replaced ONLYOFFICE Cloud with Docs Connect on the Nuxeo and Odoo pages
+* Separated the Odoo attachments module from the Documents module, which only Odoo Enterprise has, and removed DOCXF and OFORM from the Odoo viewing formats
+* Updated the HumHub supported formats and added the 32-character minimum JWT secret length that HumHub 1.18.7 and 1.19 need
+* Updated the WordPress page: the ONLYOFFICE Docs menu, who can open the Files page and edit files, and how a post shows a file
+* Used the current action, app and page names on the Confluence, Liferay and SharePoint pages, and noted the Confluence Data Center 11.0.0 workarounds for the app search and the Upload app button
+
+### Fixes
+
+* Fixed Ask AI failing with a 422 error after the agent's search tool calls by moving search to the DocSearch Docusaurus adapter 5.3.0
+* Fixed the path to the ONLYOFFICE settings page on the ownCloud page
+
 ## 10.3.1
 
 ### Improvements
