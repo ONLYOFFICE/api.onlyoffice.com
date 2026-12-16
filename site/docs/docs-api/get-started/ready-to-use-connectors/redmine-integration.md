@@ -92,7 +92,7 @@ These settings are optional. The two address fields are needed only when Redmine
 
 - **ONLYOFFICE Docs address for internal requests from the server**. The ONLYOFFICE Docs address that the Redmine server uses for its own requests, for example, `http://documentserver-internal/`.
 - **Server address for internal requests from ONLYOFFICE Docs**. The Redmine address that ONLYOFFICE Docs uses to download files and send the callback, for example, `http://redmine-internal:3000/`. It replaces the public Redmine address in these requests, so include the Redmine path if Redmine runs in a subdirectory.
-- **Connect to the demo ONLYOFFICE Docs server**. Uses the public demo server for 30 days instead of your own ONLYOFFICE Docs. While it is on, the address and security fields cannot be changed. Do not store private data on the demo server.
+- **Connect to the demo ONLYOFFICE Docs server**. Uses the public demo server for 30 days instead of your own ONLYOFFICE Docs. While it is on, the three address fields, **Secret key** and **Authorization header** cannot be changed. Do not store private data on the demo server.
 
 ### Security
 

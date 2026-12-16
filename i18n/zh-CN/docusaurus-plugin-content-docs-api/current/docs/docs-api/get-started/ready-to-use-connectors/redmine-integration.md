@@ -90,7 +90,7 @@ import YoutubeVideo from '@site/src/components/YoutubeVideo/YoutubeVideo';
 
 - **服务器内部请求的 ONLYOFFICE 文档地址**：Redmine 服务器向 ONLYOFFICE 文档发送请求时使用的地址，例如 `http://documentserver-internal/`。
 - **ONLYOFFICE 文档内部请求的服务器地址**：ONLYOFFICE 文档下载文件和发送回调时使用的 Redmine 地址，例如 `http://redmine-internal:3000/`。该地址会替换这些请求中的 Redmine 公共地址，因此如果 Redmine 运行在子目录中，请包含 Redmine 路径。
-- **连接到演示 ONLYOFFICE 文档服务器**：在 30 天内使用公共演示服务器代替您自己的 ONLYOFFICE 文档。启用期间，地址和安全字段无法更改。请勿在演示服务器上存储隐私数据。
+- **连接到演示 ONLYOFFICE 文档服务器**：在 30 天内使用公共演示服务器代替您自己的 ONLYOFFICE 文档。启用期间，三个地址字段、**密钥**和**授权标头**无法更改。请勿在演示服务器上存储隐私数据。
 
 ### 安全设置
 
