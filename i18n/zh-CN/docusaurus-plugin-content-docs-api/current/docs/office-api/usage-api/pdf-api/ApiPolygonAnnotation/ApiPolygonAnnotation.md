@@ -17,7 +17,7 @@ ApiPolygonAnnotation 是 [ApiBaseAnnotation](../ApiBaseAnnotation/ApiBaseAnnotat
 | [GetBorderEffectIntensity](./Methods/GetBorderEffectIntensity.md) | number | 获取批注边框效果强度。 |
 | [GetBorderEffectStyle](./Methods/GetBorderEffectStyle.md) | [AnnotBorderEffectStyle](../Enumeration/AnnotBorderEffectStyle.md) | 获取批注边框效果样式。 |
 | [GetBorderStyle](./Methods/GetBorderStyle.md) | [AnnotBorderStyle](../Enumeration/AnnotBorderStyle.md) | 获取批注边框样式。 |
-| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) | 获取批注边框宽度。 |
+| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) \| null \| undefined | 获取批注边框宽度。 |
 | [GetClassType](./Methods/GetClassType.md) | "polygonAnnot" | 返回 ApiPolygonAnnotation 类的类型。 |
 | [GetContents](./Methods/GetContents.md) | string \| null \| undefined | 获取批注内容。 |
 | [GetCreationDate](./Methods/GetCreationDate.md) | number | 获取批注创建日期。 |
@@ -26,13 +26,13 @@ ApiPolygonAnnotation 是 [ApiBaseAnnotation](../ApiBaseAnnotation/ApiBaseAnnotat
 | [GetFillColor](./Methods/GetFillColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | 获取批注填充颜色。 |
 | [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前注释的内部 ID。 |
 | [GetModDate](./Methods/GetModDate.md) | number | 获取批注最后修改日期。 |
-| [GetOpacity](./Methods/GetOpacity.md) | string | 获取批注不透明度。 |
+| [GetOpacity](./Methods/GetOpacity.md) | [percentage](../Enumeration/percentage.md) | 获取批注不透明度。 |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | 获取批注位置。 |
 | [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 获取注释矩形。 |
 | [GetReplies](./Methods/GetReplies.md) | [ApiTextAnnotation](../ApiTextAnnotation/ApiTextAnnotation.md)[] | 获取此批注的回复。 |
 | [GetSubject](./Methods/GetSubject.md) | string \| null \| undefined | 获取批注主题。 |
 | [GetUniqueName](./Methods/GetUniqueName.md) | string | 获取批注唯一名称。 |
-| [GetVertices](./Methods/GetVertices.md) | [Path](../Enumeration/Path.md) | 获取墨迹路径列表。 |
+| [GetVertices](./Methods/GetVertices.md) | [Path](../Enumeration/Path.md) | 获取多边形批注的顶点。 |
 | [SetAuthorName](./Methods/SetAuthorName.md) | boolean | 设置批注作者姓名。 |
 | [SetBorderColor](./Methods/SetBorderColor.md) | boolean | 设置批注边框颜色。 |
 | [SetBorderEffectIntensity](./Methods/SetBorderEffectIntensity.md) | boolean | 设置批注边框效果强度。 |

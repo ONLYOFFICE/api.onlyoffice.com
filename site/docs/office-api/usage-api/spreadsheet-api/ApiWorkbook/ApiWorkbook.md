@@ -14,7 +14,7 @@ The following table lists the available methods.
 
 | Method | Returns | Description |
 | ------ | ------- | ----------- |
-| [BreakLink](./Methods/BreakLink.md) | boolean | Breaks the link to the specified workbook: the formulas that refer to it are replaced with their current values, and the link is removed from the workbook. |
+| [BreakLink](./Methods/BreakLink.md) | boolean | Breaks the link to the specified workbook: the formulas that refer to it, also through defined names, are replaced with their current values, the defined names that refer to it become #REF!, and the link is removed from the workbook. |
 | [Calculate](./Methods/Calculate.md) | boolean | Recalculates the cells that need recalculation (changed, added or volatile) across the workbook. Forces the recalc that is otherwise deferred until a macro finishes, so up-to-date formula results can be read within the same macro. |
 | [GetActiveChart](./Methods/GetActiveChart.md) | [ApiChart](../ApiChart/ApiChart.md) \| null | Returns the active chart of the workbook. |
 | [GetActiveSheet](./Methods/GetActiveSheet.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) | Returns the active sheet of the workbook. |

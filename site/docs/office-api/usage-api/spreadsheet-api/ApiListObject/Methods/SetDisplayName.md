@@ -9,7 +9,7 @@ This functionality is available in paid ONLYOFFICE Docs editions.
 ## Syntax
 
 ```javascript
-expression.SetDisplayName(sDisplayName);
+expression.SetDisplayName(displayName);
 ```
 
 `expression` - A variable that represents an [ApiListObject](../ApiListObject.md) class.
@@ -18,7 +18,7 @@ expression.SetDisplayName(sDisplayName);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sDisplayName | Required | string |  | The new display name for the table. |
+| displayName | Required | string |  | The new display name for the table. |
 
 ## Returns
 

@@ -15,7 +15,7 @@ expression.SetHorPosition(sRelativeFrom, nDistance, bPercent);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sRelativeFrom | Required | [RelFromH](../../Enumeration/RelFromH.md) |  | The document element which will be taken as a countdown point for the object horizontal alignment. |
-| nDistance | Required | [EMU](../../Enumeration/EMU.md) \| number |  | The distance from the right side of the document element to the floating object. Use EMU for absolute distance or a number for percent (1 = 1%) when bPercent=true. |
+| nDistance | Required | [EMU](../../Enumeration/EMU.md) \| number |  | The distance from the left edge of the document element to the left edge of the floating object. Use EMU for absolute distance or a number for percent (1 = 1%) when bPercent=true. |
 | bPercent | Optional | boolean | false | The option defining whether the horizontal alignment offset is specified in percent. |
 
 ## Returns

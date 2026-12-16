@@ -10,7 +10,7 @@ Class representing a sheet.
 | ActiveCell | [ApiRange](../ApiRange/ApiRange.md) | Returns an object that represents an active cell. |
 | AllProtectedRanges | [ApiProtectedRange](../ApiProtectedRange/ApiProtectedRange.md)[] | Returns all protected ranges from the current worksheet. |
 | AutoFilter | [ApiAutoFilter](../ApiAutoFilter/ApiAutoFilter.md) | Returns AutoFilter that represents all applied autofilters |
-| BottomMargin | number | Returns or sets the size of the sheet bottom margin measured in points. |
+| BottomMargin | number | Returns or sets the size of the sheet bottom margin measured in millimeters. |
 | Cells | [ApiRange](../ApiRange/ApiRange.md) | Returns ApiRange that represents all the cells on the worksheet (not just the cells that are currently in use). |
 | Cols | [ApiRange](../ApiRange/ApiRange.md) | Returns ApiRange that represents all the cells of the columns range. |
 | Comments | [ApiComment](../ApiComment/ApiComment.md)[] | Returns all comments from the current worksheet. |
@@ -18,17 +18,17 @@ Class representing a sheet.
 | FreezePanes | [ApiFreezePanes](../ApiFreezePanes/ApiFreezePanes.md) | Returns the freeze panes for the current worksheet. |
 | Hyperlinks | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | Returns an array of all the hyperlinks on the worksheet. |
 | Index | number | Returns a sheet index. |
-| LeftMargin | number | Returns or sets the size of the sheet left margin measured in points. |
+| LeftMargin | number | Returns or sets the size of the sheet left margin measured in millimeters. |
 | Name | string | Returns or sets a name of the active sheet. |
 | PageOrientation | [PageOrientation](../Enumeration/PageOrientation.md) | Returns or sets the page orientation. |
 | PageSetup | [ApiPageSetup](../ApiPageSetup/ApiPageSetup.md) | Returns the page setup object for the current worksheet. |
 | PivotTables | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md)[] | Returns all pivot tables from the current worksheet. |
 | PrintGridlines | boolean | Returns or sets the page PrintGridlines property. |
 | PrintHeadings | boolean | Returns or sets the page PrintHeadings property. |
-| RightMargin | number | Returns or sets the size of the sheet right margin measured in points. |
+| RightMargin | number | Returns or sets the size of the sheet right margin measured in millimeters. |
 | Rows | [ApiRange](../ApiRange/ApiRange.md) | Returns ApiRange that represents all the cells of the rows range. |
 | Selection | [ApiRange](../ApiRange/ApiRange.md) | Returns an object that represents the selected range. |
-| TopMargin | number | Returns or sets the size of the sheet top margin measured in points. |
+| TopMargin | number | Returns or sets the size of the sheet top margin measured in millimeters. |
 | UsedRange | [ApiRange](../ApiRange/ApiRange.md) | Returns ApiRange that represents the used range on the specified worksheet. |
 | Visible | boolean | Returns or sets the state of sheet visibility. |
 
@@ -47,6 +47,7 @@ The following table lists the available methods.
 | [AddProtectedRange](./Methods/AddProtectedRange.md) | [ApiProtectedRange](../ApiProtectedRange/ApiProtectedRange.md) \| null | Creates a protected range of the specified type from the selected data range of the current sheet. |
 | [AddShape](./Methods/AddShape.md) | [ApiShape](../ApiShape/ApiShape.md) \| null | Adds a shape to the current sheet with the parameters specified. |
 | [AddWordArt](./Methods/AddWordArt.md) | [ApiDrawing](../ApiDrawing/ApiDrawing.md) \| null | Adds a Text Art object to the current sheet with the parameters specified. |
+| [Copy](./Methods/Copy.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) \| null | Copies the current sheet to another location in the workbook. The copy becomes active unless the current sheet is hidden. The copy is named after the current sheet with the next free number in parentheses, for example "Sheet1 (2)". If neither the "before" nor the "after" parameter is specified, the copy is placed after the current sheet. |
 | [Delete](./Methods/Delete.md) | boolean | Deletes the current worksheet. |
 | [FormatAsTable](./Methods/FormatAsTable.md) | boolean | Formats the selected range of cells from the current sheet as a table (with the first row formatted as a header). |
 | [GetActiveCell](./Methods/GetActiveCell.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns an object that represents an active cell. |
@@ -61,12 +62,13 @@ The following table lists the available methods.
 | [GetBottomMargin](./Methods/GetBottomMargin.md) | number | Returns the bottom margin of the sheet. |
 | [GetCells](./Methods/GetCells.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | Returns the ApiRange that represents all the cells on the worksheet (not just the cells that are currently in use). |
 | [GetCols](./Methods/GetCols.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the ApiRange object that represents all the cells on the columns range. |
+| [GetCommentRanges](./Methods/GetCommentRanges.md) | [ApiRange](../ApiRange/ApiRange.md)[] | Returns the cells to which the comments of the current worksheet are attached, in the order of the GetComments method. |
 | [GetComments](./Methods/GetComments.md) | [ApiComment](../ApiComment/ApiComment.md)[] | Returns all comments from the current worksheet. |
 | [GetCustomXmlParts](./Methods/GetCustomXmlParts.md) | [ApiCustomXmlParts](../ApiCustomXmlParts/ApiCustomXmlParts.md) \| null | Retrieves the custom XML manager associated with the current sheet. |
 | [GetDefName](./Methods/GetDefName.md) | [ApiName](../ApiName/ApiName.md) \| null | Returns the ApiName object by the worksheet name. |
 | [GetDefNames](./Methods/GetDefNames.md) | [ApiName](../ApiName/ApiName.md)[] | Returns an array of ApiName objects. |
 | [GetFreezePanes](./Methods/GetFreezePanes.md) | [ApiFreezePanes](../ApiFreezePanes/ApiFreezePanes.md) | Returns the freeze panes from the current worksheet. |
-| [GetHyperlinks](./Methods/GetHyperlinks.md) | ApiHyperlinks | Returns a collection of all the hyperlinks on the worksheet. |
+| [GetHyperlinks](./Methods/GetHyperlinks.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | Returns an array of all the hyperlinks on the worksheet. |
 | [GetIndex](./Methods/GetIndex.md) | number | Returns a sheet index. |
 | [GetLeftMargin](./Methods/GetLeftMargin.md) | number | Returns the left margin of the sheet. |
 | [GetListObjects](./Methods/GetListObjects.md) | [ApiListObject](../ApiListObject/ApiListObject.md)[] | Returns an array of ApiListObject objects representing the formatted tables on the worksheet. |
@@ -88,7 +90,7 @@ The following table lists the available methods.
 | [GetUsedRange](./Methods/GetUsedRange.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the ApiRange object that represents the used range on the specified worksheet. |
 | [GetVisible](./Methods/GetVisible.md) | boolean | Returns the state of sheet visibility. |
 | [GroupDrawings](./Methods/GroupDrawings.md) | [ApiGroup](../ApiGroup/ApiGroup.md) \| null | Groups an array of drawings in the current sheet. |
-| [Move](./Methods/Move.md) | None | Moves the current sheet to another location in the workbook. |
+| [Move](./Methods/Move.md) | None | Moves the current sheet to another location in the workbook. Exactly one of the "before" or "after" parameters must be specified. |
 | [Paste](./Methods/Paste.md) | boolean | Pastes the contents of the clipboard to the current sheet. |
 | [RefreshAllPivots](./Methods/RefreshAllPivots.md) | None | Refreshes all pivot tables on the current worksheet. |
 | [ReplaceCurrentImage](./Methods/ReplaceCurrentImage.md) | boolean | Replaces the current image with a new one. |

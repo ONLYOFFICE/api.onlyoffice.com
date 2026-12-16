@@ -17,7 +17,7 @@ expression.SetVerPosition(sRelativeFrom, nDistance, bPercent);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sRelativeFrom | Required | [RelFromV](../../Enumeration/RelFromV.md) |  | The document element which will be taken as a countdown point for the object vertical alignment. |
-| nDistance | Required | [EMU](../../Enumeration/EMU.md) \| number |  | The distance from the bottom part of the document element to the floating object. Use EMU for absolute units or a number (1 = 1%) when bPercent=true for percent relative positioning. |
+| nDistance | Required | [EMU](../../Enumeration/EMU.md) \| number |  | The distance from the top edge of the document element to the top edge of the floating object. Use EMU for absolute units or a number (1 = 1%) when bPercent=true for percent relative positioning. |
 | bPercent | Optional | boolean | false | The option defining whether the vertical alignment offset is specified in percent. |
 
 ## Returns

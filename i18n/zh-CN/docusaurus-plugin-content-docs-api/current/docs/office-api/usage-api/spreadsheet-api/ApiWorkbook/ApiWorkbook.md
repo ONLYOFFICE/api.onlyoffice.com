@@ -14,7 +14,7 @@
 
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
-| [BreakLink](./Methods/BreakLink.md) | boolean | 断开与指定工作簿的链接：引用该工作簿的公式将替换为其当前值，并从工作簿中移除该链接。 |
+| [BreakLink](./Methods/BreakLink.md) | boolean | 断开与指定工作簿的链接：引用该工作簿的公式（包括通过定义名称引用的公式）将替换为其当前值，引用该工作簿的定义名称将变为 #REF!，并从工作簿中移除该链接。 |
 | [Calculate](./Methods/Calculate.md) | boolean | 在整个工作簿中重新计算需要重新计算的单元格（已更改、已添加或易失性单元格）。强制执行原本会推迟到宏结束时才进行的重新计算，以便在同一宏中读取最新的公式结果。 |
 | [GetActiveChart](./Methods/GetActiveChart.md) | [ApiChart](../ApiChart/ApiChart.md) \| null | 返回工作簿的活动图表。 |
 | [GetActiveSheet](./Methods/GetActiveSheet.md) | [ApiWorksheet](../ApiWorksheet/ApiWorksheet.md) | 返回工作簿的活动工作表。 |

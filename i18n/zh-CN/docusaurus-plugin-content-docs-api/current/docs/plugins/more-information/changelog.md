@@ -6,6 +6,27 @@ sidebar_position: -1
 
 ONLYOFFICE 插件与宏 API 的变更列表。
 
+## 版本 10.0.5 {#version-1005}
+
+- 为 Document API 添加了 [AcceptReviewChange](../interacting-with-editors/document-api/Methods/AcceptReviewChange.md) 方法。
+- 为 [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Methods/GetSelectionInfo.md) 和 [Presentation API](../interacting-with-editors/presentation-api/Methods/GetSelectionInfo.md) 添加了 `GetSelectionInfo` 方法。
+- 为 [Document API](../interacting-with-editors/document-api/Methods/GetToolbarDisableReasons.md)、[Form API](../interacting-with-editors/form-api/Methods/GetToolbarDisableReasons.md)、[Spreadsheet API](../interacting-with-editors/spreadsheet-api/Methods/GetToolbarDisableReasons.md)、[Presentation API](../interacting-with-editors/presentation-api/Methods/GetToolbarDisableReasons.md) 和 [PDF API](../interacting-with-editors/pdf-api/Methods/GetToolbarDisableReasons.md) 添加了 `GetToolbarDisableReasons` 方法。
+- 为 Document API 添加了 [MoveToReviewChange](../interacting-with-editors/document-api/Methods/MoveToReviewChange.md) 方法。
+- 为 Document API 添加了 [RejectReviewChange](../interacting-with-editors/document-api/Methods/RejectReviewChange.md) 方法。
+- 为 Document API 添加了 [ResolveComments](../interacting-with-editors/document-api/Methods/ResolveComments.md) 方法。
+- 为 [Document API](../interacting-with-editors/document-api/Events/onChangeToolbarDisableReasons.md)、[Form API](../interacting-with-editors/form-api/Events/onChangeToolbarDisableReasons.md)、[Spreadsheet API](../interacting-with-editors/spreadsheet-api/Events/onChangeToolbarDisableReasons.md)、[Presentation API](../interacting-with-editors/presentation-api/Events/onChangeToolbarDisableReasons.md) 和 [PDF API](../interacting-with-editors/pdf-api/Events/onChangeToolbarDisableReasons.md) 添加了 `onChangeToolbarDisableReasons` 事件。
+- 为 Document API 添加了 [onReviewOutlineUpdate](../interacting-with-editors/document-api/Events/onReviewOutlineUpdate.md) 事件。
+- 在 [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/editorType.md) 和 [Presentation API](../interacting-with-editors/presentation-api/Enumeration/editorType.md) 的简单类型定义中添加了 `editorType` 类型。
+- 在 Document API 的简单类型定义中添加了 [Event_ReviewOutlineItem](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineItem.md) 类型。
+- 在 Document API 的简单类型定义中添加了 [Event_ReviewOutlineItemType](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineItemType.md) 类型。
+- 在 Document API 的简单类型定义中添加了 [Event_ReviewOutlineUpdate](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineUpdate.md) 类型。
+- 在 [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/SelectionDrawingInfo.md) 和 [Presentation API](../interacting-with-editors/presentation-api/Enumeration/SelectionDrawingInfo.md) 的简单类型定义中添加了 `SelectionDrawingInfo` 类型。
+- 在 [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/SelectionInfo.md) 和 [Presentation API](../interacting-with-editors/presentation-api/Enumeration/SelectionInfo.md) 的简单类型定义中添加了 `SelectionInfo` 类型。
+- 在 Presentation API 的简单类型定义中添加了 [SelectionTableCells](../interacting-with-editors/presentation-api/Enumeration/SelectionTableCells.md) 类型。
+- 为 [MoveToComment](../interacting-with-editors/document-api/Methods/MoveToComment.md) 方法添加了 `isSelect` 参数，用于选中带批注的文本，而不仅是将光标移动到其开头。
+- Document API 的 [SearchAndReplace](../interacting-with-editors/document-api/Methods/SearchAndReplace.md) 方法现在返回替换的次数。
+- 为 [Document API](../interacting-with-editors/document-api/Enumeration/watermark_on_draw.md)、[Form API](../interacting-with-editors/form-api/Enumeration/watermark_on_draw.md)、[Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/watermark_on_draw.md)、[Presentation API](../interacting-with-editors/presentation-api/Enumeration/watermark_on_draw.md) 和 [PDF API](../interacting-with-editors/pdf-api/Enumeration/watermark_on_draw.md) 的 `watermark_on_draw` 类型添加了 `draw-on` 字段，并说明了其各字段的默认值。
+
 ## 版本 10.0 {#version-100}
 
 - 为插件 API 添加了全局 [Editor](../interacting-with-editors/overview/how-to-call-methods.md#editor-object) 对象。现在可以像调用普通函数一样调用编辑器方法，并返回 Promise，例如 `await Editor.GetSelectedText()`，无需再通过 `window.Asc.plugin.executeMethod` 调用。仍支持将回调函数作为最后一个参数传入。

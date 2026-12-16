@@ -32,7 +32,7 @@ ApiTable 是 [ApiTablePr](../ApiTablePr/ApiTablePr.md) 的子类。
 | [GetClassType](./Methods/GetClassType.md) | "table" | 返回 ApiTable 类的类型。 |
 | [GetColumnWidth](./Methods/GetColumnWidth.md) | [EMU](../Enumeration/EMU.md) \| null | 返回当前表格中指定列（按索引）的宽度。 |
 | [GetColumnsCount](./Methods/GetColumnsCount.md) | number | 返回当前表格的列数。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
 | [GetParent](./Methods/GetParent.md) | [ApiDocument](../ApiDocument/ApiDocument.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| null | 返回包含当前表格的文档内容。 |
 | [GetParentContentControl](./Methods/GetParentContentControl.md) | [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) \| null | 返回包含当前表格的内容控件。 |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | 返回包含当前表格的表格。 |
@@ -50,6 +50,8 @@ ApiTable 是 [ApiTablePr](../ApiTablePr/ApiTablePr.md) 的子类。
 | [GetTables](./Methods/GetTables.md) | [ApiTable](../ApiTable/ApiTable.md)[] | 返回表示嵌套在指定表格中的所有表格的数组。 |
 | [InsertInContentControl](./Methods/InsertInContentControl.md) | [ApiTable](../ApiTable/ApiTable.md) \| [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) | 用内容控件包装当前表格对象。 |
 | [MergeCells](./Methods/MergeCells.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null \| undefined | 合并单元格数组。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前表格的末尾。光标放置在最后一个单元格的末尾。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前表格的开头。光标放置在第一个单元格的开头。 |
 | [RemoveColumn](./Methods/RemoveColumn.md) | boolean | 删除包含指定单元格的表格列。 |
 | [RemoveRow](./Methods/RemoveRow.md) | boolean | 删除包含指定单元格的表格行。 |
 | [ReplaceByElement](./Methods/ReplaceByElement.md) | boolean | 用新元素替换当前表格。 |

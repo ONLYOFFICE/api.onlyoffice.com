@@ -15,15 +15,16 @@ The following table lists the available methods.
 | [Delete](./Methods/Delete.md) | boolean | Deletes the specified drawing object from the parent. |
 | [Fill](./Methods/Fill.md) | boolean | Sets the fill formatting properties to the current graphic object. |
 | [GetAllSeries](./Methods/GetAllSeries.md) | [ApiChartSeries](../ApiChartSeries/ApiChartSeries.md)[] | Returns all series from the chart space. |
-| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | Returns a type of the chart object. |
+| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | Returns a type of the chart object using the legacy chart type names. To get a chart type name that can be used to create a chart, use the GetType method. |
 | [GetClassType](./Methods/GetClassType.md) | "chart" | Returns a type of the ApiChart class. |
+| [GetContentFit](./Methods/GetContentFit.md) | [ContentFit](../Enumeration/ContentFit.md) \| null \| undefined | Measures whether the content of the current drawing fits: the shape text fits its text area and the drawing is within the slide. The drawing is not changed: the text is measured with the font scale saved in the shape, and autofit is not applied. |
 | [GetDescription](./Methods/GetDescription.md) | string \| null | Gets the description of the current drawing. |
 | [GetFill](./Methods/GetFill.md) | [ApiFill](../ApiFill/ApiFill.md) \| null | Gets the fill formatting properties from the current graphic object. |
 | [GetFlipH](./Methods/GetFlipH.md) | boolean \| null | Get horizontal flip of current drawing. |
 | [GetFlipV](./Methods/GetFlipV.md) | boolean \| null | Get vertical flip of current drawing. |
 | [GetHeight](./Methods/GetHeight.md) | [EMU](../Enumeration/EMU.md) | Returns the height of the current drawing. |
 | [GetHyperlink](./Methods/GetHyperlink.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md) \| null | Returns the hyperlink from the current drawing object (shape or image). |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current drawing object. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current drawing object. The internal ID is valid only for the current editing session: it stays the same while the presentation is open, but it is not saved to the file and can be different after the presentation is reopened. |
 | [GetLine](./Methods/GetLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) \| null | Gets the outline properties from the current graphic object. |
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | Returns whether the aspect ratio of the drawing is locked. |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | Returns the lock value for the specified lock type of the current drawing. |
@@ -40,7 +41,7 @@ The following table lists the available methods.
 | [GetShadow](./Methods/GetShadow.md) | [ApiShadow](../ApiShadow/ApiShadow.md) \| null | Returns the shadow of the current graphic object. |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | Returns an ApiTextRange covering the full text content of the shape. Creates a text body if the shape does not yet have one. |
 | [GetTitle](./Methods/GetTitle.md) | string \| null | Returns the chart title text. |
-| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | Returns a type of the chart object using the chart type names from the \{@link ChartType\} enumeration. |
+| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | Returns a type of the chart object using the chart type names from the [ChartType](../Enumeration/ChartType.md) enumeration. |
 | [GetVisitor](./Methods/GetVisitor.md) | [ApiPresentationVisitor](../ApiPresentationVisitor/ApiPresentationVisitor.md) | Returns a visitor object for traversing the text of the current drawing, including the drawings nested in a group. |
 | [GetWidth](./Methods/GetWidth.md) | [EMU](../Enumeration/EMU.md) | Returns the width of the current drawing. |
 | [HasTextContent](./Methods/HasTextContent.md) | boolean | Checks whether the drawing has an associated text body. |

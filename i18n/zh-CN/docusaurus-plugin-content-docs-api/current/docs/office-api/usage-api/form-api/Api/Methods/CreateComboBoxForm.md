@@ -14,7 +14,7 @@ expression.CreateComboBoxForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [ComboBoxFormPr](../../Enumeration/ComboBoxFormPr.md) |  | 组合框/下拉列表属性。 |
+| formPr | 可选 | [ComboBoxFormPr](../../Enumeration/ComboBoxFormPr.md) |  | 组合框/下拉列表属性。 |
 
 ## 返回值
 

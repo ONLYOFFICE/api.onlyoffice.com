@@ -31,5 +31,5 @@ Set the distance from the top of the page to the header for printing in a spread
 
 let worksheet = Api.GetActiveSheet();
 let pageSetup = worksheet.GetPageSetup();
-pageSetup.SetHeaderMargin(12.7);
+pageSetup.SetHeaderMargin(10);
 ```

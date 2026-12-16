@@ -9,14 +9,16 @@
 ## 语法
 
 ```javascript
-expression.GetFontFamily();
+expression.GetFontFamily(fontSlot);
 ```
 
 `expression` - 表示 [ApiRangeTextPr](../ApiRangeTextPr.md) 类的变量。
 
 ## 参数
 
-此方法没有任何参数。
+| **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| fontSlot | 可选 | "ascii" \| "eastAsia" \| "hAnsi" \| "cs" | "ascii" | 字体槽。如果未指定此参数，则使用 "ascii" 值。 |
 
 ## 返回值
 

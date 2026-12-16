@@ -21,8 +21,8 @@ expression.AddBookmarkCrossRef(sRefTo, sBookmarkName, bLink, bAboveBelow, sSepWi
 | sRefTo | Required | [bookmarkRefTo](../../Enumeration/bookmarkRefTo.md) |  | The text or numeric value of a bookmark reference you want to insert. |
 | sBookmarkName | Required | string |  | The name of the bookmark to be referred to (must be in the document). |
 | bLink | Optional | boolean | true | Specifies if the reference will be inserted as a hyperlink. |
-| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (don't used with the "text" and "aboveBelow" sRefType). |
-| sSepWith | Optional | string | "" | A number separator (used only with the "fullCtxParaNum" sRefType). |
+| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (don't used with the "text" and "aboveBelow" sRefTo). |
+| sSepWith | Optional | string | "" | A number separator (used only with the "fullCtxParaNum" sRefTo). |
 
 ## Returns
 

@@ -14,7 +14,7 @@ expression.CreateTextForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [TextFormPr](../../Enumeration/TextFormPr.md) |  | Text field properties. |
+| formPr | Optional | [TextFormPr](../../Enumeration/TextFormPr.md) |  | Text field properties. |
 
 ## Returns
 

@@ -1,6 +1,6 @@
 # GetParentPage
 
-返回 ApiDrawing 类的类型。
+返回当前绘图的父页面。
 
 ## 语法
 

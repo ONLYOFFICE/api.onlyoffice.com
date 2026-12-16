@@ -11,8 +11,8 @@ Object
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | Checked | boolean | Defines if the content control checkbox is checked or not. |
-| CheckedSymbol | number | A symbol in the HTML code format that is used when the checkbox is checked. |
-| UncheckedSymbol | number | A symbol in the HTML code format that is used when the checkbox is not checked. |
+| CheckedSymbol | number \| string | A symbol that is used when the checkbox is checked. It can be specified as a character code (e.g., 9746) or as a string (e.g., "☒"). If a string is specified, only its first character is used. |
+| UncheckedSymbol | number \| string | A symbol that is used when the checkbox is not checked. It can be specified as a character code (e.g., 9744) or as a string (e.g., "☐"). If a string is specified, only its first character is used. |
 
 ## Example
 

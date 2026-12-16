@@ -27,7 +27,8 @@ The following table lists the available methods.
 | [GetFormKey](./Methods/GetFormKey.md) | string | Returns the current form key. |
 | [GetFormType](./Methods/GetFormType.md) | [FormType](../Enumeration/FormType.md) | Returns a type of the current form. |
 | [GetFormat](./Methods/GetFormat.md) | [TextFormFormat](../Enumeration/TextFormFormat.md) | Returns the format of the current text field. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current form. |
+| [GetId](./Methods/GetId.md) | number | Returns a unique ID for the current form. This ID is saved to the file, unlike the internal ID returned by the [ApiFormBase#GetInternalId](../ApiFormBase/Methods/GetInternalId.md) method. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current form. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. To get the ID which is saved to the file, use the [ApiFormBase#GetId](../ApiFormBase/Methods/GetId.md) method. |
 | [GetLock](./Methods/GetLock.md) | boolean | Returns the lock state of the current form. |
 | [GetParent](./Methods/GetParent.md) | [ParagraphLikeContainer](../Enumeration/ParagraphLikeContainer.md) \| null \| undefined | Returns the parent element (a paragraph or an inline content control) that directly contains the current form. |
 | [GetPlaceholderText](./Methods/GetPlaceholderText.md) | string | Returns the placeholder text from the current form. |
@@ -46,6 +47,8 @@ The following table lists the available methods.
 | [IsMultiline](./Methods/IsMultiline.md) | boolean | Checks if the current text field is multiline. |
 | [IsRequired](./Methods/IsRequired.md) | boolean | Checks if the current form is required. |
 | [MoveCursorOutside](./Methods/MoveCursorOutside.md) | boolean | Places a cursor before/after the current form. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current form. The cursor is placed inside the form. To place it before or after the form, use the MoveCursorOutside method. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current form. The cursor is placed inside the form. To place it before or after the form, use the MoveCursorOutside method. |
 | [SetAllowedSymbols](./Methods/SetAllowedSymbols.md) | boolean | Sets the allowed symbols for the current text field. |
 | [SetAutoFit](./Methods/SetAutoFit.md) | boolean | Specifies if the text field content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form. |
 | [SetBackgroundColor](./Methods/SetBackgroundColor.md) | boolean | Sets the background color to the current form. |
@@ -54,14 +57,15 @@ The following table lists the available methods.
 | [SetCharactersLimit](./Methods/SetCharactersLimit.md) | boolean | Sets a limit to the text field characters. |
 | [SetComb](./Methods/SetComb.md) | boolean | Specifies if the text field should be a comb of characters with the same cell width. |
 | [SetFormKey](./Methods/SetFormKey.md) | boolean | Sets a key to the current form. |
-| [SetFormat](./Methods/SetFormat.md) | boolean | Sets the format for the current text field. |
+| [SetFormat](./Methods/SetFormat.md) | boolean | Sets the format for the current text field. Returns false and keeps the current format if the format type is unknown, the mask is empty, or the regular expression is invalid. |
+| [SetId](./Methods/SetId.md) | boolean | Specifies a unique ID for the current form. This ID is saved to the file, unlike the internal ID returned by the [ApiFormBase#GetInternalId](../ApiFormBase/Methods/GetInternalId.md) method. |
 | [SetLock](./Methods/SetLock.md) | boolean | Sets the lock state of the current form. |
 | [SetMultiline](./Methods/SetMultiline.md) | boolean | Specifies if the current text field should be miltiline. |
 | [SetPlaceholderText](./Methods/SetPlaceholderText.md) | boolean | Sets the placeholder text to the current form. |
 | [SetRequired](./Methods/SetRequired.md) | boolean | Specifies if the current form should be required. |
 | [SetRole](./Methods/SetRole.md) | boolean | Sets the role to the current form. |
 | [SetTag](./Methods/SetTag.md) | boolean | Sets the tag attribute to the current form. |
-| [SetText](./Methods/SetText.md) | boolean | Sets the text to the current text field. |
+| [SetText](./Methods/SetText.md) | boolean | Sets the text to the current text field. Returns false and keeps the current text if the text does not match the field format or the allowed symbols. |
 | [SetTextPr](./Methods/SetTextPr.md) | boolean | Sets the text properties to the current form. |
 | [SetTipText](./Methods/SetTipText.md) | boolean | Sets the tip text to the current form. |
 | [SetValue](./Methods/SetValue.md) | boolean | Sets the text value of the text form. |

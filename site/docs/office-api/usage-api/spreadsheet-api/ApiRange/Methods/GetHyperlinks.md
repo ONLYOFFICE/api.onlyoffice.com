@@ -1,6 +1,6 @@
 # GetHyperlinks
 
-Returns a collection of all the hyperlinks in the range.
+Returns an array of all the hyperlinks in the range.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-ApiHyperlinks
+[ApiHyperlink](../../ApiHyperlink/ApiHyperlink.md)[]
 
 ## Example
 

@@ -21,6 +21,7 @@ Starting from version 10.0, the Document Builder API can be turned off with the 
 | argument  | object  | optional                  | The arguments to pass to the created document. See [supported properties](../../document-builder/builder-framework/CDocBuilder/SetProperty.md#--argument) for details on how the argument is used.                                                                                                                                                                                                                                                                                                                                      |
 | async     | boolean | optional                  | The type of the request to the **document builder service**: asynchronous or not. When `true`, the response is formed instantly with a `key` in the response. You must then poll by sending requests with this `key` until document generation is finished (when `end` becomes `true`). The default value is `false`.                                                                                                                                                                                                                   |
 | key       | string  | conditional               | The request identifier used to unambiguously identify the request. The key is formed on the **document builder service** side and is returned as the response to the first request. When the asynchronous request is used (the `async` parameter is set to `true`) the key is not present in the first request, but must be present in all the following requests which will be sent before the generation is complete. When the synchronous request is used (the `async` parameter is set to `false`), this parameter is not required. |
+| sign      | boolean \| object | optional | Whether to sign the output PDF file with the server certificate from the `FileConverter.converter.signing` [server setting](../get-started/configuration/server-config/server-config.md#converter). Pass `true`, or an object with the `reason` and `location` strings to write into the signature instead of the `signing.meta` values. The script must create exactly one PDF file. When the request has a token, only the `sign` value from the token is used. This parameter is available starting from version 10.0.5. |
 | token     | string  | required by configuration | The encrypted signature added to the **ONLYOFFICE Docs** config in the form of a [token](./signature/request/token-in-body.md#document-builder).                                                                                                                                                                                                                                                                                                                                                                     |
 | url       | string  | required                  | The absolute URL to the `.js` script file.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
@@ -266,6 +267,46 @@ curl -X POST "https://documentserver/docbuilder" \
 
 See [Comparing documents](../../document-builder/using-cli/comparing-documents.md) for more details about document comparison.
 
+### Signing the output PDF file
+
+Starting from version 10.0.5, the PDF file that the script creates can be signed with the server certificate. The script must create exactly one PDF file:
+
+```js
+builder.CreateFile("docx");
+const doc = Api.GetDocument();
+const paragraph = doc.GetElement(0);
+paragraph.AddText("Approved contract");
+builder.SaveFile("pdf", "contract.pdf");
+builder.CloseFile();
+```
+
+```bash
+curl -X POST "https://documentserver/docbuilder" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "async": false,
+    "url": "https://example.com/url-to-example-script.js",
+    "sign": {
+      "reason": "Approved",
+      "location": "Riga"
+    }
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "key": "af86C7e71Ca8",
+  "urls": {
+    "contract.pdf": "https://documentserver/contract.pdf"
+  },
+  "end": true
+}
+```
+
+To use the `reason` and `location` values from the `FileConverter.converter.signing.meta` [server setting](../get-started/configuration/server-config/server-config.md#converter), pass `"sign": true`. If signing fails, the response contains the `-3` error.
+
 ## Sending the script as a file
 
 Starting from version 10.0, the `.js` script file can be sent in the request itself instead of the URL. The script is sent with a POST request in the `multipart/form-data` format to the `https://documentserver/docbuilder/from-file` address.
@@ -275,7 +316,7 @@ Starting from version 10.0, the `.js` script file can be sent in the request its
 | Part   | Type   | Presence | Description |
 | ------ | ------ | -------- | ----------- |
 | file   | file   | required | The `.js` script file. Only one file can be sent. Its size is limited by the `FileConverter.converter.maxDownloadBytes` [server setting](../get-started/configuration/server-config/server-config.md#converter). A larger file is rejected with the HTTP 413 status code. The file can be omitted only when checking the status of an asynchronous request by its `key`. |
-| params | string | required | The request parameters as a JSON object: `argument`, `async`, and `key`. The `url` parameter is not used. The `params` part can be omitted if the parameters are sent in a token. |
+| params | string | required | The request parameters as a JSON object: `argument`, `async`, `key`, and `sign`. The `url` parameter is not used. The `params` part can be omitted if the parameters are sent in a token. |
 | token  | string | optional | The token with the request parameters. The token can also be sent as the `token` field of the `params` part or in the `Authorization` header. When the token validation is enabled, the parameters are taken from the token only. The token payload must contain the `operation` field with the `docbuilder` value and must not contain the `url` field. |
 
 </APITable>
@@ -309,4 +350,5 @@ curl -X POST "https://documentserver/docbuilder/from-file" \
 | -3         | Document generation error.                                     |
 | -4         | Error while downloading the document file to be generated.     |
 | -6         | Error while accessing the document generation result database. |
+| -7         | Invalid request parameters, for example, `sign` for a script that does not create exactly one PDF file. |
 | -8         | Invalid token.                                                 |

@@ -14,7 +14,7 @@ expression.CreateComplexForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [FormPrBase](../../Enumeration/FormPrBase.md) |  | 复杂表单属性。 |
+| formPr | 可选 | [FormPrBase](../../Enumeration/FormPrBase.md) |  | 复杂表单属性。 |
 
 ## 返回值
 

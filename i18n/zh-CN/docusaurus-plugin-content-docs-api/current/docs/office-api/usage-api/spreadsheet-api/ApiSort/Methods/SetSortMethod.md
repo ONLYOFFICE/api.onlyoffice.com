@@ -1,9 +1,9 @@
 # SetSortMethod
 
-设置排序方法。
+设置排序方法。该值存储在排序设置中，但排序时尚未应用。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法
@@ -29,9 +29,9 @@ expression.SetSortMethod(sortMethod);
 选择电子表格中对表格排序时中文字符的排列方式。
 
 ```javascript editor-xlsx
-// How do I sort Chinese text by pronunciation rather than stroke order in a spreadsheet?
+// How do I store the stroke-count sort method for Chinese text in the sort settings of a table?
 
-// Switch the ordering rule for Chinese entries between PinYin and stroke-count in a spreadsheet.
+// Set the sort method of a table to stroke count and display the stored value in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 worksheet.GetRange("A1").SetValue("Product");
@@ -40,7 +40,7 @@ worksheet.GetRange("A3").SetValue("Oranges");
 let table = worksheet.AddListObject("xlSrcRange", "A1:A3");
 
 let sort = table.GetSort();
-sort.SetSortMethod("xlPinYin");
+sort.SetSortMethod("xlStroke");
 
 worksheet.GetRange("C1").SetValue("Sort method:");
 worksheet.GetRange("D1").SetValue(sort.GetSortMethod());

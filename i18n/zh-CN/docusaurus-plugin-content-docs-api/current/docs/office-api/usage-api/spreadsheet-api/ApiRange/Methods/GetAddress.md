@@ -14,15 +14,15 @@ expression.GetAddress(RowAbs, ColAbs, RefStyle, External, RelativeTo);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| RowAbs | 必需 | boolean |  | 定义行的链接是否为绝对引用。 |
-| ColAbs | 必需 | boolean |  | 定义列的链接是否为绝对引用。 |
-| RefStyle | 必需 | string |  | 引用样式。 |
-| External | 必需 | boolean |  | 定义范围是否在当前文件中。 |
-| RelativeTo | 必需 | [ApiRange](../../ApiRange/ApiRange.md) |  | 当前范围相对于的范围。 |
+| RowAbs | 可选 | boolean | false | 定义行的链接是否为绝对引用。 |
+| ColAbs | 可选 | boolean | false | 定义列的链接是否为绝对引用。 |
+| RefStyle | 可选 | [ReferenceStyle](../../Enumeration/ReferenceStyle.md) | "xlA1" | 引用样式。 |
+| External | 可选 | boolean | false | 定义范围是否在当前文件中。 |
+| RelativeTo | 可选 | [ApiRange](../../ApiRange/ApiRange.md) |  | 当前范围相对于的范围。 |
 
 ## 返回值
 
-string \| null
+string
 
 ## 示例
 

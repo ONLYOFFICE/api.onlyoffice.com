@@ -34,6 +34,6 @@ paragraph.AddElement(dateForm);
 dateForm.SetDate(new Date(2024, 0, 15));
 let value = dateForm.GetValue();
 paragraph = Api.CreateParagraph();
-paragraph.AddText("Date form value: " + value.toString());
+paragraph.AddText("Date form value: " + value.toDateString());
 doc.Push(paragraph);
 ```

@@ -26,8 +26,8 @@ ApiButtonWidget 是 [ApiBaseWidget](../ApiBaseWidget/ApiBaseWidget.md) 的子类
 | [GetLayout](./Methods/GetLayout.md) | [ButtonLayout](../Enumeration/ButtonLayout.md) | 获取按钮控件布局类型 |
 | [GetParent](./Methods/GetParent.md) | [ApiField](../Enumeration/ApiField.md) | 获取父字段。 |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | 获取控件位置。 |
-| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 设置字段矩形。 |
-| [GetScaleHow](./Methods/GetScaleHow.md) | [ButtonScaleHow](../Enumeration/ButtonScaleHow.md) | 获取按钮控件缩放时机类型 |
+| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 获取控件矩形。 |
+| [GetScaleHow](./Methods/GetScaleHow.md) | [ButtonScaleHow](../Enumeration/ButtonScaleHow.md) | 获取按钮控件的缩放方式类型 |
 | [GetScaleWhen](./Methods/GetScaleWhen.md) | [ButtonScaleWhen](../Enumeration/ButtonScaleWhen.md) | 获取按钮控件缩放时机类型 |
 | [GetTextAlign](./Methods/GetTextAlign.md) | [WidgetTextAlign](../Enumeration/WidgetTextAlign.md) \| undefined | 获取控件文本对齐方式。 |
 | [GetTextColor](./Methods/GetTextColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | 获取控件文本颜色。 |

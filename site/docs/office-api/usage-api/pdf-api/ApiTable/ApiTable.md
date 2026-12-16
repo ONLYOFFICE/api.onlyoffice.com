@@ -39,7 +39,7 @@ The following table lists the available methods.
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | Returns whether the aspect ratio of the drawing is locked. |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | Returns the lock value for the specified lock type of the current drawing. |
 | [GetName](./Methods/GetName.md) | string | Returns the name of the current drawing. |
-| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | Returns the type of the ApiDrawing class. |
+| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | Returns the parent page of the current drawing. |
 | [GetPosX](./Methods/GetPosX.md) | [EMU](../Enumeration/EMU.md) | Gets the x position of the drawing on the page. |
 | [GetPosY](./Methods/GetPosY.md) | [EMU](../Enumeration/EMU.md) | Gets the y position of the drawing on the page. |
 | [GetRotation](./Methods/GetRotation.md) | number | Returns the rotation angle of the current drawing object. |
@@ -59,6 +59,7 @@ The following table lists the available methods.
 | [MergeCells](./Methods/MergeCells.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null \| undefined | Merges an array of cells. |
 | [RemoveColumn](./Methods/RemoveColumn.md) | boolean | Removes a table column with the specified cell. |
 | [RemoveRow](./Methods/RemoveRow.md) | boolean | Removes a table row with the specified cell. |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | Replaces the fonts embedded in the PDF in the text of the drawing with the fonts chosen for them when the page was recognized, as editing the text does. Needed before writing new text: the embedded fonts have only the source glyphs. |
 | [Select](./Methods/Select.md) | boolean | Selects the current graphic object. |
 | [SelectRange](./Methods/SelectRange.md) | boolean | Selects a range of cells in the current table. |
 | [SetBackgroundColor](./Methods/SetBackgroundColor.md) | boolean | Sets the background color for all cells in the current table. |

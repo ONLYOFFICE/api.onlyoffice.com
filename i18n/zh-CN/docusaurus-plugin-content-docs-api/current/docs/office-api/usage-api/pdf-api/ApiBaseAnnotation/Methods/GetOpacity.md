@@ -16,7 +16,7 @@ expression.GetOpacity();
 
 ## 返回值
 
-string
+[percentage](../../Enumeration/percentage.md)
 
 ## 示例
 

@@ -38,7 +38,7 @@ Class representing a range.
 | Italic | boolean | Sets the italic property to the text characters in the current cell or cell range. |
 | MergeArea | [ApiRange](../ApiRange/ApiRange.md) | Returns the cell or cell range from the merge area. |
 | NumberFormat | string | Sets a value that represents the format code for the object. |
-| Orientation | [Angle](../Enumeration/Angle.md) | Returns an angle to the current cell range. |
+| Orientation | [Angle](../Enumeration/Angle.md) \| number | Returns or sets an angle to the current cell range. Returns a number from -90 to 90, or 255 for vertical text; sets an Angle value. |
 | PivotTable | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md) \| null | Returns the ApiPivotTable object that represents the pivot table report containing the upper-left corner of the specified range. |
 | ReadingOrder | 'context' \| 'ltr' \| 'rtl' | Sets the direction (reading order) of the text in the current cell range. |
 | Row | number | Returns the row number for the selected cell. |
@@ -79,7 +79,7 @@ The following table lists the available methods.
 | [FindNext](./Methods/FindNext.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | Continues a search that was begun with the [ApiRange#Find](../ApiRange/Methods/Find.md) method. Finds the next cell that matches those same conditions and returns the ApiRange object that represents that cell. |
 | [FindPrevious](./Methods/FindPrevious.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | Continues a search that was begun with the [ApiRange#Find](../ApiRange/Methods/Find.md) method. Finds the previous cell that matches those same conditions and returns the ApiRange object that represents that cell. |
 | [ForEach](./Methods/ForEach.md) | boolean | Executes a provided function once for each cell. |
-| [GetAddress](./Methods/GetAddress.md) | string \| null | Returns the range address. |
+| [GetAddress](./Methods/GetAddress.md) | string | Returns the range address. |
 | [GetAreas](./Methods/GetAreas.md) | [ApiAreas](../ApiAreas/ApiAreas.md) | Returns a collection of the ranges. |
 | [GetCells](./Methods/GetCells.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns a Range object that represents all the cells in the specified range or a specified cell. |
 | [GetCellsCount](./Methods/GetCellsCount.md) | number | Returns a number of cells in the current range. |
@@ -100,9 +100,9 @@ The following table lists the available methods.
 | [GetFormula](./Methods/GetFormula.md) | string \| string[][] | Returns a formula of the specified range. |
 | [GetFormulaArray](./Methods/GetFormulaArray.md) | string \| null | Returns an array formula from the current range. |
 | [GetHidden](./Methods/GetHidden.md) | boolean | Returns the value hiding property. |
-| [GetHyperlinks](./Methods/GetHyperlinks.md) | ApiHyperlinks | Returns a collection of all the hyperlinks in the range. |
+| [GetHyperlinks](./Methods/GetHyperlinks.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | Returns an array of all the hyperlinks in the range. |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string \| null | Returns a value that represents the format code for the current range. |
-| [GetOrientation](./Methods/GetOrientation.md) | [Angle](../Enumeration/Angle.md) | Returns the current range angle. |
+| [GetOrientation](./Methods/GetOrientation.md) | number | Returns the current range angle. |
 | [GetPivotTable](./Methods/GetPivotTable.md) | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md) \| null | Returns the ApiPivotTable object that represents the pivot table report containing the upper-left corner of the specified range. |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | Returns a Range object that represents a cell or a range of cells. |
 | [GetRow](./Methods/GetRow.md) | number | Returns a row number for the selected cell. |

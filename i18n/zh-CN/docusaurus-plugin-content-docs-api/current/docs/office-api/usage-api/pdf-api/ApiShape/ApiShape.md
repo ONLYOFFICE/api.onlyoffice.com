@@ -13,6 +13,7 @@ ApiShape 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [Copy](./Methods/Copy.md) | [ApiShape](../ApiShape/ApiShape.md) | 创建当前形状的副本。 |
 | [Delete](./Methods/Delete.md) | boolean | 从父对象中删除指定的绘图对象。 |
 | [Fill](./Methods/Fill.md) | boolean | 设置当前图形对象的填充格式属性。 |
+| [FitText](./Methods/FitText.md) | boolean | 更改形状文本的字号，使文本适应形状的高度。如果文本不适合形状，则缩小文本。如果 canEnlarge 为 true，文本还会放大以填满形状的剩余空间。所有字号、字符间距和段落间距按相同比例更改。如果文本不换行或形状会根据文本调整大小，则文本永远不会放大。 |
 | [GetClassType](./Methods/GetClassType.md) | "shape" | 返回 ApiShape 类的类型。 |
 | [GetContent](./Methods/GetContent.md) | [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| null \| undefined | 返回可以插入段落或文本块的形状内部内容。 |
 | [GetDescription](./Methods/GetDescription.md) | string \| null | 获取当前绘图对象的描述。 |
@@ -27,7 +28,7 @@ ApiShape 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | 返回绘图对象的纵横比是否已锁定。 |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | 返回当前绘图的指定锁定类型的锁定值。 |
 | [GetName](./Methods/GetName.md) | string | 返回当前绘图的名称。 |
-| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回 ApiDrawing 类的类型。 |
+| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回当前绘图的父页面。 |
 | [GetPosX](./Methods/GetPosX.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 x 位置。 |
 | [GetPosY](./Methods/GetPosY.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 y 位置。 |
 | [GetRotation](./Methods/GetRotation.md) | number | 返回当前绘图对象的旋转角度。 |
@@ -38,6 +39,7 @@ ApiShape 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [GetVerticalTextAlign](./Methods/GetVerticalTextAlign.md) | [VerticalTextAlign](../Enumeration/VerticalTextAlign.md) | 获取可插入段落或文本块的形状内容的垂直对齐方式。 |
 | [GetWidth](./Methods/GetWidth.md) | [EMU](../Enumeration/EMU.md) | 返回当前绘图的宽度。 |
 | [HasTextContent](./Methods/HasTextContent.md) | boolean | 检查当前绘图对象是否具有文本主体。 |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | 将绘图文本中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同。在写入新文本之前需要执行此操作：嵌入的字体仅包含原始字形。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前图形对象。 |
 | [SetDescription](./Methods/SetDescription.md) | boolean | 设置当前绘图对象的描述。 |
 | [SetFill](./Methods/SetFill.md) | boolean | 设置当前形状的填充属性。 |

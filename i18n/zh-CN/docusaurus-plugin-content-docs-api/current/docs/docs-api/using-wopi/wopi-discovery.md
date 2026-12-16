@@ -26,7 +26,8 @@ import APITable from '@site/src/components/APITable/APITable';
 | editnew    | 使用适合文件类型的空白文件模板创建新文档，并在online office中打开此文档进行编辑。                                                                                                             |
 | embedview  | 呈现为嵌入网页而优化的文档的不可编辑视图。此操作从 7.2 版开始可用。                                                                                                      |
 | interactivepreview | 呈现文档的只读交互式预览，例如在 SharePoint 详细信息窗格中。它与 *embedview* 操作使用相同的 URL。此操作从版本 10.0 开始可用。 |
-| convert    | 将[二进制格式](./editing-binary-documents.md) (*doc、ppt、xls*) 的文档转换为现代格式（*docx、pptx、xlsx*），以便可以在在线办公中进行编辑。此操作从版本 7.3 开始可用。 |
+| imagepreview | 将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。此操作从版本 10.0.5 开始可用。 |
+| convert    | 将[二进制格式](./editing-binary-documents.md)（*doc、ppt、xls*）的文档转换为现代格式（*docx、pptx、xlsx*），以便可以在在线办公中进行编辑。此操作从版本 7.3 开始可用。 |
 | formsubmit | 支持在表单填写模式下打开 *pdf* 文件。在这种情况下，即使用户没有使用 *edit* 操作的权限，他们也可能能够对 *pdf* 文件进行更改。此操作从 8.1 版开始可用。       |
 | mobileView | 呈现文档的不可编辑视图，该视图已针对智能手机等移动设备上的查看进行了优化。此操作从版本 7.4 开始可用。                                                                                |
 | mobileEdit | 允许用户在智能手机等移动设备上编辑文档。此操作从版本 7.4 开始可用。                                                                                                                        |

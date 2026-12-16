@@ -16,7 +16,7 @@ expression.PERCENTRANK_INC(arg1, arg2, arg3);
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | arg1 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number[] |  | 定义相对位置的具有数值的数据数组或区域。 |
 | arg2 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 将返回其排名的值。 |
-| arg3 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 可选值，用于标识返回百分比的有效数字位数，如果省略则为三位数字 (0.xxx%)。 |
+| arg3 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 可选值，用于标识返回百分比的有效数字位数，如果省略则为三位数字（0.xxx%）。 |
 
 ## 返回值
 

@@ -2,6 +2,10 @@
 
 Sets text autofit.
 
+:::note
+Enabling autofit sets the text size to 0. Disabling it sets the text size to 22 (in half-points).
+:::
+
 Inherited from [ApiBaseWidget.SetAutoFit](../../ApiBaseWidget/Methods/SetAutoFit.md).
 
 ## Syntax

@@ -10,7 +10,7 @@ Object
 
 | 名称 | 类型 | 描述 |
 | ---- | ---- | ----------- |
-| color | string | 角色颜色。 |
+| color | [ApiColor](../../document-api/ApiColor/ApiColor.md) \| string | 角色颜色。 |
 
 ## 示例
 
@@ -21,6 +21,6 @@ Object
 
 // Add a "customer" role with the specified color.
 
-let rolePr = {"color": "#ffefbf"};
+let rolePr = {"color": Api.RGB(255, 239, 191)};
 formRoles.Add("customer", rolePr);
 ```

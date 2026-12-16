@@ -19,9 +19,9 @@ expression.SetValidateRange(greaterThan, greaterThanValue, lessThan, lessThanVal
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | greaterThan | 可选 | boolean | false | 如果为 true，使用 `greaterThanValue` 启用最小值验证。 |
-| greaterThanValue | 必需 | number |  | 允许的最小值。 |
+| greaterThanValue | 必需 | number |  | 允许的最小值。如果 `greaterThan` 为 true，则必须指定。 |
 | lessThan | 可选 | boolean | false | 如果为 true，使用 `lessThanValue` 启用最大值验证。 |
-| lessThanValue | 必需 | number |  | 允许的最大值。 |
+| lessThanValue | 必需 | number |  | 允许的最大值。如果 `lessThan` 为 true，则必须指定。 |
 
 ## 返回值
 

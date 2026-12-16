@@ -5,7 +5,7 @@ Specifies the vertical alignment for text within the current table cell.
 ## Syntax
 
 ```javascript
-expression.SetVerticalAlign(sType);
+expression.SetVerticalAlign(type);
 ```
 
 `expression` - A variable that represents an [ApiTableCell](../ApiTableCell.md) class.
@@ -14,11 +14,11 @@ expression.SetVerticalAlign(sType);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sType | Required | [VerticalTextAlign](../../Enumeration/VerticalTextAlign.md) |  | The type of the vertical alignment. |
+| type | Required | [VerticalTextAlign](../../Enumeration/VerticalTextAlign.md) |  | The type of the vertical alignment. |
 
 ## Returns
 
-This method doesn't return any data.
+boolean
 
 ## Example
 

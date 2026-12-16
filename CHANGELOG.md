@@ -1,5 +1,48 @@
 # Change log
 
+## 10.4.0
+
+### New features
+
+#### Office API
+
+* Added the 10.0.5 changelog with 237 new methods, classes and types, and the removal of `ApiShd` from Spreadsheet API
+* Added form roles to PDF API: the `ApiFormRoles` class, `ApiDocument.GetFormRoles`, and `GetRole`/`SetRole` for every field type
+* Added `MoveCursorToStart`/`MoveCursorToEnd` to the Document API content classes and `ApiDocument.MoveCursorToElement`
+* Added the document and presentation visitor callbacks, `FitText` and `GetContentFit` for shapes, `ResetEmbeddedFonts` for PDF text, persistent form IDs (`GetId`/`SetId`), `ApiWorksheet.Copy`, `ApiChart.GetSeriesFormulas`, and comment lookup methods in Presentation and Spreadsheet API
+
+#### Plugins and macros
+
+* Added the 10.0.5 changelog
+* Added the review outline: the `onReviewOutlineUpdate` event and the `MoveToReviewChange`, `AcceptReviewChange`, `RejectReviewChange` and `ResolveComments` methods
+* Added `GetToolbarDisableReasons` and the `onChangeToolbarDisableReasons` event, with the list of reasons, and `GetSelectionInfo` for Spreadsheet API and Presentation API
+
+#### Docs API
+
+* Added the `imagepreview` WOPI action, which returns the first page of a document as a JPEG image for SharePoint search previews, and the 10.0.5 changelog
+* Added the `editorConfig.customization.symbols` parameter, which adds symbols to the Symbol menu on the Insert tab
+* Added the `sign` parameter to the Document Builder API, which signs the output PDF file with the server certificate, with an example and the `-7` error code
+
+### Improvements
+
+#### Office API
+
+* Updated the Document, Spreadsheet, Presentation, PDF and Form API references for 10.0.5
+* Removed the Spreadsheet API `ApiShd`, `Api.CreateShd` and `ShdType` pages, which Spreadsheet API does not support, and redirected them
+
+#### Plugins and macros
+
+* Updated the plugin API references for 10.0.5: the `isSelect` parameter of `MoveToComment`, the `SearchAndReplace` return value and the `watermark_on_draw` defaults and `draw-on` field
+
+#### Docs API
+
+* Reworked the Working with review changes Automation API sample: it lists the review changes and comments in document order from the `onReviewOutlineUpdate` event, and accepts, rejects or resolves each item with the new methods
+* Rendered the tenant and commercial badges on the server configuration page with a shared component instead of inline markup in each of the 291 rows
+
+#### Localization
+
+* Used ONLYOFFICE 文档, full-width brackets and `：` between values and descriptions in the zh-CN Office API and plugin references
+
 ## 10.3.2
 
 ### Improvements

@@ -1,6 +1,6 @@
 # SetText
 
-Sets the text to the current text field.
+Sets the text to the current text field. Returns false and keeps the current text if the text does not match the field format or the allowed symbols.
 
 ## Syntax
 

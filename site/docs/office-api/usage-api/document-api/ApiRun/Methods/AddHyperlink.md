@@ -15,8 +15,8 @@ expression.AddHyperlink(link, screenTipText, bookmarkName);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | link | Required | string |  | The link address. |
-| screenTipText | Required | string |  | The screen tip text. |
-| bookmarkName | Required | string |  | name of a bookmark |
+| screenTipText | Optional | string | "" | The screen tip text. |
+| bookmarkName | Optional | string |  | name of a bookmark |
 
 ## Returns
 

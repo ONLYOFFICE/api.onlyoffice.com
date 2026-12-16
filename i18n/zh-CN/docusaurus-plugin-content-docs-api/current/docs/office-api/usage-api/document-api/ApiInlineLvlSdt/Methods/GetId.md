@@ -1,6 +1,6 @@
 # GetId
 
-返回当前内容控件的唯一 ID。
+返回当前内容控件的唯一 ID。与 [ApiInlineLvlSdt#GetInternalId](../../ApiInlineLvlSdt/Methods/GetInternalId.md) 方法返回的内部 ID 不同，此 ID 会保存到文件中。
 
 ## 语法
 
@@ -16,7 +16,7 @@ expression.GetId();
 
 ## 返回值
 
-string
+number
 
 ## 示例
 
@@ -33,7 +33,7 @@ let inlineLvlSdt = Api.CreateInlineLvlSdt();
 let run = Api.CreateRun();
 run.AddText("This is an inline text content control with an ID set to it.");
 inlineLvlSdt.AddElement(run, 0);
-inlineLvlSdt.SetId("4815162342");
+inlineLvlSdt.SetId(1234567890);
 paragraph.AddInlineLvlSdt(inlineLvlSdt);
 let contentControlId = inlineLvlSdt.GetId();
 paragraph = Api.CreateParagraph();

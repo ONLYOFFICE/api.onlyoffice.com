@@ -32,7 +32,7 @@ The following table lists the available methods.
 | [CreateParagraph](./Methods/CreateParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | Creates a new empty paragraph. |
 | [CreateSection](./Methods/CreateSection.md) | [ApiSection](../ApiSection/ApiSection.md) \| null | Creates a new document section which ends at the specified paragraph. |
 | [CreateStyle](./Methods/CreateStyle.md) | [ApiStyle](../ApiStyle/ApiStyle.md) | Creates a new style with the specified type and name. |
-| [CreateTable](./Methods/CreateTable.md) | [ApiTable](../ApiTable/ApiTable.md) | Creates a new table with a specified number of rows and columns. |
+| [CreateTable](./Methods/CreateTable.md) | [ApiTable](../ApiTable/ApiTable.md) | Creates a new table with a specified number of rows and columns. The table is created empty, without any settings: it has no style, no borders and no width. |
 | [DeleteBookmark](./Methods/DeleteBookmark.md) | boolean | Removes a bookmark from the document, if one exists. |
 | [EnterText](./Methods/EnterText.md) | boolean | Add text to the document on the cursor position. |
 | [GetActiveTable](./Methods/GetActiveTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | Return current table from the current document. |
@@ -90,7 +90,7 @@ The following table lists the available methods.
 | [GetFormsByTag](./Methods/GetFormsByTag.md) | [ApiForm](../Enumeration/ApiForm.md)[] | Returns a list of all forms in the document with the specified tag name. |
 | [GetFormsData](./Methods/GetFormsData.md) | [FormData](../Enumeration/FormData.md)[] | Returns the data from all forms present in the current document. |
 | [GetFormsHighlight](./Methods/GetFormsHighlight.md) | [ApiColor](../ApiColor/ApiColor.md) \| null | Returns the highlight color of the forms in the document. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current document content. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current document content. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. |
 | [GetPageCount](./Methods/GetPageCount.md) | number | Returns a number of pages in the current document. |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns a Range object that represents the part of the document contained in the specified document. |
 | [GetRangeBySelect](./Methods/GetRangeBySelect.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | Returns a range object by the current selection. |
@@ -108,7 +108,7 @@ The following table lists the available methods.
 | [GoToPage](./Methods/GoToPage.md) | boolean | Moves a cursor to the start of the specified page in the document. |
 | [GroupDrawings](./Methods/GroupDrawings.md) | [ApiGroup](../ApiGroup/ApiGroup.md) | Groups an array of drawings in the current document. |
 | [InsertBlankPage](./Methods/InsertBlankPage.md) | boolean | Inserts a blank page to the current location. |
-| [InsertContent](./Methods/InsertContent.md) | boolean | Inserts an array of elements into the current position of the document. The array may contain a mix of element types: - \{@link DocumentElement\} elements are inserted as-is. - \{@link ParagraphContent\} elements are automatically grouped into paragraphs: consecutive paragraph-level elements   share one new paragraph. - Plain strings and numbers are wrapped in a new run and added to the current paragraph (same grouping rules as \{@link ParagraphContent\}). - \{@link ApiDrawing\} elements are wrapped in a new run and added to the current paragraph. Elements that are already in use in a document are skipped. |
+| [InsertContent](./Methods/InsertContent.md) | boolean | Inserts an array of elements into the current position of the document. The array may contain a mix of element types: - [DocumentElement](../Enumeration/DocumentElement.md) elements are inserted as-is. - [ParagraphContent](../Enumeration/ParagraphContent.md) elements are automatically grouped into paragraphs: consecutive paragraph-level elements share one new paragraph. - Plain strings and numbers are wrapped in a new run and added to the current paragraph (same grouping rules as [ParagraphContent](../Enumeration/ParagraphContent.md)). - ApiDrawing elements are wrapped in a new run and added to the current paragraph. |
 | [InsertParagraphBreak](./Methods/InsertParagraphBreak.md) | boolean | Add paragraph to the document on the cursor position. |
 | [InsertWatermark](./Methods/InsertWatermark.md) | boolean | Inserts a watermark on each document page. |
 | [IsEndnote](./Methods/IsEndnote.md) | boolean | Check if the current document content is an endnote. |
@@ -118,6 +118,7 @@ The following table lists the available methods.
 | [MoveCursorDown](./Methods/MoveCursorDown.md) | boolean | Moves the cursor down. |
 | [MoveCursorLeft](./Methods/MoveCursorLeft.md) | boolean | Moves the cursor to the left. |
 | [MoveCursorRight](./Methods/MoveCursorRight.md) | boolean | Moves the cursor to the right. |
+| [MoveCursorToElement](./Methods/MoveCursorToElement.md) | boolean | Moves the cursor to the start or end of the specified element. It is the same as calling the MoveCursorToStart or MoveCursorToEnd method of the element. |
 | [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves a cursor to the end of the document. |
 | [MoveCursorToFooter](./Methods/MoveCursorToFooter.md) | boolean | Moves the cursor into the footer of the specified page and switches the document into the footer editing mode. The cursor is positioned at the beginning of the footer. |
 | [MoveCursorToHeader](./Methods/MoveCursorToHeader.md) | boolean | Moves the cursor into the header of the specified page and switches the document into the header editing mode. The cursor is positioned at the beginning of the header. |
@@ -139,11 +140,11 @@ The following table lists the available methods.
 | [ReplaceCurrentWord](./Methods/ReplaceCurrentWord.md) | boolean | Replaces the current word or part of the current word with the specified text. |
 | [ReplaceDrawing](./Methods/ReplaceDrawing.md) | boolean | Replaces a drawing with a new drawing. |
 | [Search](./Methods/Search.md) | [ApiRange](../ApiRange/ApiRange.md)[] | Searches for a scope of a document object. |
-| [SearchAndReplace](./Methods/SearchAndReplace.md) | boolean | Finds and replaces the text. |
+| [SearchAndReplace](./Methods/SearchAndReplace.md) | number | Finds and replaces the text. |
 | [SelectCurrentSentence](./Methods/SelectCurrentSentence.md) | boolean | Selects the current sentence if it is possible. |
 | [SelectCurrentWord](./Methods/SelectCurrentWord.md) | object | Selects the current word if it is possible. |
 | [SelectNoteReference](./Methods/SelectNoteReference.md) | boolean | Selects the reference to this footnote/endnote. |
-| [SetAssistantTrackRevisions](./Methods/SetAssistantTrackRevisions.md) | boolean | Enables or disables AI-assisted change tracking in the document. |
+| [SetAssistantTrackRevisions](./Methods/SetAssistantTrackRevisions.md) | boolean | Enables or disables AI-assisted change tracking in the document. Only the change tracking of the current user is turned on: the document setting is not changed. Calls can be nested: the previous state is restored when every call with isTrack set to true is matched by a call with isTrack set to false. While it is enabled, [ApiDocument#SetTrackRevisions](../ApiDocument/Methods/SetTrackRevisions.md) does nothing and returns false. |
 | [SetControlsHighlight](./Methods/SetControlsHighlight.md) | boolean | Sets the highlight to the content controls from the current document. |
 | [SetEvenAndOddHdrFtr](./Methods/SetEvenAndOddHdrFtr.md) | boolean | Specifies whether sections in this document will have different headers and footers for even and odd pages (one header/footer for odd pages and another header/footer for even pages). |
 | [SetFormsData](./Methods/SetFormsData.md) | boolean | Sets the data to the specified forms. |

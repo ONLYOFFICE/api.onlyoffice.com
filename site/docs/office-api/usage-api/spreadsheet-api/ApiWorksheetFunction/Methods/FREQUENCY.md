@@ -1,6 +1,6 @@
 # FREQUENCY
 
-Calculates how often values occur within a range of values and then returns the first value of the returned vertical array of numbers.
+Calculates how often values occur within a range of values and then returns a vertical array of numbers. The returned array contains one more element than the array of intervals: the last element is the number of values above the highest interval.
 
 ## Syntax
 

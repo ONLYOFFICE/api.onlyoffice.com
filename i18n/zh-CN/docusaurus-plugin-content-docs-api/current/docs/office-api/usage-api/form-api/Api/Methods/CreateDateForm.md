@@ -14,7 +14,7 @@ expression.CreateDateForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [DateFormPr](../../Enumeration/DateFormPr.md) |  | 日期表单属性。 |
+| formPr | 可选 | [DateFormPr](../../Enumeration/DateFormPr.md) |  | 日期表单属性。 |
 
 ## 返回值
 

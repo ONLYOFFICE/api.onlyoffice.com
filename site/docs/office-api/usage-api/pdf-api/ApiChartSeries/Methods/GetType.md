@@ -1,6 +1,6 @@
 # GetType
 
-Returns a chart type of the current series using the chart type names from the \{@link ChartType\} enumeration.
+Returns a chart type of the current series using the chart type names from the [ChartType](../../Enumeration/ChartType.md) enumeration.
 
 ## Syntax
 

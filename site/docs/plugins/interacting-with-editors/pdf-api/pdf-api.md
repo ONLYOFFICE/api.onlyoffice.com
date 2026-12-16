@@ -20,6 +20,7 @@ The following table lists the available methods.
 | [GetPageImage](./Methods/GetPageImage.md) | string \| Object | Returns the page image. |
 | [GetRestrictions](./Methods/GetRestrictions.md) | [EditorRestrictions](./Enumeration/EditorRestrictions.md) | Returns the restrictions the editor currently applies to the document. |
 | [GetSelectedText](./Methods/GetSelectedText.md) | string | Returns the selected text from the document. |
+| [GetToolbarDisableReasons](./Methods/GetToolbarDisableReasons.md) | string[] | Returns the reasons why the editor toolbar is disabled, the same as the onChangeToolbarDisableReasons event passes. |
 | [GetVersion](./Methods/GetVersion.md) | string | Returns the editor version. |
 | [GoToPage](./Methods/GoToPage.md) | boolean | Moves to specified page. |
 | [InstallPlugin](./Methods/InstallPlugin.md) | object | Installs a plugin using the specified plugin config. |
@@ -47,6 +48,7 @@ The following table lists the available events.
 | Event | Description |
 | ----- | ----------- |
 | [onChangeRestrictions](./Events/onChangeRestrictions.md) | The function called when the restrictions in the editor are changed. |
+| [onChangeToolbarDisableReasons](./Events/onChangeToolbarDisableReasons.md) | The function called when the list of reasons for disabling the editor toolbar changes. |
 | [onClick](./Events/onClick.md) | The function called when the user clicks the element. |
 | [onDocumentContentReady](./Events/onDocumentContentReady.md) | The function called when the document is completely loaded. |
 | [onEnableMouseEvent](./Events/onEnableMouseEvent.md) | The function called to turn the mouse or touchpad events on/off. |

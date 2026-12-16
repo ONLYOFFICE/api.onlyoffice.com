@@ -22,18 +22,18 @@ boolean
 
 ## 示例
 
-当文本超过 PDF 中字段宽度时允许水平滚动。
+防止 PDF 中的文本滚动到字段宽度以外。
 
 ```javascript editor-pdf
-// How do I make a narrow text field scrollable for longer content in a PDF?
+// How do I prevent scrolling in a narrow text field in a PDF?
 
-// Enable scrolling for text that overflows the field boundary in a PDF.
+// Disable scrolling for text that overflows the field boundary in a PDF.
 
 let doc = Api.GetDocument();
 let page = doc.GetPage(0);
 let textField = Api.CreateTextField([10, 10, 160, 30]);
 page.AddObject(textField);
 
-textField.SetScrollLongText(true);
+textField.SetScrollLongText(false);
 textField.SetValue('Scroll long text property is: ' + textField.IsScrollLongText());
 ```

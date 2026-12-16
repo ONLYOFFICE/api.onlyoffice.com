@@ -1,6 +1,6 @@
 # ApiRun
 
-表示称为“run”的小文本块的类。
+表示称为"run"的小文本块的类。
 
 ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 
@@ -11,7 +11,7 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | 在当前文本块位置添加换行符，并从新行开始下一个元素。 |
-| [AddTabStop](./Methods/AddTabStop.md) | boolean | 向当前文本块添加制表位。 |
+| [AddTabStop](./Methods/AddTabStop.md) | boolean | 在当前文本块末尾添加制表符。请改用带有 "\t" 字符的 AddText 方法。 |
 | [AddText](./Methods/AddText.md) | boolean | 向当前文本块添加文本。 |
 | [ClearContent](./Methods/ClearContent.md) | boolean | 清除当前文本块中的内容。 |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | 创建当前文本块的副本。 |
@@ -25,11 +25,13 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | [GetFontNames](./Methods/GetFontNames.md) | string[] | 返回当前文本块中所有元素的所有字体名称。 |
 | [GetFontSize](./Methods/GetFontSize.md) | [hps](../Enumeration/hps.md) \| null \| undefined | 从当前文本属性获取字体大小。 |
 | [GetItalic](./Methods/GetItalic.md) | boolean \| null \| undefined | 从当前文本属性获取斜体属性。 |
+| [GetLanguage](./Methods/GetLanguage.md) | string \| null \| undefined | 从当前文本属性获取语言。 |
 | [GetOutLine](./Methods/GetOutLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) | 从当前文本属性获取文本轮廓。 |
 | [GetSmallCaps](./Methods/GetSmallCaps.md) | boolean \| null \| undefined | 返回具有当前文本属性的文本是否显示为比实际字体大小小两磅的大写字母。 |
 | [GetSpacing](./Methods/GetSpacing.md) | [twips](../Enumeration/twips.md) \| null \| undefined | 从当前文本属性获取文本间距，以磅的二十分之一为单位。 |
 | [GetStrikeout](./Methods/GetStrikeout.md) | boolean \| null \| undefined | 从当前文本属性获取删除线属性。 |
-| [GetTextFill](./Methods/GetTextFill.md) | [ApiFill](../ApiFill/ApiFill.md) | 从当前文本属性获取文本填充。 |
+| [GetText](./Methods/GetText.md) | string | 从文本块返回文本。 |
+| [GetTextFill](./Methods/GetTextFill.md) | [ApiFill](../ApiFill/ApiFill.md) | 获取当前文本属性的文本填充。此方法与 [ApiTextPr#GetFill](../ApiTextPr/Methods/GetFill.md) 相同。 |
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 返回当前文本块的文本属性。 |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 返回表示当前文本块中所含部分文本的 ApiTextRange 对象。调用此方法前，文本块必须已附加到文档中。 |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | 从当前文本属性获取下划线属性。 |
@@ -48,7 +50,7 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | [SetSpacing](./Methods/SetSpacing.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 设置以二十分之一磅为单位测量的文本间距。 |
 | [SetStrikeout](./Methods/SetStrikeout.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 指定文本块的内容显示为中间有一条水平线穿过。 |
 | [SetText](./Methods/SetText.md) | [ApiRun](../ApiRun/ApiRun.md) | 用指定文本替换当前文本块的全部文本，同时保留文本块属性。 |
-| [SetTextFill](./Methods/SetTextFill.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 设置当前文本块的文本填充。 |
+| [SetTextFill](./Methods/SetTextFill.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 为当前文本块设置文本填充。此方法与 [ApiTextPr#SetFill](../ApiTextPr/Methods/SetFill.md) 相同。 |
 | [SetTextPr](./Methods/SetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 设置当前文本块的文本属性。 |
 | [SetUnderline](./Methods/SetUnderline.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 指定文本块的内容显示时在字符正下方有一条线（小于行中字符上下的所有间距）。 |
 | [SetVertAlign](./Methods/SetVertAlign.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 指定将应用于文本域内容的对齐方式，相对于文本域文本的默认外观： |

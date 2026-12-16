@@ -14,7 +14,7 @@ expression.GetContent(getCopies);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| getCopies | Required | boolean |  | Specifies if the copies of the document elements will be returned or not. |
+| getCopies | Optional | boolean | false | Specifies if the copies of the document elements will be returned or not. |
 
 ## Returns
 

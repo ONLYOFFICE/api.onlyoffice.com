@@ -1,6 +1,6 @@
 # GetByInternalId
 
-Returns the object by it's internal ID.
+Returns the object by its internal ID. Internal IDs are valid only for the current editing session: they stay the same while the document is open, but they are not saved to the file and can be different after the document is reopened.
 
 ## Syntax
 

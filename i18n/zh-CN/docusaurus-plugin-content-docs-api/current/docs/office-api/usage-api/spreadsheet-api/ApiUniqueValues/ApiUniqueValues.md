@@ -27,7 +27,7 @@ ApiUniqueValues 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatConditio
 | [GetFormula2](./Methods/GetFormula2.md) | string | 返回当前条件格式规则使用的第二个公式。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | 返回唯一值条件格式规则的数字格式。 |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | 返回数据透视表条件对象。 |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | 返回条件格式规则是否应用于数据透视表。 |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回当前格式条件的父区域对象。 |
 | [GetPriority](./Methods/GetPriority.md) | number | 返回条件格式规则的优先级值。 |
 | [GetScopeType](./Methods/GetScopeType.md) | [XlPivotConditionScope](../Enumeration/XlPivotConditionScope.md) | 返回条件格式规则的作用域类型。 |
@@ -41,7 +41,7 @@ ApiUniqueValues 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatConditio
 | [SetDateOperator](./Methods/SetDateOperator.md) | 无 | 设置时间段条件的日期运算符。 |
 | [SetDupeUnique](./Methods/SetDupeUnique.md) | 无 | 设置指定唯一值条件格式规则是格式化重复值还是唯一值的设置。 |
 | [SetFillColor](./Methods/SetFillColor.md) | 无 | 设置唯一值条件格式规则的填充颜色。 |
-| [SetFirstPriority](./Methods/SetFirstPriority.md) | 无 | 将当前条件格式规则的优先级值设置为“1”，使其在工作表上的所有其他规则之前计算。 |
+| [SetFirstPriority](./Methods/SetFirstPriority.md) | 无 | 将当前条件格式规则的优先级值设置为"1"，使其在工作表上的所有其他规则之前计算。 |
 | [SetLastPriority](./Methods/SetLastPriority.md) | 无 | 设置当前条件格式规则的计算顺序，使其在工作表上的所有其他规则之后计算。 |
 | [SetNumberFormat](./Methods/SetNumberFormat.md) | 无 | 设置唯一值条件格式规则的数字格式。 |
 | [SetPriority](./Methods/SetPriority.md) | 无 | 设置条件格式规则的优先级值。 |

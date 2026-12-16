@@ -14,8 +14,8 @@ expression.CreateNumbering(numType, startAt);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| numType | 必需 | BulletType |  | 段落将使用的编号类型。 |
-| startAt | 必需 | number |  | 第一个编号段落的起始编号。 |
+| numType | 必需 | [BulletType](../../Enumeration/BulletType.md) |  | 段落将使用的编号类型。 |
+| startAt | 可选 | number |  | 第一个编号段落的起始编号。 |
 
 ## 返回值
 

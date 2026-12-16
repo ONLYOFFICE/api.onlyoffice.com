@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.SetBottomMargin(nPoints);
+expression.SetBottomMargin(margin);
 ```
 
 `expression` - 表示 [ApiWorksheet](../ApiWorksheet.md) 类的变量。
@@ -14,7 +14,7 @@ expression.SetBottomMargin(nPoints);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | 必需 | number |  | 以磅为单位的底边距大小。 |
+| margin | 必需 | number |  | 以毫米为单位的下边距大小。 |
 
 ## 返回值
 

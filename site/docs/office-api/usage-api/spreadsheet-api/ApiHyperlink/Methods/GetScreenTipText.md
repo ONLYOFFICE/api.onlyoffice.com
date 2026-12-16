@@ -44,6 +44,6 @@ const run = Api.CreateRun();
 run.AddText('Visit ONLYOFFICE for developers');
 paragraph.AddElement(run, 0);
 
-const hyperlink = run.AddHyperlink('https://api.onlyoffice.com', 'ONLYOFFICE for developers');
+const hyperlink = shape.GetTextRange().AddHyperlink('https://api.onlyoffice.com', 'ONLYOFFICE for developers');
 worksheet.GetRange('A1').SetValue('Screen tip: ' + hyperlink.GetScreenTipText());
 ```

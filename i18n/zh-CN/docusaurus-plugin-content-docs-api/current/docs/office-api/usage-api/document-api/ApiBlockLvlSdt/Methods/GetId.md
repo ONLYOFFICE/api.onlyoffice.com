@@ -1,6 +1,6 @@
 # GetId
 
-返回当前内容控件的唯一 ID。
+返回当前内容控件的唯一 ID。与 [ApiBlockLvlSdt#GetInternalId](../../ApiBlockLvlSdt/Methods/GetInternalId.md) 方法返回的内部 ID 不同，此 ID 会保存到文件中。
 
 ## 语法
 
@@ -16,7 +16,7 @@ expression.GetId();
 
 ## 返回值
 
-string
+number
 
 ## 示例
 
@@ -29,7 +29,7 @@ string
 
 let doc = Api.GetDocument();
 let blockLvlSdt = Api.CreateBlockLvlSdt();
-blockLvlSdt.SetId("4815162342");
+blockLvlSdt.SetId(1234567890);
 blockLvlSdt.GetContent().GetElement(0).AddText("This is a block text content control with an ID set to it.");
 doc.AddElement(0, blockLvlSdt);
 

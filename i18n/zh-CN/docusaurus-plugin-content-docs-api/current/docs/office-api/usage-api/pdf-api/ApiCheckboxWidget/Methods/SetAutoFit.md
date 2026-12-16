@@ -2,6 +2,10 @@
 
 设置文本自动适应。
 
+:::note
+启用自动适应会将文本大小设置为 0。禁用它会将文本大小设置为 22（以半磅为单位）。
+:::
+
 继承自 [ApiBaseWidget.SetAutoFit](../../ApiBaseWidget/Methods/SetAutoFit.md)。
 
 ## 语法

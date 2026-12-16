@@ -28,7 +28,7 @@ ApiParagraph 是 [ApiParaPr](../ApiParaPr/ApiParaPr.md) 的子类。
 | [AddPageBreakBefore](./Methods/AddPageBreakBefore.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | 在段落前强制分页。 |
 | [AddPageNumber](./Methods/AddPageNumber.md) | [ApiRun](../ApiRun/ApiRun.md) | 将当前文档页码插入到段落中。 |
 | [AddPagesCount](./Methods/AddPagesCount.md) | [ApiRun](../ApiRun/ApiRun.md) | 将当前文档的总页数插入到段落中。 |
-| [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | 向当前段落添加制表位。 |
+| [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | 在当前段落末尾添加制表符。请改用带有 "\t" 字符的 AddText 方法。 |
 | [AddText](./Methods/AddText.md) | [ApiRun](../ApiRun/ApiRun.md) | 向当前段落添加文本。 |
 | [Copy](./Methods/Copy.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | 创建段落副本。 |
 | [Delete](./Methods/Delete.md) | boolean | 删除当前段落。 |
@@ -50,7 +50,7 @@ ApiParagraph 是 [ApiParaPr](../ApiParaPr/ApiParaPr.md) 的子类。
 | [GetIndFirstLine](./Methods/GetIndFirstLine.md) | [twips](../Enumeration/twips.md) \| undefined | 返回段落首行缩进。 |
 | [GetIndLeft](./Methods/GetIndLeft.md) | [twips](../Enumeration/twips.md) \| undefined | 返回段落左侧缩进。 |
 | [GetIndRight](./Methods/GetIndRight.md) | [twips](../Enumeration/twips.md) \| undefined | 返回段落右侧缩进。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前段落的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前段落的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
 | [GetJc](./Methods/GetJc.md) | "left" \| "right" \| "both" \| "center" \| undefined | 返回段落内容对齐方式。 |
 | [GetKeepLines](./Methods/GetKeepLines.md) | boolean \| undefined | 返回当前段落的保持行在一起值。 |
 | [GetKeepNext](./Methods/GetKeepNext.md) | boolean \| undefined | 返回当前段落的与下段同页值。 |
@@ -85,11 +85,11 @@ ApiParagraph 是 [ApiParaPr](../ApiParaPr/ApiParaPr.md) 的子类。
 | [GetTopBorder](./Methods/GetTopBorder.md) | [Border](../Enumeration/Border.md) \| undefined | 返回当前段落的顶部边框。 |
 | [GetWidowControl](./Methods/GetWidowControl.md) | boolean \| undefined | 返回当前段落的孤行控制值。 |
 | [InsertInContentControl](./Methods/InsertInContentControl.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) | 用富文本内容控件包装段落对象。 |
-| [InsertParagraph](./Methods/InsertParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| null | 在指定位置插入段落。 |
+| [InsertParagraph](./Methods/InsertParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| null | 在当前段落之前或之后插入段落。 |
 | [IsEmpty](./Methods/IsEmpty.md) | boolean | 如果段落没有内容元素（仅有段落结束标记），则返回 true。 |
 | [Last](./Methods/Last.md) | [ParagraphContent](../Enumeration/ParagraphContent.md) \| null \| undefined | 返回段落的最后一个元素。 |
-| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到段落末尾。 |
-| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到段落开头。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前段落的末尾。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前段落的开头。 |
 | [Push](./Methods/Push.md) | boolean | 向当前段落添加元素。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前段落中移除所有元素。 |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | 使用指定的位置移除元素。 |

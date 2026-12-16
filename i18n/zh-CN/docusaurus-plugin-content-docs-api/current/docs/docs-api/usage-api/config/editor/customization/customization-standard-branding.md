@@ -962,6 +962,18 @@ PDF 表单编辑模式下*分享&收集*按钮的标题。
 
 **示例**：`true`
 
+## symbols
+
+**类型**：`Array<number | string>`
+
+要添加到文档、电子表格、演示文稿和 PDF 编辑器**插入**选项卡上**符号**菜单中的符号。数字表示 Unicode 码位，字符串则添加其第一个字符。无效的值将被忽略。
+
+菜单先显示最近使用的符号，然后是这些符号，最后是默认符号。菜单中已有的符号不会重复添加，菜单最多显示 25 个符号。其他符号可在**更多符号**对话框中找到。
+
+此参数从版本 10.0.5 开始可用。
+
+**示例**：`[8226, "€", 945]`
+
 ## toolbarHideFileName
 
 **类型**：`boolean` | **默认值**：`false`
@@ -1148,6 +1160,7 @@ const config = {
         resultMessage: "Form submitted successfully",
       },
       suggestFeature: true,
+      symbols: [8226, "€", 945],
       toolbarHideFileName: false,
       uiTheme: "theme-dark",
       unit: "cm",

@@ -3,7 +3,7 @@
 删除 ListObject 对象并清除单元格格式。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法

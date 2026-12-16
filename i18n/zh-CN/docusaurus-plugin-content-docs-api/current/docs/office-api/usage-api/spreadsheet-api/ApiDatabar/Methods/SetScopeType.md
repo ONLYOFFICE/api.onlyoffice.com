@@ -14,7 +14,7 @@ expression.SetScopeType(ScopeType);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| ScopeType | 必需 | [XlPivotConditionScope](../../Enumeration/XlPivotConditionScope.md) |  | 作用域类型：“xlSelectionScope”、“xlDataFieldScope” 或 “xlFieldsScope”。 |
+| ScopeType | 必需 | [XlPivotConditionScope](../../Enumeration/XlPivotConditionScope.md) |  | 作用域类型："xlSelectionScope"、"xlDataFieldScope" 或 "xlFieldsScope"。 |
 
 ## 返回值
 
@@ -25,9 +25,9 @@ expression.SetScopeType(ScopeType);
 在电子表格中定义数据条格式规则在区域内应用于哪些单元格。
 
 ```javascript editor-xlsx
-// How do I control whether a data bar rule covers the entire table or only the selected cells in a spreadsheet?
+// How do I extend a data bar rule from its range to the entire worksheet in a spreadsheet?
 
-// Narrow or broaden the reach of a data bar rule by choosing its application scope in a spreadsheet.
+// Set the worksheet scope for a data bar rule created on a range and display the new scope in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -40,7 +40,7 @@ let formatConditions = dataRange.GetFormatConditions();
 
 let dataBar = formatConditions.AddDatabar();
 
-dataBar.SetScopeType("xlSelectionScope");
+dataBar.SetScopeType("xlDataFieldScope");
 
 let scopeType = dataBar.GetScopeType();
 

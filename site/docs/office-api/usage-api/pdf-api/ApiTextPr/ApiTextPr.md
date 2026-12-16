@@ -17,6 +17,7 @@ The following table lists the available methods.
 | [GetFontSize](./Methods/GetFontSize.md) | [hps](../Enumeration/hps.md) \| null \| undefined | Gets the font size from the current text properties. |
 | [GetHighlight](./Methods/GetHighlight.md) | string \| null \| undefined | Gets the highlight property from the current text properties. |
 | [GetItalic](./Methods/GetItalic.md) | boolean \| null \| undefined | Gets the italic property from the current text properties. |
+| [GetLanguage](./Methods/GetLanguage.md) | string \| null \| undefined | Gets the language from the current text properties. |
 | [GetOutLine](./Methods/GetOutLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) | Gets the text outline from the current text properties. |
 | [GetSmallCaps](./Methods/GetSmallCaps.md) | boolean \| null \| undefined | Returns whether the text with the current text properties are displayed capitalized two points smaller than the actual font size. |
 | [GetSpacing](./Methods/GetSpacing.md) | [twips](../Enumeration/twips.md) \| null \| undefined | Gets the text spacing from the current text properties measured in twentieths of a point. |

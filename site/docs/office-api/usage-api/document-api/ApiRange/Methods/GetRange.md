@@ -5,7 +5,7 @@ Returns a Range object that represents the document part contained in the specif
 ## Syntax
 
 ```javascript
-expression.GetRange(Start, End);
+expression.GetRange(nStart, nEnd);
 ```
 
 `expression` - A variable that represents an [ApiRange](../ApiRange.md) class.
@@ -14,8 +14,8 @@ expression.GetRange(Start, End);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Start | Optional | Number | 0 | Start position index in the current range. |
-| End | Optional | Number | -1 | End position index in the current range (if \<= 0, then the range is taken to the end). |
+| nStart | Optional | Number | 0 | Start position index in the current range. |
+| nEnd | Optional | Number | -1 | End position index in the current range (if \<= 0, then the range is taken to the end). |
 
 ## Returns
 

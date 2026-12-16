@@ -3,7 +3,7 @@
 设置列的汇总计算类型。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法
@@ -44,7 +44,7 @@ let table = worksheet.AddListObject("xlSrcRange", "A1:B3");
 table.SetShowTotals(true);
 
 let column = table.GetListColumns()[1];
-column.SetTotalsCalculation("xlTotalsCalculationSum");
+column.SetTotalsCalculation("xlTotalsCalculationAverage");
 
 worksheet.GetRange("D1").SetValue("Totals calculation set to:");
 worksheet.GetRange("E1").SetValue(column.GetTotalsCalculation());

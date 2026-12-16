@@ -14,7 +14,7 @@ expression.ShowComment(commentId);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| commentId | 必需 | string \| Array.string |  | 批注 ID。 |
+| commentId | 必需 | string \| string[] |  | 批注 ID 或批注 ID 数组。 |
 
 ## 返回值
 

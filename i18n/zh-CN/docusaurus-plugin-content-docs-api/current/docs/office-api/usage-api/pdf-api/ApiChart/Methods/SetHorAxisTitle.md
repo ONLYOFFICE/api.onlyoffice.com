@@ -15,8 +15,8 @@ expression.SetHorAxisTitle(sTitle, fontSize, bIsBold);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sTitle | 必需 | string |  | 将为当前图表横轴显示的标题。 |
-| fontSize | 必需 | [hps](../../Enumeration/hps.md) |  | 以半磅（1/144 英寸）为单位测量的文本大小值。 |
-| bIsBold | 必需 | boolean |  | 指定横轴标题是否以粗体字体书写。 |
+| fontSize | 可选 | [hps](../../Enumeration/hps.md) |  | 以半磅（1/144 英寸）为单位测量的文本大小值。 |
+| bIsBold | 可选 | boolean |  | 指定横轴标题是否以粗体字体书写。 |
 
 ## 返回值
 

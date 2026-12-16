@@ -19,7 +19,7 @@ expression.CreateResetFormsAction(isAllExcept, names);
 
 ## 返回值
 
-[ApiHideShowFormsAction](../../ApiHideShowFormsAction/ApiHideShowFormsAction.md)
+[ApiResetFormsAction](../../ApiResetFormsAction/ApiResetFormsAction.md)
 
 ## 示例
 

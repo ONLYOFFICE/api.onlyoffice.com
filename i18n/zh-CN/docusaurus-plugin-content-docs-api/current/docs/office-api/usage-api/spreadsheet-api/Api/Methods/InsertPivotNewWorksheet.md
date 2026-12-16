@@ -15,7 +15,7 @@ expression.InsertPivotNewWorksheet(dataRef, newSheetName);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dataRef | 必需 | [ApiRange](../../ApiRange/ApiRange.md) |  | 源数据范围。 |
-| newSheetName | 可选 | [ApiRange](../../ApiRange/ApiRange.md) |  | 新工作表名称。 |
+| newSheetName | 可选 | string |  | 新工作表名称。 |
 
 ## 返回值
 

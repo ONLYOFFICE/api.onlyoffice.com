@@ -14,15 +14,15 @@ expression.GetAddress(RowAbs, ColAbs, RefStyle, External, RelativeTo);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| RowAbs | Required | boolean |  | Defines if the link to the row is absolute or not. |
-| ColAbs | Required | boolean |  | Defines if the link to the column is absolute or not. |
-| RefStyle | Required | string |  | The reference style. |
-| External | Required | boolean |  | Defines if the range is in the current file or not. |
-| RelativeTo | Required | [ApiRange](../../ApiRange/ApiRange.md) |  | The range which the current range is relative to. |
+| RowAbs | Optional | boolean | false | Defines if the link to the row is absolute or not. |
+| ColAbs | Optional | boolean | false | Defines if the link to the column is absolute or not. |
+| RefStyle | Optional | [ReferenceStyle](../../Enumeration/ReferenceStyle.md) | "xlA1" | The reference style. |
+| External | Optional | boolean | false | Defines if the range is in the current file or not. |
+| RelativeTo | Optional | [ApiRange](../../ApiRange/ApiRange.md) |  | The range which the current range is relative to. |
 
 ## Returns
 
-string \| null
+string
 
 ## Example
 

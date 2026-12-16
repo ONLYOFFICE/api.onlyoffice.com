@@ -14,7 +14,7 @@ expression.StartAction(type, description);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| type | 必需 | "Information" \| "Block" |  | 操作类型：**"Information"** - 非阻塞的信息性操作，**"Block"** - 阻塞的交互操作。 |
+| type | 必需 | "Information" \| "Block" |  | 操作类型：**"Information"**：非阻塞的信息性操作，**"Block"**：阻塞的交互操作。 |
 | description | 可选 | string |  | 操作期间显示的字符串描述。 |
 
 ## 返回值

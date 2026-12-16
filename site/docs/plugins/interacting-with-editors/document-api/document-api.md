@@ -8,6 +8,7 @@ The following table lists the available methods.
 
 | Method | Returns | Description |
 | ------ | ------- | ----------- |
+| [AcceptReviewChange](./Methods/AcceptReviewChange.md) | None | Accepts the specified review change. |
 | [AcceptReviewChanges](./Methods/AcceptReviewChanges.md) | None | Accepts review changes. |
 | [AddAddinField](./Methods/AddAddinField.md) | [AddinFieldData](./Enumeration/AddinFieldData.md) | Creates a new addin field with the data specified in the request. |
 | [AddComment](./Methods/AddComment.md) | string \| null | Adds a comment to the document. |
@@ -55,6 +56,7 @@ The following table lists the available methods.
 | [GetSelectedOleObjects](./Methods/GetSelectedOleObjects.md) | [OLEProperties](./Enumeration/OLEProperties.md)[] | Returns an array of the selected OLE objects. |
 | [GetSelectedText](./Methods/GetSelectedText.md) | string | Returns the selected text from the document. |
 | [GetSelectionType](./Methods/GetSelectionType.md) | [SelectionType](./Enumeration/SelectionType.md) | Returns the type of the current selection. |
+| [GetToolbarDisableReasons](./Methods/GetToolbarDisableReasons.md) | string[] | Returns the reasons why the editor toolbar is disabled, the same as the onChangeToolbarDisableReasons event passes. |
 | [GetVBAMacros](./Methods/GetVBAMacros.md) | string \| null | Returns all VBA macros from the document. |
 | [GetVersion](./Methods/GetVersion.md) | string | Returns the editor version. |
 | [InputText](./Methods/InputText.md) | None | Inserts text into the document. |
@@ -75,6 +77,7 @@ The following table lists the available methods.
 | [MoveCursorToStart](./Methods/MoveCursorToStart.md) | None | Moves a cursor to the beginning of the current editing area (document body, footer/header, footnote, or autoshape). |
 | [MoveToComment](./Methods/MoveToComment.md) | None | Moves a cursor to the specified comment. |
 | [MoveToNextReviewChange](./Methods/MoveToNextReviewChange.md) | None | Navigates through the review changes. |
+| [MoveToReviewChange](./Methods/MoveToReviewChange.md) | None | Moves a cursor to the specified review change. |
 | [OnDropEvent](./Methods/OnDropEvent.md) | None | Implements the external drag&drop emulation. |
 | [OnEncryption](./Methods/OnEncryption.md) | None | Encrypts the document. |
 | [OpenFile](./Methods/OpenFile.md) | None | Opens a file with fields. |
@@ -82,6 +85,7 @@ The following table lists the available methods.
 | [PasteText](./Methods/PasteText.md) | None | Pastes text into the document. |
 | [PutImageDataToSelection](./Methods/PutImageDataToSelection.md) | None | Replaces the first selected drawing with the image specified in the parameters. |
 | [Redo](./Methods/Redo.md) | None | Reverts the user's last undone action. |
+| [RejectReviewChange](./Methods/RejectReviewChange.md) | None | Rejects the specified review change. |
 | [RejectReviewChanges](./Methods/RejectReviewChanges.md) | None | Rejects review changes. |
 | [RemoveAddinField](./Methods/RemoveAddinField.md) | None | Removes the specified add-in field. |
 | [RemoveAnnotationRange](./Methods/RemoveAnnotationRange.md) | None | Remove a specific annotation range from the document. |
@@ -96,7 +100,8 @@ The following table lists the available methods.
 | [ReplaceCurrentSentence](./Methods/ReplaceCurrentSentence.md) | None | Replaces the current sentence with the specified string. |
 | [ReplaceCurrentWord](./Methods/ReplaceCurrentWord.md) | None | Replaces the current word with the specified string. |
 | [ReplaceTextSmart](./Methods/ReplaceTextSmart.md) | boolean | Replaces each paragraph (or text in cell) in the select with the corresponding text from an array of strings. |
-| [SearchAndReplace](./Methods/SearchAndReplace.md) | None | Finds and replaces the text. |
+| [ResolveComments](./Methods/ResolveComments.md) | None | Resolves the specified comments. |
+| [SearchAndReplace](./Methods/SearchAndReplace.md) | number | Finds and replaces the text. |
 | [SearchNext](./Methods/SearchNext.md) | boolean | Finds and selects the next occurrence of the text starting at the current position. |
 | [SelectAddinField](./Methods/SelectAddinField.md) | None | Selects the specified add-in field. |
 | [SelectAnnotationRange](./Methods/SelectAnnotationRange.md) | None | Selects text in a document using a given annotation. |
@@ -133,6 +138,7 @@ The following table lists the available events.
 | [onChangeContentControl](./Events/onChangeContentControl.md) | The function called to show which content control has been changed. |
 | [onChangeCurrentPage](./Events/onChangeCurrentPage.md) | The function called when the current page has changed. |
 | [onChangeRestrictions](./Events/onChangeRestrictions.md) | The function called when the restrictions in the editor are changed. |
+| [onChangeToolbarDisableReasons](./Events/onChangeToolbarDisableReasons.md) | The function called when the list of reasons for disabling the editor toolbar changes. |
 | [onClick](./Events/onClick.md) | The function called when the user clicks the element. |
 | [onClickAnnotation](./Events/onClickAnnotation.md) | The function called when the user clicks an annotation. |
 | [onDocumentContentReady](./Events/onDocumentContentReady.md) | The function called when the document is completely loaded. |
@@ -145,6 +151,7 @@ The following table lists the available events.
 | [onInsertOleObjects](./Events/onInsertOleObjects.md) | The function called when one or more OLE objects are inserted into the document. |
 | [onParagraphText](./Events/onParagraphText.md) | The function called when the paragraph text is updated in the document. |
 | [onRemoveComment](./Events/onRemoveComment.md) | The function called when the specified comment is removed with the [RemoveComments](./../../../../docs/plugins/interacting-with-editors/document-api/Methods/RemoveComments.md) method. |
+| [onReviewOutlineUpdate](./Events/onReviewOutlineUpdate.md) | The function called when the common list of review changes and comments is updated. Each time the plugin subscribes to this event, it is called with the whole current list: the "Clear" update followed by the "Add" updates. |
 | [onShowContentControlTrack](./Events/onShowContentControlTrack.md) | The function called when the content control receives focus and its track appears. |
 | [onSubmitForm](./Events/onSubmitForm.md) | The function called when the user clicks the "Complete & Submit" button. |
 | [onTargetPositionChanged](./Events/onTargetPositionChanged.md) | The function called when the target position in the editor is changed. |

@@ -18,7 +18,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-string
+[percentage](../../Enumeration/percentage.md)
 
 ## Example
 

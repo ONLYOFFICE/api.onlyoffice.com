@@ -24,7 +24,7 @@
 | [GetTime](./Methods/GetTime.md) | Number | 返回当前时区格式的批注回复创建时间戳。 |
 | [GetTimeUTC](./Methods/GetTimeUTC.md) | Number | 返回 UTC 格式的批注回复创建时间戳。 |
 | [GetUserId](./Methods/GetUserId.md) | string | 返回批注回复作者的用户 ID。 |
-| [SetAuthorName](./Methods/SetAuthorName.md) | 无 | 设置批注回复作者的姓名。 |
+| [SetAuthorName](./Methods/SetAuthorName.md) | boolean | 设置批注回复作者的姓名。 |
 | [SetText](./Methods/SetText.md) | 无 | 设置批注回复文本。 |
 | [SetTime](./Methods/SetTime.md) | 无 | 设置当前时区格式的批注回复创建时间戳。 |
 | [SetTimeUTC](./Methods/SetTimeUTC.md) | 无 | 设置 UTC 格式的批注回复创建时间戳。 |

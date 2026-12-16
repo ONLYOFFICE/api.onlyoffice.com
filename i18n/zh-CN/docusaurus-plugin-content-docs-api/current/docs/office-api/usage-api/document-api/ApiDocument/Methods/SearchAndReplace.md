@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.SearchAndReplace(oProperties);
+expression.SearchAndReplace(props);
 ```
 
 `expression` - 表示 [ApiDocument](../ApiDocument.md) 类的变量。
@@ -14,14 +14,14 @@ expression.SearchAndReplace(oProperties);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| oProperties | 必需 | Object |  | 查找和替换的属性。 |
-| oProperties.searchString | 必需 | string |  | 搜索字符串。 |
-| oProperties.replaceString | 必需 | string |  | 替换字符串。 |
-| oProperties.matchCase | 可选 | string | true | 是否区分大小写。 |
+| props | 必需 | Object |  | 查找和替换的属性。 |
+| props.searchString | 必需 | string |  | 搜索字符串。 |
+| props.replaceString | 必需 | string |  | 替换字符串。 |
+| props.matchCase | 可选 | boolean | true | 是否区分大小写。 |
 
 ## 返回值
 
-boolean
+number
 
 ## 示例
 

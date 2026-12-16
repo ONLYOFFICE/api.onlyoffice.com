@@ -1,6 +1,6 @@
 # AddWidget
 
-添加新控件 - 字段的可视化表示
+添加新控件：字段的可视化表示
 
 继承自 [ApiBaseField.AddWidget](../../ApiBaseField/Methods/AddWidget.md)。
 

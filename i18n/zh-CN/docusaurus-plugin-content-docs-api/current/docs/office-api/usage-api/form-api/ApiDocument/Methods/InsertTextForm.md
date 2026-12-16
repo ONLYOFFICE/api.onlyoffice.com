@@ -14,7 +14,7 @@ expression.InsertTextForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [TextFormInsertPr](../../Enumeration/TextFormInsertPr.md) |  | 用于插入文本字段的属性。 |
+| formPr | 可选 | [TextFormInsertPr](../../Enumeration/TextFormInsertPr.md) |  | 用于插入文本字段的属性。 |
 
 ## 返回值
 

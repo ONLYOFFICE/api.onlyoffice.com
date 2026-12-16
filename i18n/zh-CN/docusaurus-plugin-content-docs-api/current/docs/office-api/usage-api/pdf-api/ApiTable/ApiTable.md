@@ -39,7 +39,7 @@ ApiTable 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | 返回绘图对象的纵横比是否已锁定。 |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | 返回当前绘图的指定锁定类型的锁定值。 |
 | [GetName](./Methods/GetName.md) | string | 返回当前绘图的名称。 |
-| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回 ApiDrawing 类的类型。 |
+| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回当前绘图的父页面。 |
 | [GetPosX](./Methods/GetPosX.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 x 位置。 |
 | [GetPosY](./Methods/GetPosY.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 y 位置。 |
 | [GetRotation](./Methods/GetRotation.md) | number | 返回当前绘图对象的旋转角度。 |
@@ -59,6 +59,7 @@ ApiTable 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [MergeCells](./Methods/MergeCells.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null \| undefined | 合并单元格数组。 |
 | [RemoveColumn](./Methods/RemoveColumn.md) | boolean | 删除包含指定单元格的表格列。 |
 | [RemoveRow](./Methods/RemoveRow.md) | boolean | 删除包含指定单元格的表格行。 |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | 将绘图文本中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同。在写入新文本之前需要执行此操作：嵌入的字体仅包含原始字形。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前图形对象。 |
 | [SelectRange](./Methods/SelectRange.md) | boolean | 选择当前表格中的单元格范围。 |
 | [SetBackgroundColor](./Methods/SetBackgroundColor.md) | boolean | 为当前表格中的所有单元格设置背景颜色。 |

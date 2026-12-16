@@ -18,7 +18,7 @@
 | Index | number | 返回数据透视表字段的索引。 |
 | LayoutBlankLine | boolean | 返回并设置指定是否在每个项目后插入空白行的设置。 |
 | LayoutCompactRow | boolean | 返回或设置指定数据透视表字段是否紧凑的设置。 |
-| LayoutForm | number | 返回或设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| LayoutForm | number | 返回或设置指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | LayoutPageBreak | boolean | 返回或设置指定是否在每个字段后插入分页符的设置。 |
 | LayoutSubtotalLocation | number | 返回或设置布局分类汇总位置。 |
 | LayoutSubtotals | boolean | 返回或设置指定是否显示分类汇总的设置。 |
@@ -58,7 +58,7 @@
 | [GetIndex](./Methods/GetIndex.md) | number | 返回数据透视表字段的索引。 |
 | [GetLayoutBlankLine](./Methods/GetLayoutBlankLine.md) | boolean | 返回指定是否在每个项目后插入空白行的设置。 |
 | [GetLayoutCompactRow](./Methods/GetLayoutCompactRow.md) | boolean | 返回指定数据透视表字段是否紧凑的设置。 |
-| [GetLayoutForm](./Methods/GetLayoutForm.md) | [PivotLayoutType](../Enumeration/PivotLayoutType.md) | 返回指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| [GetLayoutForm](./Methods/GetLayoutForm.md) | [PivotLayoutType](../Enumeration/PivotLayoutType.md) | 返回指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | [GetLayoutPageBreak](./Methods/GetLayoutPageBreak.md) | boolean | 返回指定是否在每个字段后插入分页符的设置。 |
 | [GetLayoutSubtotalLocation](./Methods/GetLayoutSubtotalLocation.md) | [LayoutSubtotalLocationType](../Enumeration/LayoutSubtotalLocationType.md) | 返回布局分类汇总位置。 |
 | [GetLayoutSubtotals](./Methods/GetLayoutSubtotals.md) | boolean | 返回指定是否显示分类汇总的设置。 |
@@ -86,7 +86,7 @@
 | [SetDragToRow](./Methods/SetDragToRow.md) | 无 | 设置指定是否可以将指定字段拖动到行位置的设置。 |
 | [SetLayoutBlankLine](./Methods/SetLayoutBlankLine.md) | 无 | 设置指定是否在每个项目后插入空白行的设置。 |
 | [SetLayoutCompactRow](./Methods/SetLayoutCompactRow.md) | 无 | 设置指定数据透视表字段是否紧凑的设置。 |
-| [SetLayoutForm](./Methods/SetLayoutForm.md) | 无 | 设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| [SetLayoutForm](./Methods/SetLayoutForm.md) | 无 | 设置指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | [SetLayoutPageBreak](./Methods/SetLayoutPageBreak.md) | 无 | 设置指定是否在每个字段后插入分页符的设置。 |
 | [SetLayoutSubtotalLocation](./Methods/SetLayoutSubtotalLocation.md) | 无 | 设置布局分类汇总位置。 |
 | [SetLayoutSubtotals](./Methods/SetLayoutSubtotals.md) | 无 | 设置指定是否显示分类汇总的设置。 |

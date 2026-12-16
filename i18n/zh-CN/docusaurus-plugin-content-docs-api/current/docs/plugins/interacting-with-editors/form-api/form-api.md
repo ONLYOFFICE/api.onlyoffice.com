@@ -29,6 +29,7 @@ Form API 列出了插件在 ONLYOFFICE 文档中处理表单时可以使用的�
 | [GetSelectedOleObjects](./Methods/GetSelectedOleObjects.md) | [OLEProperties](./Enumeration/OLEProperties.md)[] | 返回所选 OLE 对象的数组。 |
 | [GetSelectedText](./Methods/GetSelectedText.md) | string | 返回文档中的所选文本。 |
 | [GetSelectionType](./Methods/GetSelectionType.md) | [SelectionType](./Enumeration/SelectionType.md) | 返回当前选择的类型。 |
+| [GetToolbarDisableReasons](./Methods/GetToolbarDisableReasons.md) | string[] | 返回编辑器工具栏被禁用的原因，与 onChangeToolbarDisableReasons 事件传递的相同。 |
 | [GetVBAMacros](./Methods/GetVBAMacros.md) | string \| null | 返回文档中的所有 VBA 宏。 |
 | [GetVersion](./Methods/GetVersion.md) | string | 返回编辑器版本。 |
 | [InputText](./Methods/InputText.md) | 无 | 向文档中插入文本。 |
@@ -64,10 +65,11 @@ Form API 列出了插件在 ONLYOFFICE 文档中处理表单时可以使用的�
 | 事件 | 描述 |
 | ----- | ----------- |
 | [onChangeRestrictions](./Events/onChangeRestrictions.md) | 当编辑器中的限制更改时调用的函数。 |
+| [onChangeToolbarDisableReasons](./Events/onChangeToolbarDisableReasons.md) | 当禁用编辑器工具栏的原因列表发生更改时调用的函数。 |
 | [onClick](./Events/onClick.md) | 用户点击元素时调用的函数。 |
 | [onDocumentContentReady](./Events/onDocumentContentReady.md) | 当文档完全加载时调用的函数。 |
 | [onEnableMouseEvent](./Events/onEnableMouseEvent.md) | 用于开启/关闭鼠标或触控板事件的函数。 |
 | [onExternalMouseUp](./Events/onExternalMouseUp.md) | 当鼠标按钮在插件 iframe 外部释放时调用的函数。 |
 | [onFloatActionButtonClick](./Events/onFloatActionButtonClick.md) | 单击浮动操作按钮时调用的函数。 |
-| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击"完成并提交"按钮时调用的函数。 |
+| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击“完成并提交”按钮时调用的函数。 |
 | [onTargetPositionChanged](./Events/onTargetPositionChanged.md) | 当编辑器中的目标位置发生更改时调用的函数。 |

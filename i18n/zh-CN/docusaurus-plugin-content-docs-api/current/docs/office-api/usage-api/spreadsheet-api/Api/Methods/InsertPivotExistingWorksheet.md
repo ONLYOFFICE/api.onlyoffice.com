@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.InsertPivotExistingWorksheet(dataRef, pivotRef, confirmation);
+expression.InsertPivotExistingWorksheet(dataRef, pivotRef);
 ```
 
 `expression` - 表示 [Api](../Api.md) 类的变量。
@@ -15,8 +15,7 @@ expression.InsertPivotExistingWorksheet(dataRef, pivotRef, confirmation);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dataRef | 必需 | [ApiRange](../../ApiRange/ApiRange.md) |  | 源数据范围。 |
-| pivotRef | 必需 | [ApiRange](../../ApiRange/ApiRange.md) |  | 数据透视表将位于的范围。 |
-| confirmation | 必需 | boolean |  | 指定是否替换指定数据透视表范围中的数据（如果存在）或为此创建对话框（如果存在）。 |
+| pivotRef | 必需 | [ApiRange](../../ApiRange/ApiRange.md) |  | 数据透视表所在的范围。数据透视表所需单元格中的现有数据将被替换。 |
 
 ## 返回值
 

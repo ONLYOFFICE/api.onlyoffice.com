@@ -10,7 +10,7 @@ ApiTop10 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) �
 | ---- | ---- | ----------- |
 | Percent | boolean | 返回或设置前 10 项排名是否基于百分比。 |
 | Rank | number | 返回或设置前 10 项条件的排名值。 |
-| TopBottom | [XlTopBottom](../Enumeration/XlTopBottom.md) | 返回或设置 “XlTopBottom” 常量，指示排名是从顶部还是底部计算。 |
+| TopBottom | [XlTopBottom](../Enumeration/XlTopBottom.md) | 返回或设置 "XlTopBottom" 常量，指示排名是从顶部还是底部计算。 |
 | Type | [XlFormatConditionType](../Enumeration/XlFormatConditionType.md) | 返回前 10 项条件格式规则的类型。 |
 
 ## 方法
@@ -28,7 +28,7 @@ ApiTop10 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) �
 | [GetFormula2](./Methods/GetFormula2.md) | string | 返回当前条件格式规则使用的第二个公式。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | 返回前 10 项条件格式规则的数字格式。 |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | 返回格式条件运算符。 |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | 返回数据透视表条件对象。 |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | 返回条件格式规则是否应用于数据透视表。 |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回当前格式条件的父区域对象。 |
 | [GetPercent](./Methods/GetPercent.md) | boolean | 返回前 10 项排名是否基于百分比。 |
 | [GetPriority](./Methods/GetPriority.md) | number | 返回条件格式规则的优先级值。 |
@@ -37,14 +37,14 @@ ApiTop10 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) �
 | [GetStopIfTrue](./Methods/GetStopIfTrue.md) | boolean | 返回如果此规则计算结果为 true，编辑器是否停止计算其他格式规则。 |
 | [GetText](./Methods/GetText.md) | string | 返回基于文本的条件格式规则中使用的文本值。 |
 | [GetTextOperator](./Methods/GetTextOperator.md) | [XlContainsOperator](../Enumeration/XlContainsOperator.md) \| null | 返回基于文本的条件格式规则的文本运算符。 |
-| [GetTopBottom](./Methods/GetTopBottom.md) | [XlTopBottom](../Enumeration/XlTopBottom.md) | 返回 “XlTopBottom” 常量，指示排名是从顶部还是底部计算。 |
+| [GetTopBottom](./Methods/GetTopBottom.md) | [XlTopBottom](../Enumeration/XlTopBottom.md) | 返回 "XlTopBottom" 常量，指示排名是从顶部还是底部计算。 |
 | [GetType](./Methods/GetType.md) | [XlFormatConditionType](../Enumeration/XlFormatConditionType.md) | 返回前 10 项条件格式规则的类型。 |
 | [Modify](./Methods/Modify.md) | [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) \| null | 使用指定的参数修改当前格式条件。 |
 | [ModifyAppliesToRange](./Methods/ModifyAppliesToRange.md) | 无 | 修改当前条件格式规则所应用的单元格范围。 |
 | [SetBorders](./Methods/SetBorders.md) | 无 | 设置条件格式规则的边框样式。 |
 | [SetDateOperator](./Methods/SetDateOperator.md) | 无 | 设置时间段条件的日期运算符。 |
 | [SetFillColor](./Methods/SetFillColor.md) | 无 | 设置前 10 项条件格式规则的填充颜色。 |
-| [SetFirstPriority](./Methods/SetFirstPriority.md) | 无 | 将当前条件格式规则的优先级值设置为“1”，使其在工作表上的所有其他规则之前计算。 |
+| [SetFirstPriority](./Methods/SetFirstPriority.md) | 无 | 将当前条件格式规则的优先级值设置为"1"，使其在工作表上的所有其他规则之前计算。 |
 | [SetLastPriority](./Methods/SetLastPriority.md) | 无 | 设置当前条件格式规则的计算顺序，使其在工作表上的所有其他规则之后计算。 |
 | [SetNumberFormat](./Methods/SetNumberFormat.md) | 无 | 设置前 10 项条件格式规则的数字格式。 |
 | [SetPercent](./Methods/SetPercent.md) | 无 | 设置前 10 项排名是否基于百分比。 |
@@ -54,4 +54,4 @@ ApiTop10 是 [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) �
 | [SetStopIfTrue](./Methods/SetStopIfTrue.md) | 无 | 设置如果此规则计算结果为 true，编辑器是否停止计算其他格式规则。 |
 | [SetText](./Methods/SetText.md) | 无 | 设置基于文本的条件格式规则中使用的文本值。 |
 | [SetTextOperator](./Methods/SetTextOperator.md) | 无 | 设置基于文本的条件格式规则的文本运算符。 |
-| [SetTopBottom](./Methods/SetTopBottom.md) | 无 | 设置 “XlTopBottom” 常量，指示排名是从顶部还是底部计算。 |
+| [SetTopBottom](./Methods/SetTopBottom.md) | 无 | 设置 "XlTopBottom" 常量，指示排名是从顶部还是底部计算。 |

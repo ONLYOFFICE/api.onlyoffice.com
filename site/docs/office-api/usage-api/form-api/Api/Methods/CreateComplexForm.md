@@ -14,7 +14,7 @@ expression.CreateComplexForm(formPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | Required | [FormPrBase](../../Enumeration/FormPrBase.md) |  | Complex form properties. |
+| formPr | Optional | [FormPrBase](../../Enumeration/FormPrBase.md) |  | Complex form properties. |
 
 ## Returns
 

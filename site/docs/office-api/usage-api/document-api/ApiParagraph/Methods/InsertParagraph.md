@@ -1,11 +1,13 @@
 # InsertParagraph
 
-Inserts a paragraph at the specified position.
+Inserts a paragraph before or after the current paragraph.
+
+Throws: Error if the current paragraph is not added to any document content.
 
 ## Syntax
 
 ```javascript
-expression.InsertParagraph(paragraph, sPosition, beRNewPara);
+expression.InsertParagraph(paragraph, sPosition);
 ```
 
 `expression` - A variable that represents an [ApiParagraph](../ApiParagraph.md) class.
@@ -14,9 +16,8 @@ expression.InsertParagraph(paragraph, sPosition, beRNewPara);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| paragraph | Required | string \| [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | Text or paragraph. |
-| sPosition | Required | string |  | The position where the text or paragraph will be inserted ("before" or "after" the paragraph specified). |
-| beRNewPara | Required | boolean |  | Defines if this method returns a new paragraph (true) or the current paragraph (false). |
+| paragraph | Required | string \| [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | The text of the new paragraph or the paragraph to insert. A new paragraph created from the text continues the current one: it gets the same paragraph and text properties. |
+| sPosition | Optional | string | "after" | Where to insert the paragraph relative to the current one: "before" or "after". Any other value is treated as "after". |
 
 ## Returns
 
@@ -36,5 +37,5 @@ let paragraph1 = doc.GetElement(0);
 paragraph1.AddText("This is just a sample text.");
 let paragraph2 = Api.CreateParagraph();
 paragraph2.AddText("This paragraph was inserted here.");
-paragraph1.InsertParagraph(paragraph2, "after", true);
+paragraph1.InsertParagraph(paragraph2, "after");
 ```

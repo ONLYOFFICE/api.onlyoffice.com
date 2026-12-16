@@ -31,5 +31,5 @@ Define the bottom page margin for a sheet in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 let pageSetup = worksheet.GetPageSetup();
-pageSetup.SetBottomMargin(25.4);
+pageSetup.SetBottomMargin(30);
 ```

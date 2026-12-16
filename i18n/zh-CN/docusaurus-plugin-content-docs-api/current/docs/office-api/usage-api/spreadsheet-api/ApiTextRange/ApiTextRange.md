@@ -49,5 +49,5 @@
 | [SetText](./Methods/SetText.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) | 用给定字符串替换所有文本内容。使用 "\r" 分隔段落。 |
 | [SetTextPr](./Methods/SetTextPr.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 为当前文本范围设置文本属性。 |
 | [SetUnderline](./Methods/SetUnderline.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) | 指定当前范围的内容显示时，字符正下方会出现一条线（小于行上字符上下方的所有间距）。 |
-| [SetVertAlign](./Methods/SetVertAlign.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 指定将应用于范围内容的对齐方式，相对于范围文本的默认外观：**"baseline"** - 当前文本范围中的字符将按默认文本基线对齐。**"subscript"** - 当前文本范围中的字符将对齐到默认文本基线下方。**"superscript"** - 当前文本范围中的字符将对齐到默认文本基线上方。 |
+| [SetVertAlign](./Methods/SetVertAlign.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 指定将应用于范围内容的对齐方式，相对于范围文本的默认外观：**"baseline"**：当前文本范围中的字符将按默认文本基线对齐。**"subscript"**：当前文本范围中的字符将对齐到默认文本基线下方。**"superscript"**：当前文本范围中的字符将对齐到默认文本基线上方。 |
 | [ToHtml](./Methods/ToHtml.md) | string | 将文本范围转换为 HTML。 |

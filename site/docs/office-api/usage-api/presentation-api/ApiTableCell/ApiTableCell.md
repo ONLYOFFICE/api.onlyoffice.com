@@ -16,7 +16,7 @@ The following table lists the available methods.
 | [GetClassType](./Methods/GetClassType.md) | "tableCell" | Returns the type of the ApiTableCell class. |
 | [GetContent](./Methods/GetContent.md) | [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) | Returns the current cell content. |
 | [GetIndex](./Methods/GetIndex.md) | Number | Returns the current cell index. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current table cell. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current table cell. The internal ID is valid only for the current editing session: it stays the same while the presentation is open, but it is not saved to the file and can be different after the presentation is reopened. |
 | [GetNext](./Methods/GetNext.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null | Returns the next cell if exists. |
 | [GetParentRow](./Methods/GetParentRow.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | Returns a parent row of the current cell. |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | Returns a parent table of the current cell. |
@@ -39,6 +39,6 @@ The following table lists the available methods.
 | [SetColumnBackgroundColor](./Methods/SetColumnBackgroundColor.md) | boolean | Sets the background color to all cells in the column containing the current cell. |
 | [SetShd](./Methods/SetShd.md) | None | Specifies the shading which shall be applied to the extents of the current table cell. |
 | [SetText](./Methods/SetText.md) | [ApiRun](../ApiRun/ApiRun.md) | Replaces all content of the current table cell with the specified text, preserving the formatting of the first paragraph. |
-| [SetTextDirection](./Methods/SetTextDirection.md) | None | Specifies the direction of the text flow for the current table cell. |
+| [SetTextDirection](./Methods/SetTextDirection.md) | boolean | Specifies the direction of the text flow for the current table cell. |
 | [SetTextPr](./Methods/SetTextPr.md) | boolean | Sets the text properties to the content of the current cell. |
-| [SetVerticalAlign](./Methods/SetVerticalAlign.md) | None | Specifies the vertical alignment for text within the current table cell. |
+| [SetVerticalAlign](./Methods/SetVerticalAlign.md) | boolean | Specifies the vertical alignment for text within the current table cell. |

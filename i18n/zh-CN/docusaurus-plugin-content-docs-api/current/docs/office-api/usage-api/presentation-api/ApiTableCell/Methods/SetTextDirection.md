@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.SetTextDirection(sType);
+expression.SetTextDirection(type);
 ```
 
 `expression` - 表示 [ApiTableCell](../ApiTableCell.md) 类的变量。
@@ -14,11 +14,11 @@ expression.SetTextDirection(sType);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sType | 必需 | [TextFlowDirection](../../Enumeration/TextFlowDirection.md) |  | 文本流动方向的类型。 |
+| type | 必需 | [TextFlowDirection](../../Enumeration/TextFlowDirection.md) |  | 文本流动方向的类型。 |
 
 ## 返回值
 
-此方法不返回任何数据。
+boolean
 
 ## 示例
 

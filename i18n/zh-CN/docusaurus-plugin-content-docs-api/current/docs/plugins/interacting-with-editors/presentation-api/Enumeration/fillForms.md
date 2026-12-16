@@ -11,7 +11,7 @@ Object
 | 名称 | 类型 | 描述 |
 | ---- | ---- | ----------- |
 | tags | object | 指定具有此类标签的每种表单类型内容的表单标签。 |
-| tags.checkBox | string | 复选框表单值（**true** - 选中，**false** - 未选中）。 |
+| tags.checkBox | string | 复选框表单值（**true**：选中，**false**：未选中）。 |
 | tags.comboBox | string | 组合框表单值（组合框列表值中的项目之一）。 |
 | tags.picture | string | 图像表单值（图像的链接）。 |
 | tags.text | string | 文本字段值（一些文本）。 |

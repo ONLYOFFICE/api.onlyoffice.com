@@ -15,7 +15,7 @@ expression.SetRoleColor(name, color);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | name | Required | string |  | The role name. |
-| color | Required | string |  | The role color. |
+| color | Required | [ApiColor](../../../document-api/ApiColor/ApiColor.md) \| string |  | The role color. |
 
 ## Returns
 
@@ -33,7 +33,7 @@ Assign a color to a role in a document.
 let doc = Api.GetDocument();
 let roles = doc.GetFormRoles();
 roles.Add("Customer");
-roles.SetRoleColor("Customer", "#C6E0B3");
+roles.SetRoleColor("Customer", Api.RGB(198, 224, 179));
 doc.InsertTextForm({
 	key: "Name",
 	role: "Customer",

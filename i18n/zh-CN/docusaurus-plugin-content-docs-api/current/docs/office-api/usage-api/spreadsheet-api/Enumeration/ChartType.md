@@ -53,7 +53,7 @@
 
 ## 示例
 
-创建 “3DColumnClustered” 图表。
+创建 "3DColumnClustered" 图表。
 
 ```javascript editor-xlsx
 // Specify the "ChartType" property of the ApiChart object.

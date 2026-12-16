@@ -2,6 +2,10 @@
 
 在此批注上添加回复。
 
+:::note
+如果此批注本身是回复，则新回复将添加到其根批注的会话中（该回复随后引用根批注，并由根批注的 [ApiBaseAnnotation#GetReplies](../../ApiBaseAnnotation/Methods/GetReplies.md) 列出）。
+:::
+
 ## 语法
 
 ```javascript

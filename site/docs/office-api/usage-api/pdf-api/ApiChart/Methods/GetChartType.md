@@ -1,6 +1,6 @@
 # GetChartType
 
-Returns a type of the chart object.
+Returns a type of the chart object using the legacy chart type names. To get a chart type name that can be used to create a chart, use the GetType method.
 
 ## Syntax
 

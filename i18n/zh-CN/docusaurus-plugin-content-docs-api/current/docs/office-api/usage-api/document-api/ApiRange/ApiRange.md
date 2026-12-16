@@ -33,7 +33,9 @@
 | [GetText](./Methods/GetText.md) | string | 从指定范围返回文本。 |
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 返回整个范围的合并文本属性。 |
 | [IntersectWith](./Methods/IntersectWith.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 返回当前范围与另一个范围的交集作为新范围。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前范围的末尾。 |
 | [MoveCursorToPos](./Methods/MoveCursorToPos.md) | boolean | 将光标移动到当前范围对象的指定位置。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前范围的开头。 |
 | [Select](./Methods/Select.md) | boolean | 将选区设置为指定范围。 |
 | [SetBold](./Methods/SetBold.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 为文本字符设置粗体属性。 |
 | [SetCaps](./Methods/SetCaps.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 指定当前文本范围中的任何小写字符仅格式化显示为其对应的大写字母字符。 |

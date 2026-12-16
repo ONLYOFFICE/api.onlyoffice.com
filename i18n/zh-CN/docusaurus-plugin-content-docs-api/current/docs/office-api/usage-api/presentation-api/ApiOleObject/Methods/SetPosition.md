@@ -7,7 +7,7 @@
 ## 语法
 
 ```javascript
-expression.SetPosition(nPosX, nPosY);
+expression.SetPosition(posX, posY);
 ```
 
 `expression` - 表示 [ApiOleObject](../ApiOleObject.md) 类的变量。
@@ -16,8 +16,8 @@ expression.SetPosition(nPosX, nPosY);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPosX | 必需 | [EMU](../../Enumeration/EMU.md) |  | 以英制单位测量的从幻灯片左侧到绘图左侧的距离。 |
-| nPosY | 必需 | [EMU](../../Enumeration/EMU.md) |  | 以英制单位测量的从幻灯片顶部到绘图上侧的距离。 |
+| posX | 必需 | [EMU](../../Enumeration/EMU.md) |  | 以英制单位测量的从幻灯片左侧到绘图左侧的距离。 |
+| posY | 必需 | [EMU](../../Enumeration/EMU.md) |  | 以英制单位测量的从幻灯片顶部到绘图上侧的距离。 |
 
 ## 返回值
 

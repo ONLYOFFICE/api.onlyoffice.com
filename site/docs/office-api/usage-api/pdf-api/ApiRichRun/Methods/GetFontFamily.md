@@ -9,14 +9,16 @@ Inherited from [ApiRichTextPr.GetFontFamily](../../ApiRichTextPr/Methods/GetFont
 ## Syntax
 
 ```javascript
-expression.GetFontFamily();
+expression.GetFontFamily(fontSlot);
 ```
 
 `expression` - A variable that represents an [ApiRichRun](../ApiRichRun.md) class.
 
 ## Parameters
 
-This method doesn't have any parameters.
+| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| fontSlot | Optional | "ascii" \| "eastAsia" \| "hAnsi" \| "cs" | "ascii" | The font slot. If this parameter is not specified, the "ascii" value is used. |
 
 ## Returns
 

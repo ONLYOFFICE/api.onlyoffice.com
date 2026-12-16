@@ -2,6 +2,10 @@
 
 Sets annotation border style.
 
+:::note
+If the `"dashed"` style is set and the annotation has no dash pattern yet, the default pattern `[2, 2]` is applied. Use [ApiBaseAnnotation#SetDashPattern](../../ApiBaseAnnotation/Methods/SetDashPattern.md) to change it.
+:::
+
 ## Syntax
 
 ```javascript

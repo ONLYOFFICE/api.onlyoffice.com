@@ -20,6 +20,7 @@ PDF API 列出了插件在 ONLYOFFICE 文档中处理 PDF 文件时可以使用�
 | [GetPageImage](./Methods/GetPageImage.md) | string \| Object | 返回页面图像。 |
 | [GetRestrictions](./Methods/GetRestrictions.md) | [EditorRestrictions](./Enumeration/EditorRestrictions.md) | 返回编辑器当前对文档应用的限制。 |
 | [GetSelectedText](./Methods/GetSelectedText.md) | string | 返回文档中的所选文本。 |
+| [GetToolbarDisableReasons](./Methods/GetToolbarDisableReasons.md) | string[] | 返回编辑器工具栏被禁用的原因，与 onChangeToolbarDisableReasons 事件传递的相同。 |
 | [GetVersion](./Methods/GetVersion.md) | string | 返回编辑器版本。 |
 | [GoToPage](./Methods/GoToPage.md) | boolean | 移动到指定页面。 |
 | [InstallPlugin](./Methods/InstallPlugin.md) | object | 使用指定的插件配置安装插件。 |
@@ -47,6 +48,7 @@ PDF API 列出了插件在 ONLYOFFICE 文档中处理 PDF 文件时可以使用�
 | 事件 | 描述 |
 | ----- | ----------- |
 | [onChangeRestrictions](./Events/onChangeRestrictions.md) | 当编辑器中的限制更改时调用的函数。 |
+| [onChangeToolbarDisableReasons](./Events/onChangeToolbarDisableReasons.md) | 当禁用编辑器工具栏的原因列表发生更改时调用的函数。 |
 | [onClick](./Events/onClick.md) | 用户点击元素时调用的函数。 |
 | [onDocumentContentReady](./Events/onDocumentContentReady.md) | 当文档完全加载时调用的函数。 |
 | [onEnableMouseEvent](./Events/onEnableMouseEvent.md) | 用于开启/关闭鼠标或触控板事件的函数。 |

@@ -14,7 +14,7 @@ expression.SetPercentageFormat(decimalPlaces, separatorStyle);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| decimalPlaces | Required | number |  | The number of digits after the decimal point. |
+| decimalPlaces | Required | number |  | The number of digits after the decimal point (a non-negative integer). |
 | separatorStyle | Required | [NumberSepStyle](../../Enumeration/NumberSepStyle.md) |  | The number separator style. |
 
 ## Returns

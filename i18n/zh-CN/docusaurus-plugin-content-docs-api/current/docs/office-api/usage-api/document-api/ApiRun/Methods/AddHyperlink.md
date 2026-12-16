@@ -15,8 +15,8 @@ expression.AddHyperlink(link, screenTipText, bookmarkName);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | link | 必需 | string |  | 链接地址。 |
-| screenTipText | 必需 | string |  | 屏幕提示文本。 |
-| bookmarkName | 必需 | string |  | 书签名称 |
+| screenTipText | 可选 | string | "" | 屏幕提示文本。 |
+| bookmarkName | 可选 | string |  | 书签名称 |
 
 ## 返回值
 

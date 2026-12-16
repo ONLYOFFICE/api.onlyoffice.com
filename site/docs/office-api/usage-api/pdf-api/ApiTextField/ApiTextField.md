@@ -21,8 +21,9 @@ The following table lists the available methods.
 | [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current field. |
 | [GetPartialName](./Methods/GetPartialName.md) | string | Gets field partial name. |
 | [GetPlaceholder](./Methods/GetPlaceholder.md) | string | Gets text field placeholder. |
-| [GetRegularExp](./Methods/GetRegularExp.md) | boolean | Gets text widget regular validate expression. |
-| [GetTooltip](./Methods/GetTooltip.md) | boolean | Gets field tooltip |
+| [GetRegularExp](./Methods/GetRegularExp.md) | string \| null \| undefined | Gets text widget regular validate expression. |
+| [GetRole](./Methods/GetRole.md) | string | Returns the role of the current field. If the field isn't attached to any role explicitly, the default role name is returned. |
+| [GetTooltip](./Methods/GetTooltip.md) | string \| null \| undefined | Gets field tooltip |
 | [GetValue](./Methods/GetValue.md) | string \| string[] | Gets field value |
 | [IsComb](./Methods/IsComb.md) | boolean | Checks if the text field uses comb formatting. |
 | [IsMultiline](./Methods/IsMultiline.md) | boolean | Checks if text field is multiline. |
@@ -42,6 +43,7 @@ The following table lists the available methods.
 | [SetReadOnly](./Methods/SetReadOnly.md) | boolean | Sets field read only |
 | [SetRegularExp](./Methods/SetRegularExp.md) | boolean | Sets regular expression validate string for field. |
 | [SetRequired](./Methods/SetRequired.md) | boolean | Sets field required |
+| [SetRole](./Methods/SetRole.md) | boolean | Sets the role to the current field. The role must be added to the document beforehand with the [ApiFormRoles#Add](../ApiFormRoles/Methods/Add.md) method. |
 | [SetScrollLongText](./Methods/SetScrollLongText.md) | boolean | Sets whether the text field can scroll long text. |
 | [SetSpecialFormat](./Methods/SetSpecialFormat.md) | boolean | Sets special format for field. |
 | [SetTimeFormat](./Methods/SetTimeFormat.md) | boolean | Sets time format for field. |

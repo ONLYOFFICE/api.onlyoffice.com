@@ -26,7 +26,8 @@ The following table lists the available methods.
 | [GetFormKey](./Methods/GetFormKey.md) | string | Returns the current form key. |
 | [GetFormType](./Methods/GetFormType.md) | [FormType](../Enumeration/FormType.md) | Returns a type of the current form. |
 | [GetFormat](./Methods/GetFormat.md) | string | Gets the date format of the current form. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current form. |
+| [GetId](./Methods/GetId.md) | number | Returns a unique ID for the current form. This ID is saved to the file, unlike the internal ID returned by the [ApiFormBase#GetInternalId](../ApiFormBase/Methods/GetInternalId.md) method. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current form. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. To get the ID which is saved to the file, use the [ApiFormBase#GetId](../ApiFormBase/Methods/GetId.md) method. |
 | [GetLanguage](./Methods/GetLanguage.md) | string | Gets the used date language of the current form. |
 | [GetLock](./Methods/GetLock.md) | boolean | Returns the lock state of the current form. |
 | [GetParent](./Methods/GetParent.md) | [ParagraphLikeContainer](../Enumeration/ParagraphLikeContainer.md) \| null \| undefined | Returns the parent element (a paragraph or an inline content control) that directly contains the current form. |
@@ -49,6 +50,7 @@ The following table lists the available methods.
 | [SetDate](./Methods/SetDate.md) | boolean | Sets the date to the current form. |
 | [SetFormKey](./Methods/SetFormKey.md) | boolean | Sets a key to the current form. |
 | [SetFormat](./Methods/SetFormat.md) | boolean | Sets the date format to the current form. |
+| [SetId](./Methods/SetId.md) | boolean | Specifies a unique ID for the current form. This ID is saved to the file, unlike the internal ID returned by the [ApiFormBase#GetInternalId](../ApiFormBase/Methods/GetInternalId.md) method. |
 | [SetLanguage](./Methods/SetLanguage.md) | boolean | Sets the date language to the current form. |
 | [SetLock](./Methods/SetLock.md) | boolean | Sets the lock state of the current form. |
 | [SetPlaceholderText](./Methods/SetPlaceholderText.md) | boolean | Sets the placeholder text to the current form. |

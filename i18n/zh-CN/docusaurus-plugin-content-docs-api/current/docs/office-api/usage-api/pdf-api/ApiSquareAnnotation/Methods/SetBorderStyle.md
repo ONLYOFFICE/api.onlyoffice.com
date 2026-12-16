@@ -2,6 +2,10 @@
 
 设置批注边框样式。
 
+:::note
+如果设置了 `"dashed"` 样式且批注尚无虚线图案，则应用默认图案 `[2, 2]`。使用 [ApiBaseAnnotation#SetDashPattern](../../ApiBaseAnnotation/Methods/SetDashPattern.md) 进行更改。
+:::
+
 继承自 [ApiBaseAnnotation.SetBorderStyle](../../ApiBaseAnnotation/Methods/SetBorderStyle.md)。
 
 ## 语法

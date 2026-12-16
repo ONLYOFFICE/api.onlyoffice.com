@@ -1,6 +1,6 @@
 # SetAssistantTrackRevisions
 
-Enables or disables AI-assisted change tracking in the document.
+Enables or disables AI-assisted change tracking in the document. Only the change tracking of the current user is turned on: the document setting is not changed. Calls can be nested: the previous state is restored when every call with isTrack set to true is matched by a call with isTrack set to false. While it is enabled, [ApiDocument#SetTrackRevisions](../../ApiDocument/Methods/SetTrackRevisions.md) does nothing and returns false.
 
 ## Syntax
 
@@ -15,7 +15,7 @@ expression.SetAssistantTrackRevisions(isTrack, assistantName);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | isTrack | Required | boolean |  | Specifies whether the change tracking mode is set or not. |
-| assistantName | Required | string |  | The AI assistant name. |
+| assistantName | Required | string |  | The AI assistant name used as the author of the tracked changes. Required when isTrack is true; if it is not a non-empty string, "Anonymous" is used. Not used when isTrack is false. Ignored by nested calls. |
 
 ## Returns
 

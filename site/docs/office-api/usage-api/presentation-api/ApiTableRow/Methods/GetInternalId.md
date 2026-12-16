@@ -1,6 +1,6 @@
 # GetInternalId
 
-Returns an internal id of the current table row.
+Returns an internal ID of the current table row. The internal ID is valid only for the current editing session: it stays the same while the presentation is open, but it is not saved to the file and can be different after the presentation is reopened.
 
 ## Syntax
 
@@ -17,3 +17,28 @@ This method doesn't have any parameters.
 ## Returns
 
 string
+
+## Example
+
+Get the internal identifier of a table row in a presentation.
+
+```javascript editor-pptx
+// Identify a specific table row by the ID that the editor assigns to it in a presentation.
+
+// Display the internal ID of the first table row, which stays valid only while the presentation is open.
+
+const presentation = Api.GetPresentation();
+const slide = presentation.GetSlideByIndex(0);
+
+const table = Api.CreateTable(2, 4);
+const row = table.GetRow(0);
+const cell = row.GetCell(0);
+const content = cell.GetContent();
+const paragraph = Api.CreateParagraph();
+const internalId = row.GetInternalId();
+paragraph.AddText("Row internal ID: " + internalId);
+content.Push(paragraph);
+
+slide.RemoveAllObjects();
+slide.AddObject(table);
+```

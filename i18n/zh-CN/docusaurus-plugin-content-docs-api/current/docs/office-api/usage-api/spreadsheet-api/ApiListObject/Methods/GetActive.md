@@ -3,7 +3,7 @@
 返回一个布尔值，指示 ListObject 是否处于活动状态。当活动单元格位于 ListObject 的范围内时，该 ListObject 被视为处于活动状态。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法

@@ -2,6 +2,10 @@
 
 设置批注边框宽度。
 
+:::note
+不适用于图章，图章没有边框宽度。
+:::
+
 继承自 [ApiBaseAnnotation.SetBorderWidth](../../ApiBaseAnnotation/Methods/SetBorderWidth.md)。
 
 ## 语法
@@ -16,7 +20,7 @@ expression.SetBorderWidth(width);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| width | 必需 | [pt](../../Enumeration/pt.md) |  | 以磅为单位的边框宽度。 |
+| width | 必需 | [pt](../../Enumeration/pt.md) |  | 边框宽度，以磅为单位。必须大于或等于 0。 |
 
 ## 返回值
 

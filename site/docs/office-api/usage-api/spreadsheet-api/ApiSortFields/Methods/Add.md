@@ -22,7 +22,7 @@ expression.Add(Key, SortOn, Order, CustomOrder, DataOption);
 | SortOn | Optional | [XlSortOn](../../Enumeration/XlSortOn.md) | "xlSortOnValues" | The value used as the sort criteria. |
 | Order | Optional | [SortOrder](../../Enumeration/SortOrder.md) | "xlAscending" | The sort order. |
 | CustomOrder | Optional | number \| string | 0 | Reserved. Custom order sorting is not yet supported by the engine. |
-| DataOption | Optional | [XlSortDataOption](../../Enumeration/XlSortDataOption.md) | "xlSortNormal" | The data sort option. |
+| DataOption | Optional | [XlSortDataOption](../../Enumeration/XlSortDataOption.md) | "xlSortNormal" | Reserved. The data sort option is stored but not applied when sorting yet. |
 
 ## Returns
 

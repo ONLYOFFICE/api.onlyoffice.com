@@ -1,6 +1,6 @@
 # GetInternalId
 
-Returns an internal ID of the current document content.
+Returns an internal ID of the current document content. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened.
 
 Inherited from [ApiDocumentContent.GetInternalId](../../ApiDocumentContent/Methods/GetInternalId.md).
 

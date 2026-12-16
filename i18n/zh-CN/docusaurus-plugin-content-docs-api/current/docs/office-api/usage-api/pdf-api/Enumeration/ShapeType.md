@@ -1,6 +1,6 @@
 # ShapeType
 
-此类型指定将用于形状的预设形状几何图形。
+此类型指定将用于形状的预设形状几何图形。未知值将被替换为 "rect"。"textRect" 值表示几何图形为 "rect" 的文本框。
 
 ## 类型
 
@@ -186,8 +186,8 @@
 - "textRect"
 - "trapezoid"
 - "triangle"
+- "upArrow"
 - "upArrowCallout"
-- "upDownArrow"
 - "upDownArrow"
 - "upDownArrowCallout"
 - "uturnArrow"

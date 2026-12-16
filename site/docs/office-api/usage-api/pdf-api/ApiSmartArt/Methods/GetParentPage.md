@@ -1,6 +1,6 @@
 # GetParentPage
 
-Returns the type of the ApiDrawing class.
+Returns the parent page of the current drawing.
 
 Inherited from [ApiDrawing.GetParentPage](../../ApiDrawing/Methods/GetParentPage.md).
 

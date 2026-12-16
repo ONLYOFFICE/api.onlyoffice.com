@@ -2,6 +2,10 @@
 
 Gets annotation border width.
 
+:::note
+Returns null for stamps, they have no border width.
+:::
+
 Inherited from [ApiBaseAnnotation.GetBorderWidth](../../ApiBaseAnnotation/Methods/GetBorderWidth.md).
 
 ## Syntax
@@ -18,7 +22,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-[pt](../../Enumeration/pt.md)
+[pt](../../Enumeration/pt.md) \| null \| undefined
 
 ## Example
 

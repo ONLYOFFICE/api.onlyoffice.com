@@ -15,8 +15,8 @@ expression.SetVerAxisTitle(sTitle, fontSize, bIsBold);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sTitle | Required | string |  | The title which will be displayed for the vertical axis of the current chart. |
-| fontSize | Required | [hps](../../Enumeration/hps.md) |  | The text size value measured in half-points (1/144 of an inch). |
-| bIsBold | Required | boolean |  | Specifies if the vertical axis title is written in bold font or not. |
+| fontSize | Optional | [hps](../../Enumeration/hps.md) |  | The text size value measured in half-points (1/144 of an inch). |
+| bIsBold | Optional | boolean |  | Specifies if the vertical axis title is written in bold font or not. |
 
 ## Returns
 
