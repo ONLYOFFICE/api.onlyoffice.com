@@ -7,6 +7,7 @@ pagination_next: null
 ---
 
 import APITable from '@site/src/components/APITable/APITable';
+import ConfigMarkers from '@site/src/components/ConfigMarkers';
 
 # Server configuration
 
@@ -40,17 +41,25 @@ Do not edit the shipped `default.json` or `{NODE_ENV}.json` files, such as `prod
 
 Changes to startup-only settings require a restart. The server monitors `runtime.json`, but reloading that file does not dynamically reconfigure every setting.
 
+### Table markers {#table-markers}
+
+<ConfigMarkers tenant /> - Per-tenant override in [multi-tenant deployments](#tenants).
+
+<ConfigMarkers commercial /> - Commercial editions only: [Enterprise](https://www.onlyoffice.com/docs-enterprise?from=api) and [Developer](https://www.onlyoffice.com/developer-edition?from=api).
+
+Only settings marked T support per-tenant overrides. Individual settings without COM are available in all editions. Some values are edition-specific.
+
 ## Admin Panel {#admin-panel}
 
-These parameters configure the Admin Panel properties. For more details on using Admin Panel, you can refer to [this article](https://helpcenter.onlyoffice.com/docs/installation/docs-admin-panel.aspx).
+These parameters configure the Admin Panel properties. For more details on using Admin Panel, you can refer to [this article](https://helpcenter.onlyoffice.com/docs/configuration/enterprise/docker/admin-panel).
 
 <APITable>
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| adminPanel.host | string | `""` | The bind address of the HTTP listener. An empty value listens on all interfaces. |
-| adminPanel.passwordHash | string | `""` | A password hash used to protect a password with the PBKDF2-SHA256 algorithm.<br/><br/>**Note:** The value of this parameter is stored in the *runtime.json* file. E.g., for the Linux version, this file can be found here: `/var/www/onlyoffice/Data/runtime.json` |
-| adminPanel.port | integer | `9000` | The port on which the Admin Panel service is running. |
+| adminPanel.host<ConfigMarkers commercial /> | string | `""` | The bind address of the HTTP listener. An empty value listens on all interfaces. |
+| adminPanel.passwordHash<ConfigMarkers commercial /> | string | `""` | A password hash used to protect a password with the PBKDF2-SHA256 algorithm.<br/><br/>**Note:** The value of this parameter is stored in the *runtime.json* file. E.g., for the Linux version, this file can be found here: `/var/www/onlyoffice/Data/runtime.json` |
+| adminPanel.port<ConfigMarkers commercial /> | integer | `9000` | The port on which the Admin Panel service is running. |
 
 </APITable>
 
@@ -101,16 +110,16 @@ These parameters configure the AI Tools properties.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| aiSettings.enable | boolean | `true` | Whether AI features are enabled in the editors or not. When disabled, AI Tools is excluded from /plugins.json, its settings are not sent to the editors and /ai-proxy requests are rejected with HTTP 403. |
-| aiSettings.version | integer | `3` | The version of the AI SDK. |
-| aiSettings.timeout | string | `"5m"` | An AI proxy timeout as a duration string. |
-| aiSettings.allowBrowserProxy | boolean | `true` | Whether /ai-proxy relays a request whose target matches no configured provider. When enabled, the request is forwarded as the client composed it, so the editors can reach a target configured in the browser, such as an MCP server or a web search service. The server adds no credentials of its own, the caller still needs a valid session token, only absolute http and https targets are accepted, and the request goes out through the usual externalRequest filtering. When disabled, a request with an unmatched target is answered with HTTP 403. |
-| aiSettings.allowedCorsOrigins | string[] | `["https://onlyoffice.github.io","https://onlyoffice-plugins.github.io"]` | The external websites permitted to make cross-origin requests to the server. |
-| aiSettings.actions | object |  | AI actions performed, e.g., Chat, Summarization, Translation, TextAnalyze, ImageGeneration, OCR, Vision. |
-| aiSettings.providers | object |  | AI providers, e.g., OpenAI, Google Gemini, Anthropic, etc. |
-| aiSettings.customProviders | object |  | The custom AI service providers configuration. |
-| aiSettings.models | object[] | `[]` | AI models, e.g., gemini-1.5-pro-latest, llama3.2:latest, etc. |
-| aiSettings.pluginSettings | object |  | Opaque universal AI Tools settings blob (profiles, assignments, mcpServers, webSearch, etc.) owned by AI Tools and round-tripped verbatim. |
+| aiSettings.enable<ConfigMarkers tenant /> | boolean | `true` | Whether AI features are enabled in the editors or not. When disabled, AI Tools is excluded from /plugins.json, its settings are not sent to the editors and /ai-proxy requests are rejected with HTTP 403. |
+| aiSettings.version<ConfigMarkers tenant /> | integer | `3` | The version of the AI SDK. |
+| aiSettings.timeout<ConfigMarkers tenant /> | string | `"5m"` | An AI proxy timeout as a duration string. |
+| aiSettings.allowBrowserProxy<ConfigMarkers tenant /> | boolean | `true` | Whether /ai-proxy relays a request whose target matches no configured provider, so that the MCP servers and the Exa web search a user adds in AI Tools keep working. Only MCP requests and Exa web search requests are relayed, and only answers in their formats are passed back. The server adds no credentials of its own, the caller needs a valid session token, and the request goes out through the usual externalRequest filtering. When disabled, such a request is answered with HTTP 403. |
+| aiSettings.allowedCorsOrigins<ConfigMarkers tenant /> | string[] | `["https://onlyoffice.github.io","https://onlyoffice-plugins.github.io"]` | The external websites permitted to make cross-origin requests to the server. |
+| aiSettings.actions<ConfigMarkers tenant /> | object |  | AI actions performed, e.g., Chat, Summarization, Translation, TextAnalyze, ImageGeneration, OCR, Vision. |
+| aiSettings.providers<ConfigMarkers tenant /> | object |  | AI providers, e.g., OpenAI, Google Gemini, Anthropic, etc. |
+| aiSettings.customProviders<ConfigMarkers tenant /> | object |  | The custom AI service providers configuration. |
+| aiSettings.models<ConfigMarkers tenant /> | object[] | `[]` | AI models, e.g., gemini-1.5-pro-latest, llama3.2:latest, etc. |
+| aiSettings.pluginSettings<ConfigMarkers tenant /> | object |  | Opaque universal AI Tools settings blob (profiles, assignments, mcpServers, webSearch, etc.) owned by AI Tools and round-tripped verbatim. |
 
 </APITable>
 
@@ -202,7 +211,7 @@ These parameters configure a queue of messages received from the message-broker.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| queue.type | string | `"rabbitmq"` | The message broker type. |
+| queue.type<ConfigMarkers commercial /> | string | `"rabbitmq"` | The message broker type. |
 | queue.visibilityTimeout | integer | `300` | The queue task visibility timeout (measured in seconds). Together with `queue.retentionPeriod`, it contributes to the conversion timeout. |
 | queue.retentionPeriod | integer | `900` | The [TTL](https://www.rabbitmq.com/ttl.html) (time to live) of all the messages in a queue (measured in seconds). |
 
@@ -234,7 +243,7 @@ These parameters configure the settings of an external mail server, which is use
 | email.smtpServerConfiguration.auth | object |  | The authentication data. |
 | email.smtpServerConfiguration.auth.user | string | `""` | The authentication username.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
 | email.smtpServerConfiguration.auth.pass | string | `""` | The authentication password.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| email.connectionConfiguration | object |  | The [technical options](https://nodemailer.com/smtp/#connection-options) for connecting to the SMTP server. |
+| email.connectionConfiguration | object |  | The [technical options](https://nodemailer.com/smtp/#connection-options) for connecting to the SMTP server. `runtime.json` does not override them. |
 | email.connectionConfiguration.disableFileAccess | boolean | `false` | Whether to allow using files as content. If this parameter is set to **true**, then JSON data from an untrusted source cannot be used as the email.<br/>If an attachment or message node tries to fetch something from a file, the sending returns an error. |
 | email.connectionConfiguration.disableUrlAccess | boolean | `false` | Whether to allow using URLs as content. |
 | email.contactDefaults | object |  | The [email message settings](https://nodemailer.com/message/#common-fields). |
@@ -296,37 +305,37 @@ Notifications with the following event types and content are sent:
 |-----------|------|---------|-------------|
 | notification.rules | object |  | The rules of notification settings for four notification types:<br/>*licenseExpirationWarning*, *licenseExpirationError*, *licenseLimitEdit*, *licenseLimitLiveViewer*. |
 | notification.rules.licenseExpirationWarning | object |  | The rules for the *licenseExpirationWarning* notification settings. |
-| notification.rules.licenseExpirationWarning.enable | boolean | `false` | Whether the *licenseExpirationWarning* notification is enabled. Each notification type must be enabled separately. |
-| notification.rules.licenseExpirationWarning.transportType | string[] | `["email"]` | The way of sending the *licenseExpirationWarning* notification. Currently, only the *email* type is available. |
+| notification.rules.licenseExpirationWarning.enable<ConfigMarkers tenant commercial /> | boolean | `false` | Whether the *licenseExpirationWarning* notification is enabled. Each notification type must be enabled separately. |
+| notification.rules.licenseExpirationWarning.transportType<ConfigMarkers tenant commercial /> | string[] | `["email"]` | The way of sending the *licenseExpirationWarning* notification. Currently, only the *email* type is available. |
 | notification.rules.licenseExpirationWarning.template | object |  | A template of the *licenseExpirationWarning* notification title and body. |
-| notification.rules.licenseExpirationWarning.template.title | string | `"%s Docs license expiration warning"` | A template of the *licenseExpirationWarning* notification title. |
-| notification.rules.licenseExpirationWarning.template.body | string |  | A template of the *licenseExpirationWarning* notification body. |
+| notification.rules.licenseExpirationWarning.template.title<ConfigMarkers tenant commercial /> | string | `"%s Docs license expiration warning"` | A template of the *licenseExpirationWarning* notification title. |
+| notification.rules.licenseExpirationWarning.template.body<ConfigMarkers tenant commercial /> | string |  | A template of the *licenseExpirationWarning* notification body. |
 | notification.rules.licenseExpirationWarning.policies | object |  | The *licenseExpirationWarning* notification sending policy. |
-| notification.rules.licenseExpirationWarning.policies.repeatInterval | string | `"1d"` | The time when the *licenseExpirationWarning* notification will be sent (not more often than the specified period). |
+| notification.rules.licenseExpirationWarning.policies.repeatInterval<ConfigMarkers tenant commercial /> | string | `"1d"` | The time when the *licenseExpirationWarning* notification will be sent (not more often than the specified period). |
 | notification.rules.licenseExpirationError | object |  | The rules for the *licenseExpirationError* notification settings. |
-| notification.rules.licenseExpirationError.enable | boolean | `false` | Whether the *licenseExpirationError* notification is enabled. Each notification type must be enabled separately. |
-| notification.rules.licenseExpirationError.transportType | string[] | `["email"]` | The way of sending the *licenseExpirationError* notification. Currently, only the *email* type is available. |
+| notification.rules.licenseExpirationError.enable<ConfigMarkers tenant commercial /> | boolean | `false` | Whether the *licenseExpirationError* notification is enabled. Each notification type must be enabled separately. |
+| notification.rules.licenseExpirationError.transportType<ConfigMarkers tenant commercial /> | string[] | `["email"]` | The way of sending the *licenseExpirationError* notification. Currently, only the *email* type is available. |
 | notification.rules.licenseExpirationError.template | object |  | A template of the *licenseExpirationError* notification title and body. |
-| notification.rules.licenseExpirationError.template.title | string | `"%s Docs license expiration warning"` | A template of the *licenseExpirationError* notification title. |
-| notification.rules.licenseExpirationError.template.body | string |  | A template of the *licenseExpirationError* notification body. |
+| notification.rules.licenseExpirationError.template.title<ConfigMarkers tenant commercial /> | string | `"%s Docs license expiration warning"` | A template of the *licenseExpirationError* notification title. |
+| notification.rules.licenseExpirationError.template.body<ConfigMarkers tenant commercial /> | string |  | A template of the *licenseExpirationError* notification body. |
 | notification.rules.licenseExpirationError.policies | object |  | The *licenseExpirationError* notification sending policy. |
-| notification.rules.licenseExpirationError.policies.repeatInterval | string | `"1d"` | The time when the *licenseExpirationError* notification will be sent (not more often than the specified period). |
+| notification.rules.licenseExpirationError.policies.repeatInterval<ConfigMarkers tenant commercial /> | string | `"1d"` | The time when the *licenseExpirationError* notification will be sent (not more often than the specified period). |
 | notification.rules.licenseLimitEdit | object |  | The rules for the *licenseLimitEdit* notification settings. |
-| notification.rules.licenseLimitEdit.enable | boolean | `false` | Whether the *licenseLimitEdit* notification is enabled. Each notification type must be enabled separately. |
-| notification.rules.licenseLimitEdit.transportType | string[] | `["email"]` | The way of sending the *licenseLimitEdit* notification. Currently, only the *email* type is available. |
+| notification.rules.licenseLimitEdit.enable<ConfigMarkers tenant /> | boolean | `false` | Whether the *licenseLimitEdit* notification is enabled. Each notification type must be enabled separately. |
+| notification.rules.licenseLimitEdit.transportType<ConfigMarkers tenant /> | string[] | `["email"]` | The way of sending the *licenseLimitEdit* notification. Currently, only the *email* type is available. |
 | notification.rules.licenseLimitEdit.template | object |  | A template of the *licenseLimitEdit* notification title and body. |
-| notification.rules.licenseLimitEdit.template.title | string | `"%s Docs license %s limit warning"` | A template of the *licenseLimitEdit* notification title. |
-| notification.rules.licenseLimitEdit.template.body | string |  | A template of the *licenseLimitEdit* notification body. |
+| notification.rules.licenseLimitEdit.template.title<ConfigMarkers tenant /> | string | `"%s Docs license %s limit warning"` | A template of the *licenseLimitEdit* notification title. |
+| notification.rules.licenseLimitEdit.template.body<ConfigMarkers tenant /> | string |  | A template of the *licenseLimitEdit* notification body. |
 | notification.rules.licenseLimitEdit.policies | object |  | The *licenseLimitEdit* notification sending policy. |
-| notification.rules.licenseLimitEdit.policies.repeatInterval | string | `"1h"` | The time when the *licenseLimitEdit* notification will be sent (not more often than the specified period). |
+| notification.rules.licenseLimitEdit.policies.repeatInterval<ConfigMarkers tenant /> | string | `"1h"` | The time when the *licenseLimitEdit* notification will be sent (not more often than the specified period). |
 | notification.rules.licenseLimitLiveViewer | object |  | The rules for the *licenseLimitLiveViewer* notification settings. |
-| notification.rules.licenseLimitLiveViewer.enable | boolean | `false` | Whether the *licenseLimitLiveViewer* notification is enabled. Each notification type must be enabled separately. |
-| notification.rules.licenseLimitLiveViewer.transportType | string[] | `["email"]` | The way of sending the *licenseLimitLiveViewer* notification. Currently, only the *email* type is available. |
+| notification.rules.licenseLimitLiveViewer.enable<ConfigMarkers tenant /> | boolean | `false` | Whether the *licenseLimitLiveViewer* notification is enabled. Each notification type must be enabled separately. |
+| notification.rules.licenseLimitLiveViewer.transportType<ConfigMarkers tenant /> | string[] | `["email"]` | The way of sending the *licenseLimitLiveViewer* notification. Currently, only the *email* type is available. |
 | notification.rules.licenseLimitLiveViewer.template | object |  | A template of the *licenseLimitLiveViewer* notification title and body. |
-| notification.rules.licenseLimitLiveViewer.template.title | string | `"%s Docs license %s limit warning"` | A template of the *licenseLimitLiveViewer* notification title. |
-| notification.rules.licenseLimitLiveViewer.template.body | string |  | A template of the *licenseLimitLiveViewer* notification body. |
+| notification.rules.licenseLimitLiveViewer.template.title<ConfigMarkers tenant /> | string | `"%s Docs license %s limit warning"` | A template of the *licenseLimitLiveViewer* notification title. |
+| notification.rules.licenseLimitLiveViewer.template.body<ConfigMarkers tenant /> | string |  | A template of the *licenseLimitLiveViewer* notification body. |
 | notification.rules.licenseLimitLiveViewer.policies | object |  | The *licenseLimitLiveViewer* notification sending policy. |
-| notification.rules.licenseLimitLiveViewer.policies.repeatInterval | string | `"1h"` | The time when the *licenseLimitLiveViewer* notification will be sent (not more often than the specified period). |
+| notification.rules.licenseLimitLiveViewer.policies.repeatInterval<ConfigMarkers tenant /> | string | `"1h"` | The time when the *licenseLimitLiveViewer* notification will be sent (not more often than the specified period). |
 
 </APITable>
 
@@ -401,49 +410,49 @@ These parameters configure the document storage service configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| storage.name | string | `"storage-fs"` | The document storage service name. E.g., the "storage-s3" value allows connecting Amazon S3 bucket as a cache. The "storage-az" value allows connecting MS Azure Blob Storage as a cache. |
+| storage.name<ConfigMarkers tenant /> | string | `"storage-fs"` | The document storage service name. E.g., the "storage-s3" value allows connecting Amazon S3 bucket as a cache. The "storage-az" value allows connecting MS Azure Blob Storage as a cache. |
 | storage.fs | object |  | A fileSystem object parameters. |
 | storage.fs.folderPath | string | `""` | A path to the `App_Data` folder where all files are stored. |
-| storage.fs.urlExpires | integer | `900` | The time when the temporary URL to the fileSystem object expires (measured in seconds). |
+| storage.fs.urlExpires<ConfigMarkers tenant /> | integer | `900` | The time when the temporary URL to the fileSystem object expires (measured in seconds). |
 | storage.fs.secretString | string | `"verysecretstring"` | The secret string which is used to sign the URL.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| storage.region | string | `""` | An AWS region where your Amazon bucket resides. |
+| storage.region<ConfigMarkers tenant /> | string | `""` | An AWS region where your Amazon bucket resides. |
 | storage.endpoint | string | `"http://localhost/s3"` | The endpoint of S3 AWS document storage or MS Azure Blob Storage. |
 | storage.bucketName | string | `"cache"` | A unique name of S3 AWS document storage or MS Azure Blob Storage. |
 | storage.storageFolderName | string | `"files"` | The S3 AWS document storage folder name where all the files are stored. |
 | storage.cacheFolderName | string | `"data"` | The cache folder name for working in the multi-tenant mode. |
 | storage.commandOptions | object |  | The parameters that allow customizing commands to a storage, for example, enabling AWS KMS. |
 | storage.commandOptions.s3 | object |  | The parameters that allow customizing commands to S3 AWS document storage. |
-| storage.commandOptions.s3.putObject | object |  | The parameters of the putObject command type used to upload an object to a specified S3 bucket. |
-| storage.commandOptions.s3.putObject.BucketKeyEnabled | boolean |  | This is an optional setting. Optimizes the cost per request by reducing calls to the KMS API. |
-| storage.commandOptions.s3.putObject.ServerSideEncryption | string |  | The encryption type for the newly uploaded object. The available values are "aws:kms" or "AES256". |
-| storage.commandOptions.s3.putObject.SSEKMSKeyId | string |  | The identifier (ARN or key) of the Customer-Managed Key in AWS KMS that is used to encrypt the object after it's uploaded. |
-| storage.commandOptions.s3.getObject | object |  | The parameters of the getObject command type used to retrieve an object from a specified S3 bucket. |
+| storage.commandOptions.s3.putObject<ConfigMarkers tenant /> | object |  | The parameters of the putObject command type used to upload an object to a specified S3 bucket. |
+| storage.commandOptions.s3.putObject.BucketKeyEnabled<ConfigMarkers tenant /> | boolean |  | This is an optional setting. Optimizes the cost per request by reducing calls to the KMS API. |
+| storage.commandOptions.s3.putObject.ServerSideEncryption<ConfigMarkers tenant /> | string |  | The encryption type for the newly uploaded object. The available values are "aws:kms" or "AES256". |
+| storage.commandOptions.s3.putObject.SSEKMSKeyId<ConfigMarkers tenant /> | string |  | The identifier (ARN or key) of the Customer-Managed Key in AWS KMS that is used to encrypt the object after it's uploaded. |
+| storage.commandOptions.s3.getObject<ConfigMarkers tenant /> | object |  | The parameters of the getObject command type used to retrieve an object from a specified S3 bucket. |
 | storage.commandOptions.s3.copyObject | object |  | The parameters of the copyObject command type used to create a copy of an object stored in a specified S3 bucket. |
-| storage.commandOptions.s3.copyObject.MetadataDirective | string | `"COPY"` | How Amazon S3 handles the metadata of the destination object during a copy operation. If the value is set to "COPY", the metadata from the source object is copied to the destination object. If the value is set to "REPLACE", the metadata of the destination object is replaced by the metadata provided in the copyObject request and the metadata from the source object is not copied. |
-| storage.commandOptions.s3.copyObject.BucketKeyEnabled | boolean |  | This is an optional setting. Optimizes the cost per request by reducing calls to the KMS API. |
-| storage.commandOptions.s3.copyObject.ServerSideEncryption | string |  | The encryption type for the newly copied object. The available values are "aws:kms" or "AES256". |
-| storage.commandOptions.s3.copyObject.SSEKMSKeyId | string |  | The identifier (ARN or key) of the Customer-Managed Key in AWS KMS that is used to encrypt the object after it's copied. |
+| storage.commandOptions.s3.copyObject.MetadataDirective<ConfigMarkers tenant /> | string | `"COPY"` | How Amazon S3 handles the metadata of the destination object during a copy operation. If the value is set to "COPY", the metadata from the source object is copied to the destination object. If the value is set to "REPLACE", the metadata of the destination object is replaced by the metadata provided in the copyObject request and the metadata from the source object is not copied. |
+| storage.commandOptions.s3.copyObject.BucketKeyEnabled<ConfigMarkers tenant /> | boolean |  | This is an optional setting. Optimizes the cost per request by reducing calls to the KMS API. |
+| storage.commandOptions.s3.copyObject.ServerSideEncryption<ConfigMarkers tenant /> | string |  | The encryption type for the newly copied object. The available values are "aws:kms" or "AES256". |
+| storage.commandOptions.s3.copyObject.SSEKMSKeyId<ConfigMarkers tenant /> | string |  | The identifier (ARN or key) of the Customer-Managed Key in AWS KMS that is used to encrypt the object after it's copied. |
 | storage.commandOptions.s3.listObjects | object |  | The parameters of the listObjects command type used to retrieve a list of objects within a specified S3 bucket. |
-| storage.commandOptions.s3.listObjects.MaxKeys | integer | `1000` | The maximum number of objects that are returned in a response. |
-| storage.commandOptions.s3.deleteObject | object |  | The parameters of the deleteObject command type used to remove an object from a specified S3 bucket. |
+| storage.commandOptions.s3.listObjects.MaxKeys<ConfigMarkers tenant /> | integer | `1000` | The maximum number of objects that are returned in a response. |
+| storage.commandOptions.s3.deleteObject<ConfigMarkers tenant /> | object |  | The parameters of the deleteObject command type used to remove an object from a specified S3 bucket. |
 | storage.commandOptions.az | object |  | The parameters that allow customizing commands to MS Azure Blob Storage. |
-| storage.commandOptions.az.uploadData | object |  | The parameters of the uploadData command type used to upload data to MS Azure Blob Storage. |
-| storage.commandOptions.az.uploadData.encryptionScope | string |  | The name of the encryption scope used to encrypt an uploaded blob. |
-| storage.commandOptions.az.uploadStream | object |  | The parameters of the uploadStream command type used to upload data from a stream to MS Azure Blob Storage. |
-| storage.commandOptions.az.uploadStream.encryptionScope | string |  | The name of the encryption scope used to encrypt a blob uploaded from a sream. |
-| storage.commandOptions.az.download | object |  | The parameters of the download command type used to download data from MS Azure Blob Storage. |
-| storage.commandOptions.az.syncCopyFromURL | object |  | The parameters of the syncCopyFromURL command type used to copy a blob from a source URL to a destination blob. |
-| storage.commandOptions.az.syncCopyFromURL.encryptionScope | string |  | The name of the encryption scope used to encrypt a copied blob. |
+| storage.commandOptions.az.uploadData<ConfigMarkers tenant /> | object |  | The parameters of the uploadData command type used to upload data to MS Azure Blob Storage. |
+| storage.commandOptions.az.uploadData.encryptionScope<ConfigMarkers tenant /> | string |  | The name of the encryption scope used to encrypt an uploaded blob. |
+| storage.commandOptions.az.uploadStream<ConfigMarkers tenant /> | object |  | The parameters of the uploadStream command type used to upload data from a stream to MS Azure Blob Storage. |
+| storage.commandOptions.az.uploadStream.encryptionScope<ConfigMarkers tenant /> | string |  | The name of the encryption scope used to encrypt a blob uploaded from a sream. |
+| storage.commandOptions.az.download<ConfigMarkers tenant /> | object |  | The parameters of the download command type used to download data from MS Azure Blob Storage. |
+| storage.commandOptions.az.syncCopyFromURL<ConfigMarkers tenant /> | object |  | The parameters of the syncCopyFromURL command type used to copy a blob from a source URL to a destination blob. |
+| storage.commandOptions.az.syncCopyFromURL.encryptionScope<ConfigMarkers tenant /> | string |  | The name of the encryption scope used to encrypt a copied blob. |
 | storage.commandOptions.az.listBlobsFlat | object |  | The parameters of the listBlobsFlat command type used to retrieve a list of all blobs in a container. |
-| storage.commandOptions.az.listBlobsFlat.maxPageSize | integer | `1000` | The maximum number of blobs to return. |
-| storage.commandOptions.az.deleteBlob | object |  | The parameters of the deleteBlob command type used to remove a blob. |
+| storage.commandOptions.az.listBlobsFlat.maxPageSize<ConfigMarkers tenant /> | integer | `1000` | The maximum number of blobs to return. |
+| storage.commandOptions.az.deleteBlob<ConfigMarkers tenant /> | object |  | The parameters of the deleteBlob command type used to remove a blob. |
 | storage.urlExpires | integer | `604800` | Unused by the current storage backends. Configure `storage.fs.urlExpires` instead, in seconds. |
 | storage.accessKeyId | string | `""` | A key ID to access the S3 AWS document storage or MS Azure Blob Storage. |
 | storage.secretAccessKey | string | `""` | A secret key to access the S3 AWS document storage or MS Azure Blob Storage.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| storage.sslEnabled | boolean | `false` | Whether SSL of the S3 AWS document storage is enabled or not. |
-| storage.s3ForcePathStyle | boolean | `true` | Whether the requests to the S3 AWS document storage always use path style addressing. |
-| storage.externalHost | string | `""` | An external host which is used instead of the host specified in the request. |
-| storage.useDirectStorageUrls | boolean | `false` | The issuance of links to an external storage: direct links or links that are proxied through the Document Server. Setting this parameter to `true` enables direct links, while the `false` value allows using internal links (the server proxies requests to the storage). |
+| storage.sslEnabled<ConfigMarkers tenant /> | boolean | `false` | Whether SSL of the S3 AWS document storage is enabled or not. |
+| storage.s3ForcePathStyle<ConfigMarkers tenant /> | boolean | `true` | Whether the requests to the S3 AWS document storage always use path style addressing. |
+| storage.externalHost<ConfigMarkers tenant /> | string | `""` | An external host which is used instead of the host specified in the request. |
+| storage.useDirectStorageUrls<ConfigMarkers tenant /> | boolean | `false` | The issuance of links to an external storage: direct links or links that are proxied through the Document Server. Setting this parameter to `true` enables direct links, while the `false` value allows using internal links (the server proxies requests to the storage). |
 
 </APITable>
 
@@ -525,48 +534,48 @@ These parameters configure the RabbitMQ message broker configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| rabbitmq.url | string | `"amqp://localhost:5672"` | The RabbitMQ URL.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| rabbitmq.socketOptions | object |  | The [RabbitMQ socket options](https://amqp-node.github.io/amqplib/channel_api.html#connect) that will be passed to the socket library (`net` or `tls`). These options must be fields set on the object supplied. The socket options can be used for the SSL connection and can contain the following fields:<br/>- **cert** - defines a certificate to present to the server (in PEM or pkcs12 format), **type**: string, **example**: "";<br/>- **key** - defines the private key for the certificate (in PEM or pkcs12 format), **type**: string, **example**: "";<br/>- **passphrase** - defines a passphrase for the private key, **type**: string, **example**: "MySecretPassword";<br/>- **ca** - defines a list of the CA certificates in PEM format that we will trust, since we are using a self-signed certificate, **type**: array, **example**: [];<br/>- **noDelay** - defines if TCP_NODELAY (Nagle's algorithm) is set on the underlying socket or not, **type**: boolean, **example**: true. |
+| rabbitmq.url<ConfigMarkers commercial /> | string | `"amqp://localhost:5672"` | The RabbitMQ URL.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| rabbitmq.socketOptions<ConfigMarkers commercial /> | object |  | The [RabbitMQ socket options](https://amqp-node.github.io/amqplib/channel_api.html#connect) that will be passed to the socket library (`net` or `tls`). These options must be fields set on the object supplied. The socket options can be used for the SSL connection and can contain the following fields:<br/>- **cert** - defines a certificate to present to the server (in PEM or pkcs12 format), **type**: string, **example**: "";<br/>- **key** - defines the private key for the certificate (in PEM or pkcs12 format), **type**: string, **example**: "";<br/>- **passphrase** - defines a passphrase for the private key, **type**: string, **example**: "MySecretPassword";<br/>- **ca** - defines a list of the CA certificates in PEM format that we will trust, since we are using a self-signed certificate, **type**: array, **example**: [];<br/>- **noDelay** - defines if TCP_NODELAY (Nagle's algorithm) is set on the underlying socket or not, **type**: boolean, **example**: true. |
 | rabbitmq.exchangepubsub | object |  | The Publisher Subscriber exchange server. |
-| rabbitmq.exchangepubsub.name | string | `"ds.pubsub"` | A name of the Publisher Subscriber server. |
+| rabbitmq.exchangepubsub.name<ConfigMarkers commercial /> | string | `"ds.pubsub"` | A name of the Publisher Subscriber server. |
 | rabbitmq.exchangepubsub.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the Publisher Subscriber server. |
-| rabbitmq.exchangepubsub.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.exchangepubsub.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
 | rabbitmq.queuepubsub | object |  | The Publisher Subscriber queue. |
-| rabbitmq.queuepubsub.name | string | `""` | A name of the Publisher Subscriber queue. |
+| rabbitmq.queuepubsub.name<ConfigMarkers commercial /> | string | `""` | A name of the Publisher Subscriber queue. |
 | rabbitmq.queuepubsub.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the Publisher Subscriber queue. |
 | rabbitmq.queuepubsub.options.arguments | object |  | The additional arguments, usually parameters for some kind of broker-specific extension e.g., high availability, TTL. |
-| rabbitmq.queuepubsub.options.arguments.x-queue-type | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. Only classic queues can be used. |
-| rabbitmq.queuepubsub.options.autoDelete | boolean | `true` | Whether the queue will be deleted when the number of consumers drops to zero. |
-| rabbitmq.queuepubsub.options.exclusive | boolean | `true` | Whether the queue will be scoped to the connection. |
+| rabbitmq.queuepubsub.options.arguments.x-queue-type<ConfigMarkers commercial /> | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. Only classic queues can be used. |
+| rabbitmq.queuepubsub.options.autoDelete<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will be deleted when the number of consumers drops to zero. |
+| rabbitmq.queuepubsub.options.exclusive<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will be scoped to the connection. |
 | rabbitmq.queueconverttask | object |  | A queue of tasks. |
-| rabbitmq.queueconverttask.name | string | `"ds.converttask6"` | A name of the queue of tasks. |
+| rabbitmq.queueconverttask.name<ConfigMarkers commercial /> | string | `"ds.converttask6"` | A name of the queue of tasks. |
 | rabbitmq.queueconverttask.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the queue of tasks. |
 | rabbitmq.queueconverttask.options.arguments | object |  | The additional arguments, usually parameters for some kind of broker-specific extension e.g., high availability, TTL. |
-| rabbitmq.queueconverttask.options.arguments.x-queue-type | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
-| rabbitmq.queueconverttask.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
-| rabbitmq.queueconverttask.options.maxPriority | integer | `6` | A queue [priority](https://www.rabbitmq.com/docs/priority). |
+| rabbitmq.queueconverttask.options.arguments.x-queue-type<ConfigMarkers commercial /> | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
+| rabbitmq.queueconverttask.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.queueconverttask.options.maxPriority<ConfigMarkers commercial /> | integer | `6` | A queue [priority](https://www.rabbitmq.com/docs/priority). |
 | rabbitmq.queueconvertresponse | object |  | A queue of responses. |
-| rabbitmq.queueconvertresponse.name | string | `"ds.convertresponse"` | A name of the queue of responses. |
+| rabbitmq.queueconvertresponse.name<ConfigMarkers commercial /> | string | `"ds.convertresponse"` | A name of the queue of responses. |
 | rabbitmq.queueconvertresponse.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the queue of responses. |
 | rabbitmq.queueconvertresponse.options.arguments | object |  | The additional arguments, usually parameters for some kind of broker-specific extension e.g., high availability, TTL. |
-| rabbitmq.queueconvertresponse.options.arguments.x-queue-type | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
-| rabbitmq.queueconvertresponse.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.queueconvertresponse.options.arguments.x-queue-type<ConfigMarkers commercial /> | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
+| rabbitmq.queueconvertresponse.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
 | rabbitmq.exchangeconvertdead | object |  | A dead letter exchange. |
-| rabbitmq.exchangeconvertdead.name | string | `"ds.exchangeconvertdead"` | A name of the dead letter exchange. |
+| rabbitmq.exchangeconvertdead.name<ConfigMarkers commercial /> | string | `"ds.exchangeconvertdead"` | A name of the dead letter exchange. |
 | rabbitmq.exchangeconvertdead.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the dead letter exchange. |
-| rabbitmq.exchangeconvertdead.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.exchangeconvertdead.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
 | rabbitmq.queueconvertdead | object |  | A dead letter queue. |
-| rabbitmq.queueconvertdead.name | string | `"ds.convertdead"` | A name of the dead letter queue. |
+| rabbitmq.queueconvertdead.name<ConfigMarkers commercial /> | string | `"ds.convertdead"` | A name of the dead letter queue. |
 | rabbitmq.queueconvertdead.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the dead letter queue. |
 | rabbitmq.queueconvertdead.options.arguments | object |  | The additional arguments, usually parameters for some kind of broker-specific extension e.g., high availability, TTL. |
-| rabbitmq.queueconvertdead.options.arguments.x-queue-type | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
-| rabbitmq.queueconvertdead.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.queueconvertdead.options.arguments.x-queue-type<ConfigMarkers commercial /> | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
+| rabbitmq.queueconvertdead.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
 | rabbitmq.queuedelayed | object |  | The delayed queue. |
-| rabbitmq.queuedelayed.name | string | `"ds.delayed"` | A name of the delayed queue. |
+| rabbitmq.queuedelayed.name<ConfigMarkers commercial /> | string | `"ds.delayed"` | A name of the delayed queue. |
 | rabbitmq.queuedelayed.options | object |  | The [settings](https://amqp-node.github.io/amqplib/channel_api.html#channel_assertQueue) of the delayed queue. |
 | rabbitmq.queuedelayed.options.arguments | object |  | The additional arguments, usually parameters for some kind of broker-specific extension e.g., high availability, TTL. |
-| rabbitmq.queuedelayed.options.arguments.x-queue-type | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
-| rabbitmq.queuedelayed.options.durable | boolean | `true` | Whether the queue will survive broker restarts. |
+| rabbitmq.queuedelayed.options.arguments.x-queue-type<ConfigMarkers commercial /> | string | `"classic"` | A value of the *x-queue-type* header which specifies the queue type. This setting can be used to set the *quorum* queues. |
+| rabbitmq.queuedelayed.options.durable<ConfigMarkers commercial /> | boolean | `true` | Whether the queue will survive broker restarts. |
 
 </APITable>
 
@@ -649,14 +658,14 @@ These parameters configure the ActiveMQ message broker configuration.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | activemq.connectOptions | object |  | The [ActiveMQ connect options](https://github.com/amqp/rhea#connectoptions). |
-| activemq.connectOptions.port | integer | `5672` | A port of the server to which the ActiveMQ container is connected. |
-| activemq.connectOptions.host | string | `"localhost"` | A host (host name or IP address) of the server to which the ActiveMQ container is connected. |
-| activemq.connectOptions.reconnect | boolean | `false` | Whether the ActiveMQ module will automatically attempt to reconnect if disconnected (**true**) or not (**false**). |
-| activemq.queueconverttask | string | `"ds.converttask"` | A queue of tasks. |
-| activemq.queueconvertresponse | string | `"ds.convertresponse"` | A queue of responses. |
-| activemq.queueconvertdead | string | `"ActiveMQ.DLQ"` | A dead letter queue. |
-| activemq.queuedelayed | string | `"ds.delayed"` | The delayed queue. |
-| activemq.topicpubsub | string | `"ds.pubsub"` | The Publisher Subscriber topic. |
+| activemq.connectOptions.port<ConfigMarkers commercial /> | integer | `5672` | A port of the server to which the ActiveMQ container is connected. |
+| activemq.connectOptions.host<ConfigMarkers commercial /> | string | `"localhost"` | A host (host name or IP address) of the server to which the ActiveMQ container is connected. |
+| activemq.connectOptions.reconnect<ConfigMarkers commercial /> | boolean | `false` | Whether the ActiveMQ module will automatically attempt to reconnect if disconnected (**true**) or not (**false**). |
+| activemq.queueconverttask<ConfigMarkers commercial /> | string | `"ds.converttask"` | A queue of tasks. |
+| activemq.queueconvertresponse<ConfigMarkers commercial /> | string | `"ds.convertresponse"` | A queue of responses. |
+| activemq.queueconvertdead<ConfigMarkers commercial /> | string | `"ActiveMQ.DLQ"` | A dead letter queue. |
+| activemq.queuedelayed<ConfigMarkers commercial /> | string | `"ds.delayed"` | The delayed queue. |
+| activemq.topicpubsub<ConfigMarkers commercial /> | string | `"ds.pubsub"` | The Publisher Subscriber topic. |
 
 </APITable>
 
@@ -714,11 +723,11 @@ These parameters configure the settings of the AES-256-GCM encryption algorithm 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | aesEncrypt.config | object |  | The AES-256-GCM algorithm configuration. |
-| aesEncrypt.config.keyByteLength | integer | `32` | The key length measured in bytes. |
-| aesEncrypt.config.saltByteLength | integer | `64` | The salt length measured in bytes. |
-| aesEncrypt.config.initializationVectorByteLength | integer | `16` | The initialization vector length measured in bytes. |
-| aesEncrypt.config.iterationsByteLength | integer | `5` | The number of decimal digits in the random PBKDF2 iteration count. The minimum is 4. |
-| aesEncrypt.secret | string | `"verysecretstring"` | A password which is used for the AES-256-GCM encryption.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| aesEncrypt.config.keyByteLength<ConfigMarkers tenant /> | integer | `32` | The key length measured in bytes. |
+| aesEncrypt.config.saltByteLength<ConfigMarkers tenant /> | integer | `64` | The salt length measured in bytes. |
+| aesEncrypt.config.initializationVectorByteLength<ConfigMarkers tenant /> | integer | `16` | The initialization vector length measured in bytes. |
+| aesEncrypt.config.iterationsByteLength<ConfigMarkers tenant /> | integer | `5` | The number of decimal digits in the random PBKDF2 iteration count. The minimum is 4. |
+| aesEncrypt.secret<ConfigMarkers tenant /> | string | `"verysecretstring"` | A password which is used for the AES-256-GCM encryption.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
 
 </APITable>
 
@@ -782,18 +791,15 @@ These parameters configure the secret key configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.secret.browser | object |  | The parameters of a secret key to generate a token in the client-side browser requests to ONLYOFFICE Docs. |
-| services.CoAuthoring.secret.browser.string | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
-| services.CoAuthoring.secret.browser.file | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
 | services.CoAuthoring.secret.inbox | object |  | The parameters of a secret key to generate a token in the incoming HTTP requests with the commands from the **document storage service** to the **document command service**, **document conversion service** and **document builder service**. |
-| services.CoAuthoring.secret.inbox.string | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
-| services.CoAuthoring.secret.inbox.file | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
+| services.CoAuthoring.secret.inbox.string<ConfigMarkers tenant /> | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
+| services.CoAuthoring.secret.inbox.file<ConfigMarkers tenant /> | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
 | services.CoAuthoring.secret.outbox | object |  | The parameters of a secret key to generate a token in the outgoing HTTP requests to the `callbackUrl` address by **document editing service**. |
-| services.CoAuthoring.secret.outbox.string | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
-| services.CoAuthoring.secret.outbox.file | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
+| services.CoAuthoring.secret.outbox.string<ConfigMarkers tenant /> | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
+| services.CoAuthoring.secret.outbox.file<ConfigMarkers tenant /> | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
 | services.CoAuthoring.secret.session | object |  | The parameters of a secret key to generate the session token. |
-| services.CoAuthoring.secret.session.string | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
-| services.CoAuthoring.secret.session.file | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
+| services.CoAuthoring.secret.session.string<ConfigMarkers tenant /> | string | `"developer-only-not-a-real-secret"` | Inline plaintext secret value. Takes priority over the file option when both are set. |
+| services.CoAuthoring.secret.session.file<ConfigMarkers tenant /> | string | `""` | Path to a file containing the secret value. Loaded once and cached. Leave empty to use the string value. |
 
 </APITable>
 
@@ -804,10 +810,6 @@ These parameters configure the secret key configuration.
   "services": {
     "CoAuthoring": {
       "secret": {
-        "browser": {
-          "string": "developer-only-not-a-real-secret",
-          "file": ""
-        },
         "inbox": {
           "string": "developer-only-not-a-real-secret",
           "file": ""
@@ -832,7 +834,7 @@ These parameters configure the secret key configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| bottleneck.getChanges | object |  | The [constructor options](https://github.com/SGrondin/bottleneck#constructor) to generate limiters for throttling the database requests. |
+| bottleneck.getChanges<ConfigMarkers commercial /> | object |  | The [constructor options](https://github.com/SGrondin/bottleneck#constructor) to generate limiters for throttling the database requests. |
 
 </APITable>
 
@@ -875,37 +877,40 @@ These parameters configure the WOPI protocol configuration.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | wopi.enable | boolean | `false` | Whether WOPI is enabled or not. |
-| wopi.host | string | `""` | The WOPI host (host name or IP address). |
+| wopi.host<ConfigMarkers tenant /> | string | `""` | The WOPI host (host name or IP address). |
 | wopi.htmlTemplate | string | `"../../web-apps/apps/api/wopi"` | A path to the WOPI HTML template. |
-| wopi.wopiZone | string | `"external-http"` | The discovery zone advertised by the document server. For SharePoint integrations, this value should match the zone configured with Set-SPWOPIZone. |
-| wopi.requireIpFilterRule | boolean | `true` | Whether every WOPI host must be named by a `services.CoAuthoring.ipfilter.rules` entry before the server will contact it. The catch-all `*` rule does not count, because it names nothing. When the value is false, the server may also contact a host that no rule names. The remaining checks of the WOPI destination apply either way. |
-| wopi.sendAuthorizationHeader | boolean | `false` | The `Authorization: Bearer <token>` header added to WOPI requests. Optional by specification, but may be needed for older SharePoint integrations. |
-| wopi.favIconUrlWord | string | `"/web-apps/apps/documenteditor/main/resources/img/favicon.ico"` | A path to the favicon for the document editor. |
-| wopi.favIconUrlCell | string |  | A path to the favicon for the spreadsheet editor. |
-| wopi.favIconUrlSlide | string |  | A path to the favicon for the presentation editor. |
-| wopi.favIconUrlPdf | string | `"/web-apps/apps/pdfeditor/main/resources/img/favicon.ico"` | A path to the favicon for the PDF editor. |
-| wopi.favIconUrlDiagram | string | `"/web-apps/apps/visioeditor/main/resources/img/favicon.ico"` | A path to the favicon for the diagram editor. |
-| wopi.fileInfoBlockList | string[] | `["FileUrl"]` | A list of WOPI file information parameters that are blocked when sending this array to the browser. However, these parameters are available on the server. |
-| wopi.pdfView | string[] | `[]` | The file types that can be viewed in the PDF editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.pdfEdit | string[] | `[]` | The file types that can be edited in the PDF editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.forms | string[] | `[]` | The form file types.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.wordView | string[] | `[]` | The file types that can be viewed in the document editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.wordEdit | string[] | `[]` | The file types that can be edited in the document editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.cellView | string[] | `[]` | The file types that can be viewed in the spreadsheet editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.cellEdit | string[] | `[]` | The file types that can be edited in the spreadsheet editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.slideView | string[] | `[]` | The file types that can be viewed in the presentation editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.slideEdit | string[] | `[]` | The file types that can be edited in the presentation editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.diagramView | string[] | `[]` | The file types that can be viewed in the diagram editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.diagramEdit | string[] | `[]` | The file types that can be edited in the diagram editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
-| wopi.publicKey | string | `""` | The public key that the integrator uses to check the private key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| wopi.modulus | string | `""` | The RSA modulus in the Base64-encoded format that is used to retrieve the public key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| wopi.exponent | integer | `65537` | The RSA public exponent as an integer. The server Base64-encodes it in discovery. |
-| wopi.privateKey | string | `""` | The private key that signs the Document Server request.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| wopi.publicKeyOld | string | `""` | The old public key that the integrator used to check the private key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| wopi.modulusOld | string | `""` | The old RSA modulus in the Base64-encoded format that was used to retrieve the public key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
-| wopi.exponentOld | integer | `65537` | The previous RSA public exponent as an integer. The server Base64-encodes it in discovery. |
-| wopi.privateKeyOld | string | `""` | The old private key that signed the Document Server request.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.wopiZone<ConfigMarkers tenant /> | string | `"external-http"` | The discovery zone advertised by the document server. For SharePoint integrations, this value should match the zone configured with Set-SPWOPIZone. |
+| wopi.requireIpFilterRule<ConfigMarkers tenant /> | boolean | `true` | Whether every WOPI host must be named by a `services.CoAuthoring.ipfilter.rules` entry before the server will contact it. The catch-all `*` rule does not count, because it names nothing. When the value is false, the server may also contact a host that no rule names. The remaining checks of the WOPI destination apply either way. |
+| wopi.sendAuthorizationHeader<ConfigMarkers tenant /> | boolean | `false` | The `Authorization: Bearer <token>` header added to WOPI requests. Optional by specification, but may be needed for older SharePoint integrations. |
+| wopi.favIconUrlWord<ConfigMarkers tenant /> | string | `"/web-apps/apps/documenteditor/main/resources/img/favicon.ico"` | A path to the favicon for the document editor. |
+| wopi.favIconUrlCell<ConfigMarkers tenant /> | string |  | A path to the favicon for the spreadsheet editor. |
+| wopi.favIconUrlSlide<ConfigMarkers tenant /> | string |  | A path to the favicon for the presentation editor. |
+| wopi.favIconUrlPdf<ConfigMarkers tenant /> | string | `"/web-apps/apps/pdfeditor/main/resources/img/favicon.ico"` | A path to the favicon for the PDF editor. |
+| wopi.favIconUrlDiagram<ConfigMarkers tenant /> | string | `"/web-apps/apps/visioeditor/main/resources/img/favicon.ico"` | A path to the favicon for the diagram editor. |
+| wopi.fileInfoBlockList<ConfigMarkers tenant /> | string[] | `["FileUrl","DownloadUrl","ClientUrl"]` | A list of WOPI file information parameters that are blocked when sending this array to the browser. However, these parameters are available on the server. |
+| wopi.pdfView<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be viewed in the PDF editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.pdfEdit<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be edited in the PDF editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.forms<ConfigMarkers tenant /> | string[] | `[]` | The form file types.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.wordView<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be viewed in the document editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.wordEdit<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be edited in the document editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.cellView<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be viewed in the spreadsheet editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.cellEdit<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be edited in the spreadsheet editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.slideView<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be viewed in the presentation editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.slideEdit<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be edited in the presentation editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.diagramView<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be viewed in the diagram editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.diagramEdit<ConfigMarkers tenant /> | string[] | `[]` | The file types that can be edited in the diagram editor.<br/><br/>**Note:** The value of this parameter is stored in the *onlyoffice-docs-formats.json* file. |
+| wopi.publicKey<ConfigMarkers tenant /> | string | `""` | The public key that the integrator uses to check the private key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.modulus<ConfigMarkers tenant /> | string | `""` | The RSA modulus in the Base64-encoded format that is used to retrieve the public key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.exponent<ConfigMarkers tenant /> | integer | `65537` | The RSA public exponent as an integer. The server Base64-encodes it in discovery. |
+| wopi.privateKey<ConfigMarkers tenant /> | string | `""` | The private key that signs the Document Server request.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.publicKeyOld<ConfigMarkers tenant /> | string | `""` | The old public key that the integrator used to check the private key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.modulusOld<ConfigMarkers tenant /> | string | `""` | The old RSA modulus in the Base64-encoded format that was used to retrieve the public key.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
+| wopi.exponentOld<ConfigMarkers tenant /> | integer | `65537` | The previous RSA public exponent as an integer. The server Base64-encodes it in discovery. |
+| wopi.privateKeyOld<ConfigMarkers tenant /> | string | `""` | The old private key that signed the Document Server request.<br/><br/>**Note:** Please note that starting from version 8.3, the values of this parameter in the *default.json* and *local.json* files are different. |
 | wopi.refreshLockInterval | string | `"10m"` | The interval time, as a duration string, for refreshing the lock on a file by resetting its automatic expiration timer to 30 minutes. |
+| wopi.convertTo | object |  | The properties of the `/hosting/convert-to` conversion endpoint and its legacy aliases `/lool/convert-to` and `/cool/convert-to`. These endpoints do not check JWT, so access to them is limited by the caller address. |
+| wopi.convertTo.enable | boolean | `true` | Whether the conversion endpoints are enabled. While they are disabled, requests to them are rejected with the 403 status code. |
+| wopi.convertTo.allowedAddresses | string[] | `["127.0.0.1","::1","10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","fc00::/7"]` | The IP addresses and CIDR ranges allowed to call the conversion endpoints. The connection address and every `X-Forwarded-For` address, including the reverse proxies, must be in the list. An empty list rejects all requests. |
 | wopi.dummy | object |  | The properties of dummy handlers for stress testing. |
 | wopi.dummy.enable | boolean | `false` | Whether the dummy handlers are enabled or not. |
 | wopi.dummy.sampleFilePath | string | `""` | The dummy path to the sample file. |
@@ -927,7 +932,9 @@ These parameters configure the WOPI protocol configuration.
     "favIconUrlPdf": "/web-apps/apps/pdfeditor/main/resources/img/favicon.ico",
     "favIconUrlDiagram": "/web-apps/apps/visioeditor/main/resources/img/favicon.ico",
     "fileInfoBlockList": [
-      "FileUrl"
+      "FileUrl",
+      "DownloadUrl",
+      "ClientUrl"
     ],
     "pdfView": [],
     "pdfEdit": [],
@@ -951,6 +958,17 @@ These parameters configure the WOPI protocol configuration.
     "requireIpFilterRule": true,
     "sendAuthorizationHeader": false,
     "refreshLockInterval": "10m",
+    "convertTo": {
+      "enable": true,
+      "allowedAddresses": [
+        "127.0.0.1",
+        "::1",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "fc00::/7"
+      ]
+    },
     "dummy": {
       "enable": false,
       "sampleFilePath": ""
@@ -971,9 +989,9 @@ These parameters configure the tenants properties for working in the multi-tenan
 | tenants.baseDomain | string | `""` | The tenant base domain name. |
 | tenants.filenameConfig | string | `"config.json"` | The name of the config file in the tenant folder to override *default.json*. It is used in the multi-tenant mode<br/>to initialize the specific tenant settings (wopi, ipfilter, jwt secret etc.). |
 | tenants.filenameSecret | string | `"secret.key"` | The *.pem* filename where the tenant secret key is stored. |
-| tenants.filenameLicense | string | `"license.lic"` | The filename where the tenant license is stored. |
+| tenants.filenameLicense<ConfigMarkers commercial /> | string | `"license.lic"` | The filename where the tenant license is stored. |
 | tenants.defaultTenant | string | `"localhost"` | The domain name of the default tenant. |
-| tenants.licenseRevalidateInterval | integer | `5` | The minimal interval between the checks of the tenant license file state (measured in seconds). This is the check rate, not a guaranteed delay: on a network file system the actual delay also depends on the metadata cache of the mount. Set to 0 to disable the checks and rely on the cache TTL only. |
+| tenants.licenseRevalidateInterval<ConfigMarkers commercial /> | integer | `5` | The minimal interval between the checks of the tenant license file state (measured in seconds). This is the check rate, not a guaranteed delay: on a network file system the actual delay also depends on the metadata cache of the mount. Set to 0 to disable the checks and rely on the cache TTL only. |
 | tenants.cache | object |  | The cache properties for reading multi-tenant license and secret. |
 | tenants.cache.stdTTL | integer | `300` | The TTL (time to live) for every generated cache element (measured in seconds). |
 | tenants.cache.checkperiod | integer | `60` | The period used for the automatic delete check interval (measured in seconds). |
@@ -1010,17 +1028,17 @@ These parameters configure the configuration of the external requests.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| externalRequest.directIfIn | object |  | The IP addresses that are allowed for direct requests. |
-| externalRequest.directIfIn.allowList | string[] | `[]` | A list of the IP addresses that are trusted for the direct requests. |
-| externalRequest.directIfIn.jwtToken | boolean | `true` | Whether the trusted IP addresses are in the JWT or not. |
+| externalRequest.directIfIn | object |  | The requests that are sent directly, without the proxy. |
+| externalRequest.directIfIn.allowList<ConfigMarkers tenant /> | string[] | `[]` | A list of URL prefixes for the direct requests. When the list is not empty, `jwtToken` is ignored. |
+| externalRequest.directIfIn.jwtToken<ConfigMarkers tenant /> | boolean | `true` | Whether the URLs passed in the JWT are requested directly or not. |
 | externalRequest.action | object |  | The external request options. |
-| externalRequest.action.allow | boolean | `true` | Whether the external requests are allowed or not. |
-| externalRequest.action.blockPrivateIP | boolean | `true` | Whether the private IP address will be blocked or not. Destination filtering for requests sent through `proxyUrl` must be configured on the proxy. The requests permitted by `externalRequest.directIfIn` are handled separately. |
-| externalRequest.action.proxyUrl | string | `""` | The proxy URL. |
+| externalRequest.action.allow<ConfigMarkers tenant /> | boolean | `true` | Whether the external requests are allowed or not. |
+| externalRequest.action.blockPrivateIP<ConfigMarkers tenant /> | boolean | `true` | Whether the private IP address will be blocked or not. Destination filtering for requests sent through `proxyUrl` must be configured on the proxy. The requests permitted by `externalRequest.directIfIn` are handled separately. |
+| externalRequest.action.proxyUrl<ConfigMarkers tenant /> | string | `""` | The proxy URL. |
 | externalRequest.action.proxyUser | object |  | The proxy authentication parameters. |
-| externalRequest.action.proxyUser.username | string | `""` | The proxy authentication username. |
-| externalRequest.action.proxyUser.password | string | `""` | The proxy authentication password.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| externalRequest.action.proxyHeaders | object |  | The proxy headers. |
+| externalRequest.action.proxyUser.username<ConfigMarkers tenant /> | string | `""` | The proxy authentication username. |
+| externalRequest.action.proxyUser.password<ConfigMarkers tenant /> | string | `""` | The proxy authentication password.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| externalRequest.action.proxyHeaders<ConfigMarkers tenant /> | object |  | The proxy headers. |
 
 </APITable>
 
@@ -1067,35 +1085,35 @@ These parameters configure the server configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.server.assemblyFormatAsOrigin | boolean | `true` | Whether the assembled file is saved in its original format or not. |
+| services.CoAuthoring.server.assemblyFormatAsOrigin<ConfigMarkers tenant /> | boolean | `true` | Whether the assembled file is saved in its original format or not. |
 | services.CoAuthoring.server.callbackRequestTimeout | object |  | The timeout properties for callback requesting. |
-| services.CoAuthoring.server.callbackRequestTimeout.connectionAndInactivity | string | `"10m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
-| services.CoAuthoring.server.callbackRequestTimeout.wholeCycle | string | `"10m"` | The whole request cycle timeout. |
-| services.CoAuthoring.server.convertServiceEnable | boolean | `true` | Whether the conversion public API endpoints are enabled or not. When disabled, requests to /converter, /converter/from-file and /ConvertService.ashx are rejected with HTTP 403. Conversions initiated by the editors are not affected. |
-| services.CoAuthoring.server.docbuilderEnable | boolean | `true` | Whether the /docbuilder public API endpoints are enabled or not. When disabled, requests to /docbuilder and /docbuilder/from-file are rejected with HTTP 403. |
+| services.CoAuthoring.server.callbackRequestTimeout.connectionAndInactivity<ConfigMarkers tenant /> | string | `"10m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
+| services.CoAuthoring.server.callbackRequestTimeout.wholeCycle<ConfigMarkers tenant /> | string | `"10m"` | The whole request cycle timeout. |
+| services.CoAuthoring.server.convertServiceEnable<ConfigMarkers tenant /> | boolean | `true` | Whether the conversion public API endpoints are enabled or not. When disabled, requests to /converter, /converter/from-file and /ConvertService.ashx are rejected with HTTP 403. Conversions initiated by the editors are not affected. |
+| services.CoAuthoring.server.docbuilderEnable<ConfigMarkers tenant /> | boolean | `true` | Whether the /docbuilder public API endpoints are enabled or not. When disabled, requests to /docbuilder and /docbuilder/from-file are rejected with HTTP 403. |
 | services.CoAuthoring.server.documentFormatsFile | string | `"../../document-formats/onlyoffice-docs-formats.json"` | A path to the "onlyoffice-docs-formats" file. |
-| services.CoAuthoring.server.downloadFileAllowExt | string[] | `["pdf","xlsx"]` | The extensions allowed to be downloaded via the downloadFile handler. |
-| services.CoAuthoring.server.edit_singleton | boolean | `false` | Whether the singleton can be edited or not. |
-| services.CoAuthoring.server.editorDataStorage | string | `"editorDataMemory"` | The editor data storage. The possible values: *"editorDataMemory"*, *"editorDataRedis"*. |
-| services.CoAuthoring.server.editorStatStorage | string | `""` | The editor data storage for license calculation and statistics (local memory or redis). The possible values are *"editorDataMemory"*, *"editorDataRedis"*, or *""*. The default *""* value means that the value of the *editorDataStorage* parameter will be used. This parameter is primarily used for a sharded cluster. |
-| services.CoAuthoring.server.forceSaveUsingButtonWithoutChanges | boolean | `false` | Whether a file without any changes can be forcesaved by clicking the **Save** button. |
+| services.CoAuthoring.server.downloadFileAllowExt<ConfigMarkers tenant /> | string[] | `["pdf","xlsx"]` | The extensions allowed to be downloaded via the downloadFile handler. |
+| services.CoAuthoring.server.edit_singleton<ConfigMarkers tenant /> | boolean | `false` | Whether the singleton can be edited or not. |
+| services.CoAuthoring.server.editorDataStorage | string | `"editorDataMemory"` | The editor data storage. The possible values: *"editorDataMemory"*, *"editorDataRedis"* (commercial editions only). |
+| services.CoAuthoring.server.editorStatStorage | string | `""` | The editor data storage for license calculation and statistics (local memory or Redis). The possible values are *"editorDataMemory"*, *"editorDataRedis"* (commercial editions only), or *""*. The default *""* value means that the value of the *editorDataStorage* parameter will be used. This parameter is primarily used for a sharded cluster. |
+| services.CoAuthoring.server.forceSaveUsingButtonWithoutChanges<ConfigMarkers tenant /> | boolean | `false` | Whether a file without any changes can be forcesaved by clicking the **Save** button. |
 | services.CoAuthoring.server.forgottenfiles | string | `"forgotten"` | A folder name where all the forgotten files are stored. |
-| services.CoAuthoring.server.forgottenfilesname | string | `"output"` | A forgotten file name. |
+| services.CoAuthoring.server.forgottenfilesname<ConfigMarkers tenant /> | string | `"output"` | A forgotten file name. |
 | services.CoAuthoring.server.healthcheckfilepath | string | `"../public/healthcheck.docx"` | A path where the health check requests will be sent. |
-| services.CoAuthoring.server.isAnonymousSupport | boolean | `true` | Whether the anonymous users have access to the editor or live viewer or not. |
+| services.CoAuthoring.server.isAnonymousSupport<ConfigMarkers tenant /> | boolean | `true` | Whether the anonymous users have access to the editor or live viewer or not. |
 | services.CoAuthoring.server.limits_image_download_timeout | object |  | The timeout properties for downloading images. |
-| services.CoAuthoring.server.limits_image_download_timeout.connectionAndInactivity | string | `"2m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
-| services.CoAuthoring.server.limits_image_download_timeout.wholeCycle | string | `"2m"` | The whole request cycle - a period from the download start to the full download. |
-| services.CoAuthoring.server.limits_image_size | integer | `26214400` | A maximum size for all the images uploaded in each process (measured in bytes). |
+| services.CoAuthoring.server.limits_image_download_timeout.connectionAndInactivity<ConfigMarkers tenant /> | string | `"2m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
+| services.CoAuthoring.server.limits_image_download_timeout.wholeCycle<ConfigMarkers tenant /> | string | `"2m"` | The whole request cycle - a period from the download start to the full download. |
+| services.CoAuthoring.server.limits_image_size<ConfigMarkers tenant /> | integer | `26214400` | A maximum size for all the images uploaded in each process (measured in bytes). |
 | services.CoAuthoring.server.limits_tempfile_upload | integer | `104857600` | A maximum size for all the uploaded temporary files used by each process (measured in bytes). |
-| services.CoAuthoring.server.maxRequestChanges | integer | `20000` | The maximum number of change records read from the database at once. |
+| services.CoAuthoring.server.maxRequestChanges<ConfigMarkers tenant /> | integer | `20000` | The maximum number of change records read from the database at once. |
 | services.CoAuthoring.server.mode | string | `"development"` | The server mode. |
 | services.CoAuthoring.server.host | string | `""` | The bind address of the HTTP listener. An empty value listens on all interfaces. |
 | services.CoAuthoring.server.newFileTemplate | string | `"../../document-templates/new"` | A path to the "new" file template if a file of 0 bytes was received from the link for opening. |
-| services.CoAuthoring.server.openProtectedFile | boolean | `true` | Whether the password-protected files can be opened or not. |
+| services.CoAuthoring.server.openProtectedFile<ConfigMarkers tenant /> | boolean | `true` | Whether the password-protected files can be opened or not. |
 | services.CoAuthoring.server.port | integer | `8000` | The server port. |
-| services.CoAuthoring.server.savetimeoutdelay | integer | `5000` | The conversion start delay time (measured in milliseconds) after the edited file is closed. |
-| services.CoAuthoring.server.tokenRequiredParams | boolean | `true` | Whether the [required token parameters](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/browser/#opening-file) will be validated. |
+| services.CoAuthoring.server.savetimeoutdelay<ConfigMarkers tenant /> | integer | `5000` | The conversion start delay time (measured in milliseconds) after the edited file is closed. |
+| services.CoAuthoring.server.tokenRequiredParams<ConfigMarkers tenant /> | boolean | `true` | Whether the [required token parameters](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/browser#opening-file) will be validated. |
 | services.CoAuthoring.server.workerpercpu | integer | `1` | A number of worker threads per CPU. |
 
 </APITable>
@@ -1157,11 +1175,11 @@ These parameters configure the editor configuration.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | services.CoAuthoring.editor.binaryChanges | boolean | `false` | Whether the document changes are saved in binary (**true**) or JSON (**false**) format. |
-| services.CoAuthoring.editor.maxChangesSize | string | `"150MB"` | A limit on the total size of the changes made to the document. When the limit is exceeded, the user receives a dialog box with a suggestion to cancel the last action or switch to the offline mode. |
+| services.CoAuthoring.editor.maxChangesSize<ConfigMarkers tenant /> | string | `"150MB"` | A limit on the total size of the changes made to the document. When the limit is exceeded, the user receives a dialog box with a suggestion to cancel the last action or switch to the offline mode. |
 | services.CoAuthoring.editor.reconnection | object |  | The settings for reconnecting the editor to the server. |
-| services.CoAuthoring.editor.reconnection.attempts | integer | `50` | A maximum number of attempts to reconnect the editor. |
-| services.CoAuthoring.editor.reconnection.delay | string | `"2s"` | The attempt delay for reconnecting the editor. |
-| services.CoAuthoring.editor.websocketMaxPayloadSize | string | `"1.5MB"` | A maximum payload size of WebSocket. |
+| services.CoAuthoring.editor.reconnection.attempts<ConfigMarkers tenant /> | integer | `50` | A maximum number of attempts to reconnect the editor. |
+| services.CoAuthoring.editor.reconnection.delay<ConfigMarkers tenant /> | string | `"2s"` | The attempt delay for reconnecting the editor. |
+| services.CoAuthoring.editor.websocketMaxPayloadSize<ConfigMarkers tenant /> | string | `"1.5MB"` | A maximum payload size of WebSocket. |
 
 </APITable>
 
@@ -1193,42 +1211,43 @@ These parameters configure the database configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.sql.type | string | `"postgres"` | The database type (`mysql`, `mariadb`, `mssql`, `postgres`, `dameng`, `oracle`). |
-| services.CoAuthoring.sql.dbHost | string | `"localhost"` | The database server host (host name or IP address). |
-| services.CoAuthoring.sql.dbPort | integer | `5432` | The database server port. |
-| services.CoAuthoring.sql.dbName | string | `"onlyoffice"` | A name of a database to be created on the image startup. |
-| services.CoAuthoring.sql.charset | string | `"utf8"` | The database charset. |
-| services.CoAuthoring.sql.connectionlimit | integer | `10` | The maximum number of the simultaneous user connections to the database server. |
+| services.CoAuthoring.sql.type<ConfigMarkers commercial /> | string | `"postgres"` | The database type (`mysql`, `mariadb`, `mssql`, `postgres`, `dameng`, `oracle`). |
+| services.CoAuthoring.sql.dbHost<ConfigMarkers commercial /> | string | `"localhost"` | The database server host (host name or IP address). |
+| services.CoAuthoring.sql.dbPort<ConfigMarkers commercial /> | integer | `5432` | The database server port. |
+| services.CoAuthoring.sql.dbName<ConfigMarkers commercial /> | string | `"onlyoffice"` | A name of a database to be created on the image startup. |
+| services.CoAuthoring.sql.charset<ConfigMarkers commercial /> | string | `"utf8"` | The database charset. |
+| services.CoAuthoring.sql.connectionlimit<ConfigMarkers commercial /> | integer | `10` | The maximum number of the simultaneous user connections to the database server. |
 | services.CoAuthoring.sql.damengExtraOptions | object |  | The Dameng database parameters. |
-| services.CoAuthoring.sql.damengExtraOptions.columnNameCase | string | `"lower"` | The case of column names. |
-| services.CoAuthoring.sql.damengExtraOptions.columnNameUpperCase | boolean | `false` | Whether the column names are uppercase or not. |
-| services.CoAuthoring.sql.damengExtraOptions.connectTimeout | integer | `60000` | A number of milliseconds to wait for a connection. |
-| services.CoAuthoring.sql.damengExtraOptions.localTimezone | integer | `0` | The local timezone. |
-| services.CoAuthoring.sql.damengExtraOptions.loginEncrypt | boolean | `false` | Whether the login encryption is enabled or not. |
-| services.CoAuthoring.sql.damengExtraOptions.poolTimeout | integer | `60` | A number of seconds after which the pool terminates idle connections (unused in the pool). |
-| services.CoAuthoring.sql.damengExtraOptions.queueTimeout | integer | `60000` | A number of milliseconds when messages are retained in the queue before they are discarded. |
-| services.CoAuthoring.sql.damengExtraOptions.socketTimeout | integer | `60000` | A number of milliseconds when a connection request made by a client or a server doesn't receive a response from the other end. |
-| services.CoAuthoring.sql.dbPass | string | `"onlyoffice"` | A password set to the database account.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| services.CoAuthoring.sql.dbUser | string | `"onlyoffice"` | A new username with superuser permissions for the database account. |
-| services.CoAuthoring.sql.max_allowed_packet | integer | `1048575` | The maximum size of data that can be sent in one request. |
+| services.CoAuthoring.sql.damengExtraOptions.columnNameCase<ConfigMarkers commercial /> | string | `"lower"` | The case of column names. |
+| services.CoAuthoring.sql.damengExtraOptions.columnNameUpperCase<ConfigMarkers commercial /> | boolean | `false` | Whether the column names are uppercase or not. |
+| services.CoAuthoring.sql.damengExtraOptions.connectTimeout<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds to wait for a connection. |
+| services.CoAuthoring.sql.damengExtraOptions.localTimezone<ConfigMarkers commercial /> | integer | `0` | The local timezone. |
+| services.CoAuthoring.sql.damengExtraOptions.loginEncrypt<ConfigMarkers commercial /> | boolean | `false` | Whether the login encryption is enabled or not. |
+| services.CoAuthoring.sql.damengExtraOptions.poolTimeout<ConfigMarkers commercial /> | integer | `60` | A number of seconds after which the pool terminates idle connections (unused in the pool). |
+| services.CoAuthoring.sql.damengExtraOptions.queueTimeout<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds when messages are retained in the queue before they are discarded. |
+| services.CoAuthoring.sql.damengExtraOptions.socketTimeout<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds when a connection request made by a client or a server doesn't receive a response from the other end. |
+| services.CoAuthoring.sql.dbPass<ConfigMarkers commercial /> | string | `"onlyoffice"` | A password set to the database account.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| services.CoAuthoring.sql.dbUser<ConfigMarkers commercial /> | string | `"onlyoffice"` | A new username with superuser permissions for the database account. |
+| services.CoAuthoring.sql.max_allowed_packet<ConfigMarkers commercial /> | integer | `1048575` | The maximum size of data that can be sent in one request. |
 | services.CoAuthoring.sql.msSqlExtraOptions | object |  | The MS SQL database parameters. |
 | services.CoAuthoring.sql.msSqlExtraOptions.options | object |  | The MS SQL database options. |
-| services.CoAuthoring.sql.msSqlExtraOptions.options.encrypt | boolean | `false` | Whether the data will be encrypted before sending it over the network. |
-| services.CoAuthoring.sql.msSqlExtraOptions.options.trustServerCertificate | boolean | `true` | Whether an encryption occurs when there is no verified server certificate. |
+| services.CoAuthoring.sql.msSqlExtraOptions.options.encrypt<ConfigMarkers commercial /> | boolean | `false` | Whether the data will be encrypted before sending it over the network. |
+| services.CoAuthoring.sql.msSqlExtraOptions.options.trustServerCertificate<ConfigMarkers commercial /> | boolean | `true` | Whether an encryption occurs when there is no verified server certificate. |
 | services.CoAuthoring.sql.msSqlExtraOptions.pool | object |  | The parameters of the connection pool. |
-| services.CoAuthoring.sql.msSqlExtraOptions.pool.idleTimeoutMillis | integer | `30000` | A number of milliseconds a client must remain idle in the pool and not be checked out before it is disconnected from the backend and discarded. Set to 0 to disable automatic disconnection of idle clients. |
+| services.CoAuthoring.sql.msSqlExtraOptions.pool.idleTimeoutMillis<ConfigMarkers commercial /> | integer | `30000` | A number of milliseconds a client must remain idle in the pool and not be checked out before it is disconnected from the backend and discarded. Set to 0 to disable automatic disconnection of idle clients. |
 | services.CoAuthoring.sql.mysqlExtraOptions | object |  | The connection parameters of the MySQL database (including SSL settings) that can be passed directly to the [node-mysql2](https://sidorares.github.io/node-mysql2/docs/examples/connections/create-connection#connectionoptions) module. |
-| services.CoAuthoring.sql.mysqlExtraOptions.connectTimeout | integer | `60000` | A number of milliseconds to wait for a connection. |
-| services.CoAuthoring.sql.mysqlExtraOptions.queryTimeout | integer | `60000` | A number of milliseconds before a query call times out. |
+| services.CoAuthoring.sql.mysqlExtraOptions.connectTimeout<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds to wait for a connection. |
+| services.CoAuthoring.sql.mysqlExtraOptions.queryTimeout<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds before a query call times out. |
+| services.CoAuthoring.sql.mysqlExtraOptions.allowPublicKeyRetrieval<ConfigMarkers commercial /> | boolean | `true` | Whether the RSA public key of the MySQL server is requested to send the password over a connection without TLS. A host on the network path can substitute the key and recover the password. The value is ignored over TLS, over a Unix socket or when serverPublicKey is set. |
 | services.CoAuthoring.sql.oracleExtraOptions | object |  | The Oracle database parameters. |
-| services.CoAuthoring.sql.oracleExtraOptions.connectTimeout | integer | `60` | A number of seconds to wait for a connection. |
-| services.CoAuthoring.sql.oracleExtraOptions.thin | boolean | `true` | Whether to use the Oracle Thin driver. False means Thick mode with Oracle Client libraries. |
+| services.CoAuthoring.sql.oracleExtraOptions.connectTimeout<ConfigMarkers commercial /> | integer | `60` | A number of seconds to wait for a connection. |
+| services.CoAuthoring.sql.oracleExtraOptions.thin<ConfigMarkers commercial /> | boolean | `true` | Whether to use the Oracle Thin driver. False means Thick mode with Oracle Client libraries. `runtime.json` does not override it. |
 | services.CoAuthoring.sql.pgPoolExtraOptions | object |  | The parameters that can be passed directly to the [node-postgres pool](https://github.com/brianc/node-postgres-docs/blob/master/content/api/1-pool.mdx#new-poolconfig-object) library. |
-| services.CoAuthoring.sql.pgPoolExtraOptions.connectionTimeoutMillis | integer | `60000` | A number of milliseconds to wait for a connection. |
-| services.CoAuthoring.sql.pgPoolExtraOptions.idleTimeoutMillis | integer | `30000` | A number of milliseconds a client must remain idle in the pool and not be checked out before it is disconnected from the backend and discarded. Set to 0 to disable automatic disconnection of idle clients. |
-| services.CoAuthoring.sql.pgPoolExtraOptions.maxLifetimeSeconds | integer | `1800` | A number of seconds after which a pooled connection is recycled. A running query is never interrupted: the connection is marked as expired and closed when it is returned to the pool. Recycling lets the pool pick up a database failover or an address change and bounds the lifetime of a backend process. Set to 0 to disable recycling. |
-| services.CoAuthoring.sql.pgPoolExtraOptions.query_timeout | integer | `300000` | A number of milliseconds before a query call times out on the client side. When it fires, the query is reported as failed and the pool destroys the connection, but the query is not cancelled on the server explicitly. While `statement_timeout` is 0, this is the only limit that keeps a stuck query from holding a pool slot forever. Set to 0 to disable. |
-| services.CoAuthoring.sql.pgPoolExtraOptions.statement_timeout | integer | `0` | A number of milliseconds before the query statement times out on the server side. It is passed in the PostgreSQL startup message, so a connection pooler may reject the connection, silently drop the value or forward it to the backend: PgBouncer rejects it unless the parameter is listed in its `ignore_startup_parameters`, and listing it there makes the pooler drop the value instead of applying it. Behind a pooler set the limit on the database itself, for example `ALTER ROLE onlyoffice SET statement_timeout = '60s'`. Set to 0 to disable, which is the default. |
+| services.CoAuthoring.sql.pgPoolExtraOptions.connectionTimeoutMillis<ConfigMarkers commercial /> | integer | `60000` | A number of milliseconds to wait for a connection. |
+| services.CoAuthoring.sql.pgPoolExtraOptions.idleTimeoutMillis<ConfigMarkers commercial /> | integer | `30000` | A number of milliseconds a client must remain idle in the pool and not be checked out before it is disconnected from the backend and discarded. Set to 0 to disable automatic disconnection of idle clients. |
+| services.CoAuthoring.sql.pgPoolExtraOptions.maxLifetimeSeconds<ConfigMarkers commercial /> | integer | `1800` | A number of seconds after which a pooled connection is recycled. A running query is never interrupted: the connection is marked as expired and closed when it is returned to the pool. Recycling lets the pool pick up a database failover or an address change and bounds the lifetime of a backend process. Set to 0 to disable recycling. |
+| services.CoAuthoring.sql.pgPoolExtraOptions.query_timeout<ConfigMarkers commercial /> | integer | `300000` | A number of milliseconds before a query call times out on the client side. When it fires, the query is reported as failed and the pool destroys the connection, but the query is not cancelled on the server explicitly. While `statement_timeout` is 0, this is the only limit that keeps a stuck query from holding a pool slot forever. Set to 0 to disable. |
+| services.CoAuthoring.sql.pgPoolExtraOptions.statement_timeout<ConfigMarkers commercial /> | integer | `0` | A number of milliseconds before the query statement times out on the server side. It is passed in the PostgreSQL startup message, so a connection pooler may reject the connection, silently drop the value or forward it to the backend: PgBouncer rejects it unless the parameter is listed in its `ignore_startup_parameters`, and listing it there makes the pooler drop the value instead of applying it. Behind a pooler set the limit on the database itself, for example `ALTER ROLE onlyoffice SET statement_timeout = '60s'`. Set to 0 to disable, which is the default. |
 | services.CoAuthoring.sql.tableChanges | string | `"doc_changes"` | The database table name where all the document changes are stored. |
 | services.CoAuthoring.sql.tableResult | string | `"task_result"` | The database table name where the query result is stored. |
 
@@ -1284,7 +1303,8 @@ These parameters configure the database configuration.
         },
         "mysqlExtraOptions": {
           "connectTimeout": 60000,
-          "queryTimeout": 60000
+          "queryTimeout": 60000,
+          "allowPublicKeyRetrieval": true
         }
       }
     }
@@ -1300,16 +1320,16 @@ These parameters configure the Redis configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.redis.host | string | `"127.0.0.1"` | The Redis server host (host name or IP address). |
+| services.CoAuthoring.redis.host<ConfigMarkers commercial /> | string | `"127.0.0.1"` | The Redis server host (host name or IP address). |
 | services.CoAuthoring.redis.iooptions | object |  | The parameters (username, password, modules etc.) that can be passed directly to the [ioredis RedisOptions](https://github.com/redis/ioredis/blob/main/lib/redis/RedisOptions.ts) library. |
-| services.CoAuthoring.redis.iooptions.lazyConnect | boolean | `true` | Whether the connection to the server will be delayed until the first command is sent or *redis.connect()* is called explicitly. |
-| services.CoAuthoring.redis.iooptionsClusterNodes | string[] | `[]` | A list of nodes of the cluster you want to connect to that can be passed directly to the [ioredis cluster](https://github.com/redis/ioredis#cluster) library<br/>to connect to the redis cluster. This setting has the priority over the *iooptions* parameter for connecting to the single redis. |
+| services.CoAuthoring.redis.iooptions.lazyConnect<ConfigMarkers commercial /> | boolean | `true` | Whether the connection to the server will be delayed until the first command is sent or *redis.connect()* is called explicitly. |
+| services.CoAuthoring.redis.iooptionsClusterNodes<ConfigMarkers commercial /> | string[] | `[]` | A list of nodes of the cluster you want to connect to that can be passed directly to the [ioredis cluster](https://github.com/redis/ioredis#cluster) library<br/>to connect to the redis cluster. This setting has the priority over the *iooptions* parameter for connecting to the single redis. |
 | services.CoAuthoring.redis.iooptionsClusterOptions | object |  | The parameters (clusterRetryStrategy, dnsLookup, scaleReads etc.) that can be passed directly to the [ioredis cluster](https://github.com/redis/ioredis#cluster) library<br/>to connect to the redis cluster. This setting has the priority over the *iooptions* parameter for connecting to the single redis. |
-| services.CoAuthoring.redis.iooptionsClusterOptions.lazyConnect | boolean | `true` | Whether the connection to the server will be delayed until the first command is sent or *redis.connect()* is called explicitly. |
-| services.CoAuthoring.redis.name | string | `"redis"` | The Redis client library, `"redis"` or `"ioredis"`. |
-| services.CoAuthoring.redis.options | object |  | The parameters (username, password, modules etc.) that can be passed directly to the [node-redis createClient](https://github.com/redis/node-redis/blob/master/docs/client-configuration.md) library. |
-| services.CoAuthoring.redis.optionsCluster | object |  | The parameters (rootNodes, defaults, modules etc.) that can be passed directly to the [node-redis clustering](https://github.com/redis/node-redis/blob/master/docs/clustering.md)<br/>library to connect to the redis cluster. This setting has the priority over the *options* parameter for connecting to the single redis. |
-| services.CoAuthoring.redis.port | integer | `6379` | The Redis server port. |
+| services.CoAuthoring.redis.iooptionsClusterOptions.lazyConnect<ConfigMarkers commercial /> | boolean | `true` | Whether the connection to the server will be delayed until the first command is sent or *redis.connect()* is called explicitly. |
+| services.CoAuthoring.redis.name<ConfigMarkers commercial /> | string | `"redis"` | The Redis client library, `"redis"` or `"ioredis"`. |
+| services.CoAuthoring.redis.options<ConfigMarkers commercial /> | object |  | The parameters (username, password, modules etc.) that can be passed directly to the [node-redis createClient](https://github.com/redis/node-redis/blob/master/docs/client-configuration.md) library. |
+| services.CoAuthoring.redis.optionsCluster<ConfigMarkers commercial /> | object |  | The parameters (rootNodes, defaults, modules etc.) that can be passed directly to the [node-redis clustering](https://github.com/redis/node-redis/blob/master/docs/clustering.md)<br/>library to connect to the redis cluster. This setting has the priority over the *options* parameter for connecting to the single redis. |
+| services.CoAuthoring.redis.port<ConfigMarkers commercial /> | integer | `6379` | The Redis server port. |
 | services.CoAuthoring.redis.prefix | string | `"ds:"` | The name prefix for all the used structures in Redis. |
 
 </APITable>
@@ -1348,30 +1368,28 @@ These parameters configure the token configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.token.browser | object |  | The browser token configuration. |
-| services.CoAuthoring.token.browser.secretFromInbox | boolean | `true` | Whether the browser token is equal to the token from the incoming requests (`true`) or not (`false`). |
 | services.CoAuthoring.token.enable | object |  | Whether the tokens are enabled or not. |
-| services.CoAuthoring.token.enable.browser | boolean | `true` | Whether a token in the client-side browser requests is enabled or not. |
+| services.CoAuthoring.token.enable.browser<ConfigMarkers tenant /> | boolean | `true` | Whether a token in the client-side browser requests is enabled or not. |
 | services.CoAuthoring.token.enable.request | object |  | Whether the tokens in the HTTP requests are enabled or not. |
-| services.CoAuthoring.token.enable.request.inbox | boolean | `true` | Whether a token in the incoming HTTP requests is enabled or not. |
-| services.CoAuthoring.token.enable.request.outbox | boolean | `true` | Whether a token in the outgoing HTTP requests is enabled or not. |
-| services.CoAuthoring.token.purposeCheck | string | `"validate"` | How strictly an inbound token must state what it is for. It governs the compatibility-sensitive checks: the token shape heuristic on the inbox operations (converter, docbuilder, command) and the `operation` claim. `off` - neither of them is applied. `validate` - the heuristic is applied on those operations, a token whose `operation` claim names an operation other than the one the endpoint serves is refused, and an endpoint that serves no named operation refuses a token that carries the claim. `strict` - the claim additionally becomes mandatory at the endpoints that name an operation (converter, docbuilder, command); the browser, editor-session and download endpoints share their tokens with one another and keep accepting tokens without the claim. The from-file endpoints require the claim in every mode, because they have no callers that predate it. An unknown value is treated as an invalid setting, and no integrator token is accepted. The setting does not relax the structural rules that each endpoint applies to the token payload it reads, and a token that ONLYOFFICE Docs issues to itself is always checked strictly. |
+| services.CoAuthoring.token.enable.request.inbox<ConfigMarkers tenant /> | boolean | `true` | Whether a token in the incoming HTTP requests is enabled or not. |
+| services.CoAuthoring.token.enable.request.outbox<ConfigMarkers tenant /> | boolean | `true` | Whether a token in the outgoing HTTP requests is enabled or not. |
+| services.CoAuthoring.token.purposeCheck<ConfigMarkers tenant /> | string | `"validate"` | How strictly an inbound token must state what it is for. It governs the compatibility-sensitive checks: the token shape heuristic on the inbox operations (converter, docbuilder, command) and the `operation` claim. `off` - neither of them is applied. `validate` - the heuristic is applied on those operations, a token whose `operation` claim names an operation other than the one the endpoint serves is refused, and an endpoint that serves no named operation refuses a token that carries the claim. `strict` - the claim additionally becomes mandatory at the endpoints that name an operation (converter, docbuilder, command); the browser, editor-session and download endpoints share their tokens with one another and keep accepting tokens without the claim. The from-file endpoints require the claim in every mode, because they have no callers that predate it. An unknown value is treated as an invalid setting, and no integrator token is accepted. The setting does not relax the structural rules that each endpoint applies to the token payload it reads, and a token that ONLYOFFICE Docs issues to itself is always checked strictly. |
 | services.CoAuthoring.token.inbox | object |  | The configuration of a token from the incoming requests. |
-| services.CoAuthoring.token.inbox.header | string | `"Authorization"` | The HTTP header that will be used to send the incoming request token. |
+| services.CoAuthoring.token.inbox.header<ConfigMarkers tenant /> | string | `"Authorization"` | The HTTP header that will be used to send the incoming request token. |
 | services.CoAuthoring.token.inbox.inBody | boolean | `false` | Whether a token is enabled in the incoming request body or not. |
-| services.CoAuthoring.token.inbox.prefix | string | `"Bearer "` | A prefix in the HTTP header that will be used to send the incoming request token. |
+| services.CoAuthoring.token.inbox.prefix<ConfigMarkers tenant /> | string | `"Bearer "` | A prefix in the HTTP header that will be used to send the incoming request token. |
 | services.CoAuthoring.token.outbox | object |  | The configuration of a token from the outgoing requests. |
-| services.CoAuthoring.token.outbox.algorithm | string | `"HS256"` | An algorithm which is used to sign the outgoing request token. |
-| services.CoAuthoring.token.outbox.expires | string | `"5m"` | A period when the outgoing request token expires. |
-| services.CoAuthoring.token.outbox.header | string | `"Authorization"` | The HTTP header that will be used to send the outgoing request token. |
+| services.CoAuthoring.token.outbox.algorithm<ConfigMarkers tenant /> | string | `"HS256"` | An algorithm which is used to sign the outgoing request token. |
+| services.CoAuthoring.token.outbox.expires<ConfigMarkers tenant /> | string | `"5m"` | A period when the outgoing request token expires. |
+| services.CoAuthoring.token.outbox.header<ConfigMarkers tenant /> | string | `"Authorization"` | The HTTP header that will be used to send the outgoing request token. |
 | services.CoAuthoring.token.outbox.inBody | boolean | `false` | Whether a token is enabled in the outgoing request body or not. |
-| services.CoAuthoring.token.outbox.prefix | string | `"Bearer "` | A prefix in the HTTP header that will be used to send the outgoing request token. |
-| services.CoAuthoring.token.outbox.urlExclusionRegex | string | `""` | The regular expression that specifies URLs from which the authorization should be excluded. The empty string means that this option is disabled. |
+| services.CoAuthoring.token.outbox.prefix<ConfigMarkers tenant /> | string | `"Bearer "` | A prefix in the HTTP header that will be used to send the outgoing request token. |
+| services.CoAuthoring.token.outbox.urlExclusionRegex<ConfigMarkers tenant /> | string | `""` | The regular expression that specifies URLs from which the authorization should be excluded. The empty string means that this option is disabled. |
 | services.CoAuthoring.token.session | object |  | The session token configuration. |
-| services.CoAuthoring.token.session.algorithm | string | `"HS256"` | An algorithm which is used to sign the session token. |
-| services.CoAuthoring.token.session.expires | string | `"30d"` | A period when the session token expires. |
+| services.CoAuthoring.token.session.algorithm<ConfigMarkers tenant /> | string | `"HS256"` | An algorithm which is used to sign the session token. |
+| services.CoAuthoring.token.session.expires<ConfigMarkers tenant /> | string | `"30d"` | A period when the session token expires. |
 | services.CoAuthoring.token.verifyOptions | object |  | The token verifying options. |
-| services.CoAuthoring.token.verifyOptions.clockTolerance | integer | `60` | A number of seconds which is acceptable when dealing with the clock differences among different servers. |
+| services.CoAuthoring.token.verifyOptions.clockTolerance<ConfigMarkers tenant /> | integer | `60` | A number of seconds which is acceptable when dealing with the clock differences among different servers. |
 
 </APITable>
 
@@ -1390,9 +1408,6 @@ These parameters configure the token configuration.
           }
         },
         "purposeCheck": "validate",
-        "browser": {
-          "secretFromInbox": true
-        },
         "inbox": {
           "header": "Authorization",
           "prefix": "Bearer ",
@@ -1423,6 +1438,8 @@ These parameters configure the token configuration.
 
 These parameters configure the expiration settings.
 
+Settings marked COM in this section apply when `editorDataStorage` is set to `editorDataRedis`. When `editorStatStorage` uses Redis, `presence` also controls how long shard connection counts are retained.
+
 <APITable>
 
 | Parameter | Type | Default | Description |
@@ -1431,23 +1448,23 @@ These parameters configure the expiration settings.
 | services.CoAuthoring.expire.documentsCron | string | `"0 */2 * * * *"` | The time for starting check, during which old files are deleted from the cache (every two minutes by default). |
 | services.CoAuthoring.expire.files | integer | `86400` | The time of life for the folders in `App_Data`. |
 | services.CoAuthoring.expire.filesremovedatonce | integer | `100` | The number of simultaneously deleted document folders from the cache. |
-| services.CoAuthoring.expire.sessionidle | string | `"1h"` | The inactive session lifetime. This parameter allows ending editing session for an idle user. It is also used to initialize document saving procedure by terminating the last editing session. So, it defines the time after which an inactive user will be disconnected from the editing session. Its value format is "1s", "1m", "1h", "1d" etc.<br/><br/>**Note:** Please note that by inactivity, we mean the absence of any action in the editor, including cursor movement. |
+| services.CoAuthoring.expire.sessionidle<ConfigMarkers tenant /> | string | `"1h"` | The inactive session lifetime. This parameter allows ending editing session for an idle user. It is also used to initialize document saving procedure by terminating the last editing session. So, it defines the time after which an inactive user will be disconnected from the editing session. Its value format is "1s", "1m", "1h", "1d" etc.<br/><br/>**Note:** Please note that by inactivity, we mean the absence of any action in the editor, including cursor movement. |
 | services.CoAuthoring.expire.sessionabsolute | string | `"30d"` | The lifetime for any editing session. |
 | services.CoAuthoring.expire.changeindex | integer | `86400` | The time for changing indexes. |
-| services.CoAuthoring.expire.forcesave | integer | `604800` | The time of life for the forcesaving executed with success. |
-| services.CoAuthoring.expire.forcesaveLock | integer | `5000` | The time of life for the forcesaved locks in the ioredis cluster mode. |
+| services.CoAuthoring.expire.forcesave<ConfigMarkers commercial /> | integer | `604800` | The time of life for the forcesaving executed with success. |
+| services.CoAuthoring.expire.forcesaveLock<ConfigMarkers commercial /> | integer | `5000` | The lifetime of the Redis lock used to update force-save state, in seconds. |
 | services.CoAuthoring.expire.lastsave | integer | `604800` | The time of life for the last database save executed with success. |
-| services.CoAuthoring.expire.lockDoc | integer | `30` | The time for locking documents. |
-| services.CoAuthoring.expire.locks | integer | `604800` | The time of life for the locks. |
-| services.CoAuthoring.expire.message | integer | `86400` | The time of life for the messages. |
+| services.CoAuthoring.expire.lockDoc<ConfigMarkers tenant /> | integer | `30` | The time for locking documents. |
+| services.CoAuthoring.expire.locks<ConfigMarkers commercial /> | integer | `604800` | The time of life for the locks. |
+| services.CoAuthoring.expire.message<ConfigMarkers commercial /> | integer | `86400` | The time of life for the messages. |
 | services.CoAuthoring.expire.monthUniqueUsers | string | `"1y"` | The time of life for the list of the month unique users. |
 | services.CoAuthoring.expire.pemCheckPeriod | string | `"10m"` | The time for checking the PEM files ttl. |
 | services.CoAuthoring.expire.pemStdTTL | string | `"1h"` | The time of life for the PEM files with secrets. |
-| services.CoAuthoring.expire.presence | integer | `300` | The time of life for the user presence status. |
-| services.CoAuthoring.expire.saved | integer | `3600` | The time of life for the database save executed with success. |
-| services.CoAuthoring.expire.saveLock | integer | `60` | The time for saving locks. |
-| services.CoAuthoring.expire.sessionclosecommand | string | `"2m"` | The time before the `sessionidle` or `sessionabsolute ttl` expires when a warning message is sent. |
-| services.CoAuthoring.expire.updateVersionStatus | string | `"5m"` | The time when the user can open the file again after an error occurs due to opening an already saved file using the old key. |
+| services.CoAuthoring.expire.presence<ConfigMarkers commercial /> | integer | `300` | The time of life for the user presence status. |
+| services.CoAuthoring.expire.saved<ConfigMarkers commercial /> | integer | `3600` | The time of life for the database save executed with success. |
+| services.CoAuthoring.expire.saveLock<ConfigMarkers tenant /> | integer | `60` | The time for saving locks. |
+| services.CoAuthoring.expire.sessionclosecommand<ConfigMarkers tenant /> | string | `"2m"` | The time before the `sessionidle` or `sessionabsolute ttl` expires when a warning message is sent. |
+| services.CoAuthoring.expire.updateVersionStatus<ConfigMarkers tenant /> | string | `"5m"` | The time when the user can open the file again after an error occurs due to opening an already saved file using the old key. |
 
 </APITable>
 
@@ -1494,8 +1511,8 @@ These parameters configure the automatic forcesaving configuration.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | services.CoAuthoring.autoAssembly.step | string | `"1m"` | The interval between automatic force-save checks, as a duration string. |
-| services.CoAuthoring.autoAssembly.enable | boolean | `false` | Whether the automatic forcesaving is enabled or not. |
-| services.CoAuthoring.autoAssembly.interval | string | `"5m"` | The interval time for initiating the automatic forcesaving, as a duration string. |
+| services.CoAuthoring.autoAssembly.enable<ConfigMarkers tenant /> | boolean | `false` | Whether the automatic forcesaving is enabled or not. |
+| services.CoAuthoring.autoAssembly.interval<ConfigMarkers tenant /> | string | `"5m"` | The interval time for initiating the automatic forcesaving, as a duration string. |
 
 </APITable>
 
@@ -1523,13 +1540,13 @@ These parameters configure the [callback backoff options](https://github.com/tim
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.callbackBackoffOptions.httpStatus | string | `"429,500-599"` | The HTTP statuses of the callback backoff. |
-| services.CoAuthoring.callbackBackoffOptions.retries | integer | `3` | The maximum amount of times to retry the operation. |
+| services.CoAuthoring.callbackBackoffOptions.httpStatus<ConfigMarkers tenant /> | string | `"429,500-599"` | The HTTP statuses of the callback backoff. |
+| services.CoAuthoring.callbackBackoffOptions.retries<ConfigMarkers tenant /> | integer | `3` | The maximum amount of times to retry the operation. |
 | services.CoAuthoring.callbackBackoffOptions.timeout | object |  | The callback backoff timeouts. |
-| services.CoAuthoring.callbackBackoffOptions.timeout.factor | integer | `2` | The exponential factor to use. |
-| services.CoAuthoring.callbackBackoffOptions.timeout.maxTimeout | integer | `2147483647` | The maximum number of milliseconds between two retries. |
-| services.CoAuthoring.callbackBackoffOptions.timeout.minTimeout | integer | `1000` | The number of milliseconds before starting the first try. |
-| services.CoAuthoring.callbackBackoffOptions.timeout.randomize | boolean | `false` | Whether the timeouts are randomized by multiplying with a factor between 1 and 2 or not. |
+| services.CoAuthoring.callbackBackoffOptions.timeout.factor<ConfigMarkers tenant /> | integer | `2` | The exponential factor to use. |
+| services.CoAuthoring.callbackBackoffOptions.timeout.maxTimeout<ConfigMarkers tenant /> | integer | `2147483647` | The maximum number of milliseconds between two retries. |
+| services.CoAuthoring.callbackBackoffOptions.timeout.minTimeout<ConfigMarkers tenant /> | integer | `1000` | The number of milliseconds before starting the first try. |
+| services.CoAuthoring.callbackBackoffOptions.timeout.randomize<ConfigMarkers tenant /> | boolean | `false` | Whether the timeouts are randomized by multiplying with a factor between 1 and 2 or not. |
 
 </APITable>
 
@@ -1562,9 +1579,9 @@ These parameters configure the IP filter configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.ipfilter.rules | object[] | `[{"address":"*","allowed":true}]` | The IP filter rules that contain the following parameters:<br/>- **address** - the IP address of the integrator. This parameter can contain IP in the X.X.X.X format for ipv4 or in the xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx format for ipv6, dns-name or * wildcard to replace any symbol/symbols, **type**: string, **example**: "ip_address";<br/>- **allowed** - specifies if the IP address is trusted or not, **type**: boolean, **example**: true. |
-| services.CoAuthoring.ipfilter.useforrequest | boolean | `false` | Whether the IP filter is used for the request or not. |
-| services.CoAuthoring.ipfilter.errorcode | integer | `403` | An error code for the IP filter. |
+| services.CoAuthoring.ipfilter.rules<ConfigMarkers tenant /> | object[] | `[{"address":"*","allowed":true}]` | The IP filter rules that contain the following parameters:<br/>- **address** - the IP address of the integrator. This parameter can contain IP in the X.X.X.X format for ipv4 or in the xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx format for ipv6, dns-name or * wildcard to replace any symbol/symbols, optionally with a port such as `host:8080`, **type**: string, **example**: "ip_address";<br/>- **allowed** - specifies if the IP address is trusted or not, **type**: boolean, **example**: true. |
+| services.CoAuthoring.ipfilter.useforrequest<ConfigMarkers tenant /> | boolean | `false` | Whether the IP filter is used for the request or not. |
+| services.CoAuthoring.ipfilter.errorcode<ConfigMarkers tenant /> | integer | `403` | An error code for the IP filter. |
 
 </APITable>
 
@@ -1625,7 +1642,7 @@ This parameter configures the PubSub service configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.pubsub.maxChanges | integer | `1000` | The maximum size of changes which can be passed via PubSub. If the size exceeds the specified value, the changes will be read from the database. |
+| services.CoAuthoring.pubsub.maxChanges<ConfigMarkers tenant /> | integer | `1000` | The maximum size of changes which can be passed via PubSub. If the size exceeds the specified value, the changes will be read from the database. |
 
 </APITable>
 
@@ -1651,10 +1668,10 @@ These parameters configure the [Request Filtering Agent configuration](https://g
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.request-filtering-agent.allowPrivateIPAddress | boolean | `false` | Whether it is allowed to connect private IP address or not. This includes private IP addresses and reserved IP addresses. |
-| services.CoAuthoring.request-filtering-agent.allowMetaIPAddress | boolean | `false` | Whether it is allowed to connect meta IP address or not. Meta address can be `0.0.0.0` (IPv4) or `::` (IPv6) - a meta address that routing another address. |
-| services.CoAuthoring.request-filtering-agent.allowIPAddressList | string[] | `[]` | The IP addresses that are allowed even when they are private. The request-filtering-agent applies this list before its own meta, private and deny checks. It does not make a host a permitted WOPI destination: that is decided by `services.CoAuthoring.ipfilter.rules`. |
-| services.CoAuthoring.request-filtering-agent.denyIPAddressList | string[] | `[]` | The IP addresses that are never allowed. For WOPI destinations this list is applied before `services.CoAuthoring.ipfilter.rules`, so an address listed here is refused even when a rule names it. For the other requests the request-filtering-agent's own precedence applies, where `allowIPAddressList` is checked first. The list covers the requests that go through the filtering agent; see `externalRequest` for the requests that are sent directly. |
+| services.CoAuthoring.request-filtering-agent.allowPrivateIPAddress<ConfigMarkers tenant /> | boolean | `false` | Whether it is allowed to connect private IP address or not. This includes private IP addresses and reserved IP addresses. |
+| services.CoAuthoring.request-filtering-agent.allowMetaIPAddress<ConfigMarkers tenant /> | boolean | `false` | Whether it is allowed to connect meta IP address or not. Meta address can be `0.0.0.0` (IPv4) or `::` (IPv6) - a meta address that routing another address. |
+| services.CoAuthoring.request-filtering-agent.allowIPAddressList<ConfigMarkers tenant /> | string[] | `[]` | The IP addresses that are allowed even when they are private. The request-filtering-agent applies this list before its own meta, private and deny checks. It does not make a host a permitted WOPI destination: that is decided by `services.CoAuthoring.ipfilter.rules`. |
+| services.CoAuthoring.request-filtering-agent.denyIPAddressList<ConfigMarkers tenant /> | string[] | `[]` | The IP addresses that are never allowed. For WOPI destinations this list is applied before `services.CoAuthoring.ipfilter.rules`, so an address listed here is refused even when a rule names it. For the other requests the request-filtering-agent's own precedence applies, where `allowIPAddressList` is checked first. The list covers the requests that go through the filtering agent; see `externalRequest` for the requests that are sent directly. |
 
 </APITable>
 
@@ -1681,11 +1698,11 @@ These parameters configure the [default request configuration](https://github.co
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.requestDefaults.rejectUnauthorized | boolean | `true` | Whether TLS certificates are verified. Set to `false` only for diagnostics with self-signed or invalid certificates. |
-| services.CoAuthoring.requestDefaults.checksumVerification | boolean | `true` | Whether downloaded content is verified against integrity response headers (Content-Length, Repr-Digest, Content-Digest, Digest, x-amz-checksum-*, x-goog-hash, OC-Checksum, Content-MD5) and caller-provided expected digests such as WOPI SHA256. When enabled, the Want-Repr-Digest and Want-Content-Digest headers are added to download requests. |
+| services.CoAuthoring.requestDefaults.rejectUnauthorized<ConfigMarkers tenant /> | boolean | `true` | Whether TLS certificates are verified. Set to `false` only for diagnostics with self-signed or invalid certificates. |
+| services.CoAuthoring.requestDefaults.checksumVerification<ConfigMarkers tenant /> | boolean | `true` | Whether downloaded content is verified against integrity response headers (Content-Length, Repr-Digest, Content-Digest, Digest, x-amz-checksum-*, x-goog-hash, OC-Checksum, Content-MD5) and caller-provided expected digests such as WOPI SHA256. When enabled, the Want-Repr-Digest and Want-Content-Digest headers are added to download requests. |
 | services.CoAuthoring.requestDefaults.headers | object |  | Default HTTP headers added to every outgoing request. |
-| services.CoAuthoring.requestDefaults.headers.User-Agent | string | `"DocumentServer"` | HTTP User-Agent header sent with outgoing requests. |
-| services.CoAuthoring.requestDefaults.headers.Connection | string | `"Keep-Alive"` | HTTP Connection header controlling keep-alive behaviour for outgoing requests. |
+| services.CoAuthoring.requestDefaults.headers.User-Agent<ConfigMarkers tenant /> | string | `"DocumentServer"` | HTTP User-Agent header sent with outgoing requests. |
+| services.CoAuthoring.requestDefaults.headers.Connection<ConfigMarkers tenant /> | string | `"Keep-Alive"` | HTTP Connection header controlling keep-alive behaviour for outgoing requests. |
 
 </APITable>
 
@@ -1809,10 +1826,10 @@ These parameters configure the utils configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.utils.limits_image_types_upload | string |  | The supported image formats for uploading. |
+| services.CoAuthoring.utils.limits_image_types_upload<ConfigMarkers tenant /> | string |  | The supported image formats for uploading. |
 | services.CoAuthoring.utils.utils_common_fontdir | string | `"null"` | A directory where all the fonts are stored. |
 | services.CoAuthoring.utils.utils_fonts_search_patterns | string | `"*.ttf;*.ttc;*.otf"` | The patterns for searching font files of the corresponding extensions. |
-| services.CoAuthoring.utils.limits_document_types_upload | string | `"xlsx"` | Semicolon-separated list of document file extensions allowed for upload. Only files matching these extensions are accepted. |
+| services.CoAuthoring.utils.limits_document_types_upload<ConfigMarkers tenant /> | string | `"xlsx"` | Semicolon-separated list of document file extensions allowed for upload. Only files matching these extensions are accepted. |
 
 </APITable>
 
@@ -1841,10 +1858,10 @@ These parameters configure the license configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| license.license_file | string | `""` | A path to the license file. |
-| license.warning_limit_percents | integer | `70` | A percent range of the [connections and connections_view](https://api.onlyoffice.com/docs/docs-api/additional-api/command-service/license/)<br/>limitations, exceeding which a license limit warning appears in logs. |
-| license.packageType | integer | `0` | The license package type: 2 - Developer Edition.<br/><br/>**Note:** This parameter is set at the time of version build. You do not have to manually configure it. |
-| license.warning_license_expiration | string | `"30d"` | The time before the license expires when a warning message is sent. |
+| license.license_file<ConfigMarkers commercial /> | string | `""` | A path to the license file. |
+| license.warning_limit_percents<ConfigMarkers tenant /> | integer | `70` | A percent range of the [connections and connections_view](https://api.onlyoffice.com/docs/docs-api/additional-api/command-service/license)<br/>limitations, exceeding which a license limit warning appears in logs. |
+| license.packageType<ConfigMarkers commercial /> | integer | `0` | The license package type: 2 - Developer Edition.<br/><br/>**Note:** This parameter is set at the time of version build. You do not have to manually configure it. |
+| license.warning_license_expiration<ConfigMarkers tenant commercial /> | string | `"30d"` | The time before the license expires when a warning message is sent. |
 
 </APITable>
 
@@ -1870,55 +1887,57 @@ These parameters configure the file converter configuration.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | FileConverter.converter | object |  | The converter properties. |
-| FileConverter.converter.maxDownloadBytes | integer | `104857600` | A maximum size of the file being requested (measured in bytes). |
-| FileConverter.converter.signingKeyStorePath | string | `""` | Legacy. The path to the signing certificate file. Use `signing.keyStorePath` instead. |
+| FileConverter.converter.maxDownloadBytes<ConfigMarkers tenant /> | integer | `104857600` | A maximum size of the file being requested (measured in bytes). |
+| FileConverter.converter.downloadGateway | object |  | The download gateway properties. |
+| FileConverter.converter.downloadGateway.enable<ConfigMarkers tenant /> | boolean | `true` | Whether external resources, such as images in a document or a file opened by a builder script, are downloaded through the converter service, so the `externalRequest`, `services.CoAuthoring.ipfilter`, `maxDownloadBytes` and `downloadTimeout` settings apply to them. Resources on private IP addresses are then blocked unless `externalRequest` allows them. |
+| FileConverter.converter.signingKeyStorePath<ConfigMarkers tenant /> | string | `""` | Legacy. The path to the signing certificate file. Use `signing.keyStorePath` instead. |
 | FileConverter.converter.signing | object |  | The signing settings. `keyStorePath` takes priority over legacy `signingKeyStorePath`. Cloud provider is detected by `awsKms.keyId`. |
-| FileConverter.converter.signing.keyStorePath | string | `""` | The path to the signing certificate. P12/PFX for local x2t, PEM chain for cloud signing. |
+| FileConverter.converter.signing.keyStorePath<ConfigMarkers tenant /> | string | `""` | The path to the signing certificate. P12/PFX for local x2t, PEM chain for cloud signing. |
 | FileConverter.converter.signing.meta | object |  | The signature metadata fields embedded in the PDF digital signature. |
-| FileConverter.converter.signing.meta.reason | string | `""` | The purpose of signing (e.g. Approved). |
-| FileConverter.converter.signing.meta.name | string | `""` | The signer name. |
-| FileConverter.converter.signing.meta.location | string | `""` | The signing location. |
-| FileConverter.converter.signing.meta.contactInfo | string | `""` | The contact details (URL or email). |
+| FileConverter.converter.signing.meta.reason<ConfigMarkers tenant /> | string | `""` | The purpose of signing (e.g. Approved). |
+| FileConverter.converter.signing.meta.name<ConfigMarkers tenant /> | string | `""` | The signer name. |
+| FileConverter.converter.signing.meta.location<ConfigMarkers tenant /> | string | `""` | The signing location. |
+| FileConverter.converter.signing.meta.contactInfo<ConfigMarkers tenant /> | string | `""` | The contact details (URL or email). |
 | FileConverter.converter.signing.awsKms | object |  | The AWS KMS (or compatible) settings. Set `keyId` to enable. |
-| FileConverter.converter.signing.awsKms.endpoint | string | `""` | The KMS endpoint URL. Allows alternative KMS-compatible services. |
-| FileConverter.converter.signing.awsKms.keyId | string | `""` | The KMS key ID or ARN. If set, AWS KMS signing is active. |
-| FileConverter.converter.signing.awsKms.accessKeyId | string | `""` | The AWS access key. Leave empty to use the default credential chain. |
-| FileConverter.converter.signing.awsKms.secretAccessKey | string | `""` | The AWS secret access key.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| FileConverter.converter.signing.awsKms.endpoint<ConfigMarkers tenant /> | string | `""` | The KMS endpoint URL. Allows alternative KMS-compatible services. |
+| FileConverter.converter.signing.awsKms.keyId<ConfigMarkers tenant /> | string | `""` | The KMS key ID or ARN. If set, AWS KMS signing is active. |
+| FileConverter.converter.signing.awsKms.accessKeyId<ConfigMarkers tenant /> | string | `""` | The AWS access key. Leave empty to use the default credential chain. |
+| FileConverter.converter.signing.awsKms.secretAccessKey<ConfigMarkers tenant /> | string | `""` | The AWS secret access key.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
 | FileConverter.converter.signing.csc | object |  | The CSC API v2 (ETSI TS 119 432) settings. Set `baseUrl` to enable. |
-| FileConverter.converter.signing.csc.baseUrl | string | `""` | The CSC API base URL. If set, CSC signing is active. |
-| FileConverter.converter.signing.csc.tokenUrl | string | `""` | The OAuth2 token endpoint. |
-| FileConverter.converter.signing.csc.clientId | string | `""` | The OAuth2 client ID. |
-| FileConverter.converter.signing.csc.clientSecret | string | `""` | The OAuth2 client secret.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| FileConverter.converter.signing.csc.grantType | string | `""` | Optional. The OAuth2 grant type: `''` (auto-detect), `'password'`, or `'client_credentials'`. Empty selects based on presence of username/password. |
-| FileConverter.converter.signing.csc.clientAuth | string | `""` | Optional. How the client authenticates to the token endpoint: `''` (body), `'basic'`, `'body'`, or `'both'`. |
-| FileConverter.converter.signing.csc.tokenBodyFormat | string | `""` | Optional. The token request body format: `'form'` (default, RFC 6749) or `'json'`. |
-| FileConverter.converter.signing.csc.username | string | `""` | Optional. The username for the password grant type. |
-| FileConverter.converter.signing.csc.password | string | `""` | Optional. The password for the password grant type.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| FileConverter.converter.signing.csc.credentialId | string | `""` | Optional. The signing credential ID. Auto-discovered via credentials/list when empty. |
-| FileConverter.converter.signing.csc.clientData | string | `""` | Optional. The provider-specific `clientData` for credentials/list (e.g. eSeal credential type). |
-| FileConverter.converter.signing.csc.scope | string | `"service"` | Optional. The OAuth2 scope (e.g. `'service'`). |
-| FileConverter.converter.signing.csc.audience | string | `""` | Optional. The OAuth2 audience parameter. |
-| FileConverter.converter.spawnOptions | object |  | The parameters that can be passed directly to the [node.js child_process.spawn](https://nodejs.org/api/child_process.html#child_processspawncommand-args-options) library (only for running x2t). |
-| FileConverter.converter.spawnOptions.env.SIGNING_KEYSTORE_PASSPHRASE | string |  | The passphrase for the PKCS#12 keystore file.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
-| FileConverter.converter.inputLimits | object[] |  | The limits for input files. |
-| FileConverter.converter.inputLimits.type | string |  | The OOXML file types for which the limits are specified (text documents/spreadsheets/presentations/diagrams). This does not include other objects, like images. |
+| FileConverter.converter.signing.csc.baseUrl<ConfigMarkers tenant /> | string | `""` | The CSC API base URL. If set, CSC signing is active. |
+| FileConverter.converter.signing.csc.tokenUrl<ConfigMarkers tenant /> | string | `""` | The OAuth2 token endpoint. |
+| FileConverter.converter.signing.csc.clientId<ConfigMarkers tenant /> | string | `""` | The OAuth2 client ID. |
+| FileConverter.converter.signing.csc.clientSecret<ConfigMarkers tenant /> | string | `""` | The OAuth2 client secret.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| FileConverter.converter.signing.csc.grantType<ConfigMarkers tenant /> | string | `""` | Optional. The OAuth2 grant type: `''` (auto-detect), `'password'`, or `'client_credentials'`. Empty selects based on presence of username/password. |
+| FileConverter.converter.signing.csc.clientAuth<ConfigMarkers tenant /> | string | `""` | Optional. How the client authenticates to the token endpoint: `''` (body), `'basic'`, `'body'`, or `'both'`. |
+| FileConverter.converter.signing.csc.tokenBodyFormat<ConfigMarkers tenant /> | string | `""` | Optional. The token request body format: `'form'` (default, RFC 6749) or `'json'`. |
+| FileConverter.converter.signing.csc.username<ConfigMarkers tenant /> | string | `""` | Optional. The username for the password grant type. |
+| FileConverter.converter.signing.csc.password<ConfigMarkers tenant /> | string | `""` | Optional. The password for the password grant type.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| FileConverter.converter.signing.csc.credentialId<ConfigMarkers tenant /> | string | `""` | Optional. The signing credential ID. Auto-discovered via credentials/list when empty. |
+| FileConverter.converter.signing.csc.clientData<ConfigMarkers tenant /> | string | `""` | Optional. The provider-specific `clientData` for credentials/list (e.g. eSeal credential type). |
+| FileConverter.converter.signing.csc.scope<ConfigMarkers tenant /> | string | `"service"` | Optional. The OAuth2 scope (e.g. `'service'`). |
+| FileConverter.converter.signing.csc.audience<ConfigMarkers tenant /> | string | `""` | Optional. The OAuth2 audience parameter. |
+| FileConverter.converter.spawnOptions | object |  | The parameters that can be passed directly to the [node.js child_process.spawn](https://nodejs.org/api/child_process.html#child_processspawncommand-args-options) library for running x2t and Document Builder. `runtime.json` does not override them, except `env.SIGNING_KEYSTORE_PASSPHRASE`. |
+| FileConverter.converter.spawnOptions.env.SIGNING_KEYSTORE_PASSPHRASE<ConfigMarkers tenant /> | string |  | The passphrase for the PKCS#12 keystore file.<br/><br/>**Warning:** Do not store sensitive values in version control. Consider using environment variables or a secrets manager. |
+| FileConverter.converter.inputLimits<ConfigMarkers tenant /> | object[] |  | The limits for input files. |
+| FileConverter.converter.inputLimits.type<ConfigMarkers tenant /> | string |  | The OOXML file types for which the limits are specified (text documents/spreadsheets/presentations/diagrams). This does not include other objects, like images. |
 | FileConverter.converter.inputLimits.zip | object |  | The zip archive properties. |
-| FileConverter.converter.inputLimits.zip.template | string | `"*.xml"` | The name template for files which sizes are counted. |
-| FileConverter.converter.inputLimits.zip.uncompressed | string |  | The maximum total uncompressed size of the matching files in the archive. |
-| FileConverter.converter.args | string | `""` | The additional parameters for running x2t. |
-| FileConverter.converter.docbuilderPath | string | `"null"` | A path to the Document Builder application. |
-| FileConverter.converter.downloadAttemptDelay | integer | `1000` | The attempt delay to download the converted file. |
-| FileConverter.converter.downloadAttemptMaxCount | integer | `3` | A maximum number of attempts to download the converted file. |
+| FileConverter.converter.inputLimits.zip.template<ConfigMarkers tenant /> | string | `"*.xml"` | The name template for files which sizes are counted. |
+| FileConverter.converter.inputLimits.zip.uncompressed<ConfigMarkers tenant /> | string |  | The maximum total uncompressed size of the matching files in the archive. |
+| FileConverter.converter.args | string | `""` | The additional parameters for running x2t and Document Builder. `runtime.json` does not override them. |
+| FileConverter.converter.docbuilderPath | string | `"null"` | A path to the Document Builder application. `runtime.json` does not override it. |
+| FileConverter.converter.downloadAttemptDelay<ConfigMarkers tenant /> | integer | `1000` | The attempt delay to download the converted file. |
+| FileConverter.converter.downloadAttemptMaxCount<ConfigMarkers tenant /> | integer | `3` | A maximum number of attempts to download the converted file. |
 | FileConverter.converter.downloadTimeout | object |  | The timeout properties for downloading the converted file. |
-| FileConverter.converter.downloadTimeout.connectionAndInactivity | string | `"2m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
+| FileConverter.converter.downloadTimeout.connectionAndInactivity<ConfigMarkers tenant /> | string | `"2m"` | The request timeout as a duration string. `wholeCycle` limits the whole request cycle. |
 | FileConverter.converter.downloadTimeout.wholeCycle | string | `"2m"` | The whole request cycle timeout. |
 | FileConverter.converter.errorfiles | string | `""` | A path to the error files. |
 | FileConverter.converter.fontDir | string | `"null"` | A path to the folder with fonts. |
 | FileConverter.converter.maxprocesscount | integer | `1` | A maximum number of conversion processes which can be active at one time. |
-| FileConverter.converter.maxRedeliveredCount | integer | `2` | A maximum number of message re-deliveries. |
-| FileConverter.converter.presentationThemesDir | string | `"null"` | A path to the folder with the presentation themes. |
-| FileConverter.converter.streamWriterBufferSize | integer | `8388608` | The StreamWriter buffer size. |
-| FileConverter.converter.x2tPath | string | `"null"` | A path to the x2t file converter. |
+| FileConverter.converter.maxRedeliveredCount<ConfigMarkers commercial /> | integer | `2` | A maximum number of message re-deliveries. |
+| FileConverter.converter.presentationThemesDir<ConfigMarkers tenant /> | string | `"null"` | A path to the folder with the presentation themes. |
+| FileConverter.converter.streamWriterBufferSize<ConfigMarkers tenant /> | integer | `8388608` | The StreamWriter buffer size. |
+| FileConverter.converter.x2tPath | string | `"null"` | A path to the x2t file converter. `runtime.json` does not override it. |
 
 </APITable>
 
@@ -1929,6 +1948,9 @@ These parameters configure the file converter configuration.
   "FileConverter": {
     "converter": {
       "maxDownloadBytes": 104857600,
+      "downloadGateway": {
+        "enable": true
+      },
       "downloadTimeout": {
         "connectionAndInactivity": "2m",
         "wholeCycle": "2m"
