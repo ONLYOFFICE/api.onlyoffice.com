@@ -100,7 +100,8 @@ ONLYOFFICE 文档只能与受信任的 WOPI 主机配合使用。这与 WOPI 文
    - ipv4 的 XXXX 格式的 IP，
    - ipv6 的 xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx 格式的 IP，
    - dns-name,
-   - \* 通配符替换任何符号。
+   - \* 通配符替换任何符号，
+   - 可选端口，例如 `wopi.example.com:8080`（从 10.0.5 版本开始）。带端口的规则仅适用于发送到该端口的请求。
 
 3. 更改*“允许”*规则，可以为 **true** 或 **false** 的。
 

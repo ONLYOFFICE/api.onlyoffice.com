@@ -4,6 +4,12 @@ The list of changes of ONLYOFFICE Docs API.
 
 ## Version 10.0.5
 
+### Breaking changes
+
+- All [WOPI conversion API](../using-wopi/conversion-api.md) endpoints, including the new `/hosting/convert-to`, now accept requests only from the addresses in the `wopi.convertTo.allowedAddresses` [server setting](../get-started/configuration/server-config/server-config.md#wopi), which are private networks by default.
+
+### Other changes
+
 - Added the [imagepreview](../using-wopi/wopi-discovery.md#imagepreview) action to the WOPI discovery. It returns the first page of a document as a JPEG image, for example for the document previews in SharePoint search results.
 - Added the [editorConfig.customization.symbols](../usage-api/config/editor/customization/customization-standard-branding.md#symbols) parameter, which adds symbols to the **Symbol** menu on the **Insert** tab.
 - Added the [sign](../additional-api/document-builder-api.md#signing-the-output-pdf-file) parameter to the Document Builder API, which signs the output PDF file with the server certificate. Before, the server signed only the forms submitted from the editor.

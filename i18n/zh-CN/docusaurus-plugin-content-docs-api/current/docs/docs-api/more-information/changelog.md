@@ -4,6 +4,12 @@ ONLYOFFICE 文档 API 的更改列表。
 
 ## 版本 10.0.5 {#version-1005}
 
+### 重大变更
+
+- 所有 [WOPI 转换 API](../using-wopi/conversion-api.md) 端点（包括新增的 `/hosting/convert-to`）现在仅接受来自[服务器设置](../get-started/configuration/server-config/server-config.md#wopi) `wopi.convertTo.allowedAddresses` 中地址的请求，默认为私有网络。
+
+### 其他变更
+
 - WOPI 发现中新增 [imagepreview](../using-wopi/wopi-discovery.md#imagepreview) 操作，用于将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。
 - 新增 [editorConfig.customization.symbols](../usage-api/config/editor/customization/customization-standard-branding.md#symbols) 参数，用于向**插入**选项卡上的**符号**菜单添加符号。
 - 为文档生成器 API 新增 [sign](../additional-api/document-builder-api.md#signing-the-output-pdf-file) 参数，用于使用服务器证书对输出的 PDF 文件签名。此前，服务器仅对从编辑器提交的表单签名。
