@@ -11,7 +11,7 @@ In order to convert different file formats in the online office, the POST reques
 | Parameter        | Type    | Presence | Description                                                                                                                             |
 | ---------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | format           | string  | required | The output file format.                                                                                                                 |
-| PDFVer           | string  | optional | The PDF/A version of the output file: **PDF/A-1a** or **PDF/A-2a**. Other PDF/A versions are replaced with the closest supported one. Before version 10.0.3, only PDF/A-2a is supported. |
+| PDFVer           | string  | optional | The PDF/A version of the output file: **PDF/A-1a** or **PDF/A-2a**. Other PDF/A versions are replaced with the closest supported one. Before version 10.0.5, only PDF/A-2a is supported. |
 | FullSheetPreview | boolean | optional | Whether the full sheet previews will be available or not.                                                                          |
 | file             | object  | required | A file to convert in the payload.                                                                                                       |
 | lang             | string  | optional | The default format language. It is used for the date type cells. If the language is specified, it determines the display/output format. |
