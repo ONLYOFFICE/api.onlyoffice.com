@@ -22,6 +22,7 @@
 * Added the `imagepreview` WOPI action, which returns the first page of a document as a JPEG image for SharePoint search previews, and the 10.0.5 changelog
 * Added the `editorConfig.customization.symbols` parameter, which adds symbols to the Symbol menu on the Insert tab
 * Added the `sign` parameter to the Document Builder API, which signs the output PDF file with the server certificate, with an example and the `-7` error code
+* Marked the parameters on the server configuration page that can be overridden per tenant or work only in the commercial editions, with a legend in Table markers
 
 ### Improvements
 
@@ -37,7 +38,6 @@
 #### Docs API
 
 * Reworked the Working with review changes Automation API sample: it lists the review changes and comments in document order from the `onReviewOutlineUpdate` event, and accepts, rejects or resolves each item with the new methods
-* Rendered the tenant and commercial badges on the server configuration page with a shared component instead of inline markup in each of the 291 rows
 
 #### Localization
 
