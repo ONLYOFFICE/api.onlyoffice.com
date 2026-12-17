@@ -489,7 +489,11 @@ video {
 /* AI Button hover styles - override DocSearch defaults */
 .DocSearch-SidepanelButton.floating {
   background-color: var(--color-foreground-link) !important;
-  /* DocSearch puts it at 380, above the search modal that the adapter lowers to fixed + 1. */
+}
+
+/* DocSearch puts it at 380, above the search modal that the adapter lowers to fixed + 1.
+   The extra `html` outranks DocSearch's own rule, which the bundle places after this one. */
+html .DocSearch-SidepanelButton.floating {
   z-index: calc(var(--ifm-z-index-fixed) - 1);
 }
 
