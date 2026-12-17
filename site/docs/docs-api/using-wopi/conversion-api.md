@@ -42,7 +42,7 @@ where the **documentserver** is the name of the server with the ONLYOFFICE Docs 
 ### Sample of conversion request with the *format* parameter
 
 ```sh
-curl -F "data=sample.odt" -F "format=pdf" -F "PDFVer=PDF/A-2b" https://documentserver/cool/convert-to > result.pdf
+curl -F "data=sample.odt" -F "format=pdf" -F "PDFVer=PDF/A-2a" https://documentserver/cool/convert-to > result.pdf
 ```
 
 where the **documentserver** is the name of the server with the ONLYOFFICE Docs installed. You can [register](https://www.onlyoffice.com/signup?from=api) a free ONLYOFFICE Cloud and use its public IP address or public DNS that can be found in the **Instances** section of the cloud console.

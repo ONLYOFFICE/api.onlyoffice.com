@@ -42,7 +42,7 @@ curl -F "data=sample.txt" https://documentserver/cool/convert-to/docx > result.d
 ### 带有*格式*参数的转换请求示例
 
 ```sh
-curl -F "data=sample.odt" -F "format=pdf" -F "PDFVer=PDF/A-2b" https://documentserver/cool/convert-to > result.pdf
+curl -F "data=sample.odt" -F "format=pdf" -F "PDFVer=PDF/A-2a" https://documentserver/cool/convert-to > result.pdf
 ```
 
 其中 **documentserver** 是安装了 ONLYOFFICE 文档的服务器的名称。您可以[注册](https://www.onlyoffice.com/zh/signup?from=api)一个免费的 ONLYOFFICE 云，并使用其公共 IP 地址或公共 DNS，这些地址或 DNS 可以在云控制台的**实例**部分找到。
