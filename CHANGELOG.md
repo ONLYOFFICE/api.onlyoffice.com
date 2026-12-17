@@ -23,6 +23,7 @@
 * Added the `editorConfig.customization.symbols` parameter, which adds symbols to the Symbol menu on the Insert tab
 * Added the `sign` parameter to the Document Builder API, which signs the output PDF file with the server certificate, with an example and the `-7` error code
 * Marked the parameters on the server configuration page that can be overridden per tenant or work only in the commercial editions, with a legend in Table markers
+* Added the `wopi.convertTo` settings for the `/hosting/convert-to` conversion endpoint, the `FileConverter.converter.downloadGateway` setting and the `services.CoAuthoring.sql.mysqlExtraOptions.allowPublicKeyRetrieval` parameter to the server configuration
 
 ### Improvements
 
@@ -38,6 +39,7 @@
 #### Docs API
 
 * Reworked the Working with review changes Automation API sample: it lists the review changes and comments in document order from the `onReviewOutlineUpdate` event, and accepts, rejects or resolves each item with the new methods
+* Added `DownloadUrl` and `ClientUrl` to the default value of `wopi.fileInfoBlockList`. Removed the `services.CoAuthoring.secret.browser` and `services.CoAuthoring.token.browser` settings from the server configuration and the signature page: browser requests are signed with the `inbox` secret
 
 #### Localization
 
