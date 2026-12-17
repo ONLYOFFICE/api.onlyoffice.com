@@ -24,6 +24,7 @@
 * Added the `sign` parameter to the Document Builder API, which signs the output PDF file with the server certificate, with an example and the `-7` error code
 * Marked the parameters on the server configuration page that can be overridden per tenant or work only in the commercial editions, with a legend in Table markers
 * Added the `wopi.convertTo` settings for the `/hosting/convert-to` conversion endpoint, the `FileConverter.converter.downloadGateway` setting and the `services.CoAuthoring.sql.mysqlExtraOptions.allowPublicKeyRetrieval` parameter to the server configuration
+* Added the `pdf.version` parameter to the Conversion API, which sets the PDF/A version of the output file: PDF/A-1a or PDF/A-2a
 
 ### Improvements
 
@@ -40,10 +41,16 @@
 
 * Reworked the Working with review changes Automation API sample: it lists the review changes and comments in document order from the `onReviewOutlineUpdate` event, and accepts, rejects or resolves each item with the new methods
 * Added `DownloadUrl` and `ClientUrl` to the default value of `wopi.fileInfoBlockList`. Removed the `services.CoAuthoring.secret.browser` and `services.CoAuthoring.token.browser` settings from the server configuration and the signature page: browser requests are signed with the `inbox` secret
+* Listed the PDF/A versions that the `PDFVer` parameter of the WOPI conversion API supports, and added the missing `-F` to its curl sample
 
 #### Localization
 
 * Used ONLYOFFICE 文档, full-width brackets and `：` between values and descriptions in the zh-CN Office API and plugin references
+
+### Fixes
+
+* Fixed the floating Ask AI button showing above the search modal
+* Fixed the links to versions in the zh-CN Docs API changelog: its headings had no `version-X.Y.Z` anchors
 
 ## 10.3.2
 
