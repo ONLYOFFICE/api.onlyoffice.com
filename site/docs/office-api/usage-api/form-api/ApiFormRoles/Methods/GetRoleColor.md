@@ -1,6 +1,6 @@
 # GetRoleColor
 
-Returns the RGB color of the specified role.
+Returns the color of the specified role.
 
 ## Syntax
 
@@ -18,7 +18,7 @@ expression.GetRoleColor(name);
 
 ## Returns
 
-null \| Object
+[ApiColor](../../../document-api/ApiColor/ApiColor.md) \| null \| undefined
 
 ## Example
 
@@ -34,5 +34,5 @@ let roles = doc.GetFormRoles();
 roles.Add("Customer");
 let color = roles.GetRoleColor("Customer");
 let paragraph = doc.GetElement(0);
-paragraph.AddText("Role color: rgb(" + color.r + ", " + color.g + ", " + color.b + ")");
+paragraph.AddText("Role color: #" + color.GetHex());
 ```

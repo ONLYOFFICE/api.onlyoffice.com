@@ -1,6 +1,6 @@
 # ApiRun
 
-表示称为“run”的小文本块的类。
+表示称为"run"的小文本块的类。
 
 ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 
@@ -16,7 +16,7 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | [AddHyperlink](./Methods/AddHyperlink.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md) \| null \| undefined | 向当前文本块添加超链接。 |
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | 在当前文本块位置添加换行符，并从新行开始下一个元素。 |
 | [AddPageBreak](./Methods/AddPageBreak.md) | boolean | 添加分页符，并从新页开始下一个元素。 |
-| [AddTabStop](./Methods/AddTabStop.md) | boolean | 向当前文本块添加制表位。 |
+| [AddTabStop](./Methods/AddTabStop.md) | boolean | 在当前文本块末尾添加制表符。请改用带有 "\t" 字符的 AddText 方法。 |
 | [AddText](./Methods/AddText.md) | boolean | 向当前文本块添加文本。 |
 | [ClearContent](./Methods/ClearContent.md) | boolean | 清除当前文本块中的内容。 |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | 创建当前文本块的副本。 |
@@ -51,7 +51,9 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 返回当前文本块的文本属性。 |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | 从当前文本属性获取下划线属性。 |
 | [GetVertAlign](./Methods/GetVertAlign.md) | string \| null \| undefined | 从当前文本属性获取垂直对齐类型。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前文本块的末尾。 |
 | [MoveCursorToPos](./Methods/MoveCursorToPos.md) | boolean | 将光标移动到当前文本域的指定位置。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前文本块的开头。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前文本块中移除所有元素。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前文本块。 |
 | [SetBold](./Methods/SetBold.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 为文本字符设置粗体属性。 |

@@ -3,7 +3,7 @@
 将当前排序设置应用于表格。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法
@@ -45,6 +45,7 @@ let table = worksheet.AddListObject("xlSrcRange", "A1:B4");
 let sort = table.GetSort();
 let sortFields = sort.GetSortFields();
 sortFields.Add(worksheet.GetRange("A2:A4"), "xlSortOnValues", "xlAscending");
+worksheet.GetRange("A2").SetValue("Pears");
 sort.Apply();
 
 worksheet.GetRange("D1").SetValue("First product after sort:");

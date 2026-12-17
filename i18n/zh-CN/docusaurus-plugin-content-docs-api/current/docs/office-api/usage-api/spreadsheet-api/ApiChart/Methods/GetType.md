@@ -1,6 +1,6 @@
 # GetType
 
-使用 \{@link ChartType\} 枚举中的图表类型名称返回图表对象的类型。
+使用 [ChartType](../../Enumeration/ChartType.md) 枚举中的图表类型名称返回图表对象的类型。
 
 ## 语法
 

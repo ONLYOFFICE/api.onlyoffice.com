@@ -9,4 +9,4 @@
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
 | [GetClassType](./Methods/GetClassType.md) | "pdfFile" | 返回 PdfFile 类的类型。 |
-| [ToBase64](./Methods/ToBase64.md) | Base64 | 返回 base64 格式的 PDF 文件。 |
+| [ToBase64](./Methods/ToBase64.md) | [Base64](../Enumeration/Base64.md) | 返回 base64 格式的 PDF 文件。 |

@@ -23,7 +23,7 @@ The following table lists the available methods.
 | [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current field widget. |
 | [GetParent](./Methods/GetParent.md) | [ApiField](../Enumeration/ApiField.md) | Gets parent field. |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | Gets widget position. |
-| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Sets field rect. |
+| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Gets widget rect. |
 | [GetTextAlign](./Methods/GetTextAlign.md) | [WidgetTextAlign](../Enumeration/WidgetTextAlign.md) \| undefined | Gets widget text alignment. |
 | [GetTextColor](./Methods/GetTextColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | Gets widget text color. |
 | [GetTextSize](./Methods/GetTextSize.md) | [hps](../Enumeration/hps.md) | Gets widget text size. |

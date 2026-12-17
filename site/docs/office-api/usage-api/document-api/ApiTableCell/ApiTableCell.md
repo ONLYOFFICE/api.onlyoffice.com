@@ -19,13 +19,15 @@ The following table lists the available methods.
 | [GetClassType](./Methods/GetClassType.md) | "tableCell" | Returns a type of the ApiTableCell class. |
 | [GetContent](./Methods/GetContent.md) | [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) | Returns the current cell content. |
 | [GetIndex](./Methods/GetIndex.md) | Number | Returns the current cell index. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current table cell. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current table cell. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. |
 | [GetNext](./Methods/GetNext.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null | Returns the next cell if exists. |
 | [GetParentRow](./Methods/GetParentRow.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | Returns a parent row of the current cell. |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | Returns a parent table of the current cell. |
 | [GetPrevious](./Methods/GetPrevious.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null | Returns the previous cell if exists. |
 | [GetRowIndex](./Methods/GetRowIndex.md) | number | Returns an index of the parent row. |
 | [GetText](./Methods/GetText.md) | string | Returns the inner text of the current table cell. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current table cell. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current table cell. |
 | [RemoveColumn](./Methods/RemoveColumn.md) | boolean | Removes a column containing the current cell. |
 | [RemoveRow](./Methods/RemoveRow.md) | boolean | Removes a row containing the current cell. |
 | [Search](./Methods/Search.md) | [ApiRange](../ApiRange/ApiRange.md)[] | Searches for a scope of a table cell object. |

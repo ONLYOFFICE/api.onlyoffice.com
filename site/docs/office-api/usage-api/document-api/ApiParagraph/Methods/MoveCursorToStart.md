@@ -1,10 +1,6 @@
 # MoveCursorToStart
 
-Moves the cursor to the start of the paragraph.
-
-:::note
-This functionality is available in paid ONLYOFFICE Docs editions.
-:::
+Moves the cursor to the start of the current paragraph.
 
 ## Syntax
 

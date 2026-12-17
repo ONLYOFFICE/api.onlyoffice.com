@@ -1,9 +1,9 @@
 # CreateTable
 
-创建具有指定行数和列数的新表格。
+创建具有指定行数和列数的新表格。创建的表格为空，没有任何设置：没有样式、没有边框，也没有宽度。
 
-:::danger[Breaking Change]
-从版本 9.4.0 开始，参数顺序已从 `Api.CreateTable(cols, rows)` 更改为 `Api.CreateTable(rows, cols)`。
+:::danger[重大变更]
+从 9.4.0 版本开始，参数顺序已从 `Api.CreateTable(cols, rows)` 更改为 `Api.CreateTable(rows, cols)`。
 :::
 
 ## 语法
@@ -27,15 +27,16 @@ expression.CreateTable(rows, cols);
 
 ## 示例
 
-在文档中插入跨越整个页面宽度的 3x3 表格。
+在文档中插入一个跨越整个页面宽度、带边框的 3x3 表格。
 
 ```javascript editor-docx
 // How do I add a table to a document?
 
-// Build a new table and stretch it to fill the entire line width in a document.
+// Build a new table, give it borders with a table style and stretch it to fill the entire line width in a document.
 
 let doc = Api.GetDocument();
 let table = Api.CreateTable(3, 3);
-doc.Push(table);
+table.SetStyle(doc.GetStyle("Bordered"));
 table.SetWidth("percent", 100);
+doc.Push(table);
 ```

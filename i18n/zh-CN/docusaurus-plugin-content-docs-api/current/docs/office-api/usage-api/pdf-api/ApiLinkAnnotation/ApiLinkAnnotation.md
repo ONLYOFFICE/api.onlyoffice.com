@@ -18,7 +18,7 @@ ApiLinkAnnotation 是 [ApiBaseMarkupAnnotation](../ApiBaseMarkupAnnotation/ApiBa
 | [GetBorderEffectIntensity](./Methods/GetBorderEffectIntensity.md) | number | 获取批注边框效果强度。 |
 | [GetBorderEffectStyle](./Methods/GetBorderEffectStyle.md) | [AnnotBorderEffectStyle](../Enumeration/AnnotBorderEffectStyle.md) | 获取批注边框效果样式。 |
 | [GetBorderStyle](./Methods/GetBorderStyle.md) | [AnnotBorderStyle](../Enumeration/AnnotBorderStyle.md) | 获取批注边框样式。 |
-| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) | 获取批注边框宽度。 |
+| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) \| null \| undefined | 获取批注边框宽度。 |
 | [GetClassType](./Methods/GetClassType.md) | "linkAnnot" | 返回 ApiLinkAnnotation 类的类型。 |
 | [GetContents](./Methods/GetContents.md) | string \| null \| undefined | 获取批注内容。 |
 | [GetCreationDate](./Methods/GetCreationDate.md) | number | 获取批注创建日期。 |
@@ -27,7 +27,7 @@ ApiLinkAnnotation 是 [ApiBaseMarkupAnnotation](../ApiBaseMarkupAnnotation/ApiBa
 | [GetFillColor](./Methods/GetFillColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | 获取批注填充颜色。 |
 | [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前注释的内部 ID。 |
 | [GetModDate](./Methods/GetModDate.md) | number | 获取批注最后修改日期。 |
-| [GetOpacity](./Methods/GetOpacity.md) | string | 获取批注不透明度。 |
+| [GetOpacity](./Methods/GetOpacity.md) | [percentage](../Enumeration/percentage.md) | 获取批注不透明度。 |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | 获取批注位置。 |
 | [GetQuads](./Methods/GetQuads.md) | [Quad](../Enumeration/Quad.md)[] | 从当前标记批注获取四边形。 |
 | [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 获取注释矩形。 |

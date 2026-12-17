@@ -1,20 +1,18 @@
 # GetRowFields
 
-Returns a collection that is currently displayed as row fields in the pivot table.
+Returns all the fields that are currently displayed as row fields in the pivot table.
 
 ## Syntax
 
 ```javascript
-expression.GetRowFields(field);
+expression.GetRowFields();
 ```
 
 `expression` - A variable that represents an [ApiPivotTable](../ApiPivotTable.md) class.
 
 ## Parameters
 
-| **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| field | Required | number \| string \| undefined |  | The name or index of the field to be returned. |
+This method doesn't have any parameters.
 
 ## Returns
 

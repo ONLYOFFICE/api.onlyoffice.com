@@ -34,7 +34,7 @@ The following table lists the available methods.
 | [GetIconSet](./Methods/GetIconSet.md) | [XlIconSet](../Enumeration/XlIconSet.md) \| null | Returns the icon set type used in the conditional formatting rule. |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | Returns the number format applied to a cell when the conditional formatting rule evaluates to true. |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | Returns the format condition operator. |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | Returns the pivot table condition object. |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | Returns whether the conditional formatting rule is applied to a pivot table. |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the parent range object of the current format condition. |
 | [GetPercentileValues](./Methods/GetPercentileValues.md) | boolean | Returns whether the thresholds for the icon set conditional format are determined by using percentiles. |
 | [GetPriority](./Methods/GetPriority.md) | number | Returns the priority value of the conditional formatting rule. |

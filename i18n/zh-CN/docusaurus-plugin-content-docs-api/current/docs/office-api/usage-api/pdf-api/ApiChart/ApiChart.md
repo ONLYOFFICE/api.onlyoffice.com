@@ -15,7 +15,7 @@ ApiChart 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [Delete](./Methods/Delete.md) | boolean | 从父对象中删除指定的绘图对象。 |
 | [Fill](./Methods/Fill.md) | boolean | 设置当前图形对象的填充格式属性。 |
 | [GetAllSeries](./Methods/GetAllSeries.md) | [ApiChartSeries](../ApiChartSeries/ApiChartSeries.md)[] | 返回图表空间中的所有系列。 |
-| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | 返回图表对象的类型。 |
+| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | 使用旧版图表类型名称返回图表对象的类型。若要获取可用于创建图表的图表类型名称，请使用 GetType 方法。 |
 | [GetClassType](./Methods/GetClassType.md) | "chart" | 返回 ApiChart 类的类型。 |
 | [GetDescription](./Methods/GetDescription.md) | string \| null | 获取当前绘图对象的描述。 |
 | [GetFill](./Methods/GetFill.md) | [ApiFill](../ApiFill/ApiFill.md) \| null | 从当前图形对象获取填充格式属性。 |
@@ -27,7 +27,7 @@ ApiChart 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | 返回绘图对象的纵横比是否已锁定。 |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | 返回当前绘图的指定锁定类型的锁定值。 |
 | [GetName](./Methods/GetName.md) | string | 返回当前绘图的名称。 |
-| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回 ApiDrawing 类的类型。 |
+| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | 返回当前绘图的父页面。 |
 | [GetPosX](./Methods/GetPosX.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 x 位置。 |
 | [GetPosY](./Methods/GetPosY.md) | [EMU](../Enumeration/EMU.md) | 获取绘图在页面上的 y 位置。 |
 | [GetRotation](./Methods/GetRotation.md) | number | 返回当前绘图对象的旋转角度。 |
@@ -35,10 +35,11 @@ ApiChart 是 [ApiDrawing](../ApiDrawing/ApiDrawing.md) 的子类。
 | [GetShadow](./Methods/GetShadow.md) | [ApiShadow](../ApiShadow/ApiShadow.md) \| null | 返回当前图形对象的阴影。 |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 返回覆盖当前绘图对象全部文本的文本范围。如果绘图对象还没有文本主体，则会创建一个。 |
 | [GetTitle](./Methods/GetTitle.md) | string \| null | 返回图表标题文本。 |
-| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | 使用 \{@link ChartType\} 枚举中的图表类型名称返回图表对象的类型。 |
+| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | 使用 [ChartType](../Enumeration/ChartType.md) 枚举中的图表类型名称返回图表对象的类型。 |
 | [GetWidth](./Methods/GetWidth.md) | [EMU](../Enumeration/EMU.md) | 返回当前绘图的宽度。 |
 | [HasTextContent](./Methods/HasTextContent.md) | boolean | 检查当前绘图对象是否具有文本主体。 |
 | [RemoveSeria](./Methods/RemoveSeria.md) | boolean | 从当前图表中删除指定的系列。 |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | 将绘图文本中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同。在写入新文本之前需要执行此操作：嵌入的字体仅包含原始字形。 |
 | [Select](./Methods/Select.md) | boolean | 选择当前图形对象。 |
 | [SetAxisNumFormat](./Methods/SetAxisNumFormat.md) | boolean | 将指定的数字格式设置为坐标轴值。 |
 | [SetCategoryName](./Methods/SetCategoryName.md) | boolean | 为指定的图表类别设置名称。 |

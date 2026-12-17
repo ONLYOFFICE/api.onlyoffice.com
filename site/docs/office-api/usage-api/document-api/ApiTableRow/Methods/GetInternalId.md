@@ -1,6 +1,6 @@
 # GetInternalId
 
-Returns an internal id of the current table row.
+Returns an internal ID of the current table row. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened.
 
 ## Syntax
 

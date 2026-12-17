@@ -2,10 +2,10 @@
 
 设置当前内联文本内容控件的锁定：
 
-- **"unlocked"** - 内容可以编辑，容器可以删除。
-- **"contentLocked"** - 内容无法编辑。
-- **"sdtContentLocked"** - 内容无法编辑，容器无法删除。
-- **"sdtLocked"** - 容器无法删除。
+- **"unlocked"**：内容可以编辑，容器可以删除。
+- **"contentLocked"**：内容无法编辑。
+- **"sdtContentLocked"**：内容无法编辑，容器无法删除。
+- **"sdtLocked"**：容器无法删除。
 
 ## 语法
 
@@ -40,8 +40,8 @@ let inlineLvlSdt = Api.CreateInlineLvlSdt();
 paragraph.AddInlineLvlSdt(inlineLvlSdt);
 let run = Api.CreateRun();
 run.AddText("This is an inline text content control with the content lock set to it.");
-inlineLvlSdt.SetLock("sdtContentLocked");
 inlineLvlSdt.AddElement(run, 0);
+inlineLvlSdt.SetLock("sdtContentLocked");
 let lock = inlineLvlSdt.GetLock();
 paragraph = Api.CreateParagraph();
 paragraph.AddText("Lock type: " + lock);

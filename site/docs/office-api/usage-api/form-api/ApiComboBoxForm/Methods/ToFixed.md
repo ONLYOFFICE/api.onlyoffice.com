@@ -18,7 +18,7 @@ expression.ToFixed(width, height, keepPosition);
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | width | Required | [twips](../../Enumeration/twips.md) |  | The wrapper shape width measured in twentieths of a point (1/1440 of an inch). |
 | height | Required | [twips](../../Enumeration/twips.md) |  | The wrapper shape height measured in twentieths of a point (1/1440 of an inch). |
-| keepPosition | Required | boolean |  | Save position on the page (it can be a little bit slow, because it runs the document calculation). |
+| keepPosition | Optional | boolean |  | Specifies whether to keep the form position on the page. If true, the position is kept (it can be a little bit slow, because it runs the document calculation). If false, the form is moved to the top left corner of the page. If not specified, the position is kept only if the document has already been calculated, otherwise the form is moved to the top left corner of the page. |
 
 ## Returns
 

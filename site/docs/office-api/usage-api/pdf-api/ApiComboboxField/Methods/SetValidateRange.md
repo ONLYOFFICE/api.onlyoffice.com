@@ -19,9 +19,9 @@ expression.SetValidateRange(greaterThan, greaterThanValue, lessThan, lessThanVal
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | greaterThan | Optional | boolean | false | If true, enables minimum value validation using `greaterThanValue`. |
-| greaterThanValue | Required | number |  | The minimum allowed value. |
+| greaterThanValue | Required | number |  | The minimum allowed value. Required if `greaterThan` is true. |
 | lessThan | Optional | boolean | false | If true, enables maximum value validation using `lessThanValue`. |
-| lessThanValue | Required | number |  | The maximum allowed value. |
+| lessThanValue | Required | number |  | The maximum allowed value. Required if `lessThan` is true. |
 
 ## Returns
 

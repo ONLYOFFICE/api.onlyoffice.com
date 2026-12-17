@@ -2922,5 +2922,11 @@
   "/docs/plugins/": "/docs/plugins/get-started/overview",
   "/docs/macros/": "/docs/macros/get-started/overview",
   "/docs/ai/": "/docs/ai/get-started/overview",
-  "/docs/desktop-editors/": "/docs/desktop-editors/get-started/overview"
+  "/docs/desktop-editors/": "/docs/desktop-editors/get-started/overview",
+  "/docs/office-api/usage-api/spreadsheet-api/Api/Methods/CreateShd": "/docs/office-api/usage-api/spreadsheet-api/Api",
+  "/docs/office-api/usage-api/spreadsheet-api/ApiShd": "/docs/office-api/usage-api/spreadsheet-api/Api",
+  "/docs/office-api/usage-api/spreadsheet-api/ApiShd/Methods/GetClassType": "/docs/office-api/usage-api/spreadsheet-api/Api",
+  "/docs/office-api/usage-api/spreadsheet-api/ApiShd/Methods/GetColor": "/docs/office-api/usage-api/spreadsheet-api/Api",
+  "/docs/office-api/usage-api/spreadsheet-api/ApiShd/Methods/GetType": "/docs/office-api/usage-api/spreadsheet-api/Api",
+  "/docs/office-api/usage-api/spreadsheet-api/Enumeration/ShdType": "/docs/office-api/usage-api/spreadsheet-api/Api"
 }

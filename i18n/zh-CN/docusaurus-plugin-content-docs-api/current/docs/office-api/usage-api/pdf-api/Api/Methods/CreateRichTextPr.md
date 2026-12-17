@@ -16,7 +16,7 @@ expression.CreateRichTextPr();
 
 ## 返回值
 
-[ApiTextPr](../../ApiTextPr/ApiTextPr.md)
+[ApiRichTextPr](../../ApiRichTextPr/ApiRichTextPr.md)
 
 ## 示例
 

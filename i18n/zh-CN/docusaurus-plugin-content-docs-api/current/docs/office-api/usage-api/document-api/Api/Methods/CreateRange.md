@@ -16,9 +16,9 @@ expression.CreateRange(element, start, end);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| element | 必需 |  |  | 将从中获取范围的元素。 |
-| start | 必需 |  |  | 范围起始位置。 |
-| end | 必需 |  |  | 范围结束位置。 |
+| element | 必需 | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) \| [ApiHyperlink](../../ApiHyperlink/ApiHyperlink.md) \| [ApiRun](../../ApiRun/ApiRun.md) \| [ApiTable](../../ApiTable/ApiTable.md) \| [ApiDocumentContent](../../ApiDocumentContent/ApiDocumentContent.md) \| [ApiDocument](../../ApiDocument/ApiDocument.md) \| [ApiInlineLvlSdt](../../ApiInlineLvlSdt/ApiInlineLvlSdt.md) \| [ApiBlockLvlSdt](../../ApiBlockLvlSdt/ApiBlockLvlSdt.md) |  | 将从中获取范围的元素。 |
+| start | 可选 | number |  | 范围起始位置。 |
+| end | 可选 | number |  | 范围结束位置。 |
 
 ## 返回值
 

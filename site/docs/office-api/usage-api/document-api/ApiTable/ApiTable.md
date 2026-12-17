@@ -32,7 +32,7 @@ The following table lists the available methods.
 | [GetClassType](./Methods/GetClassType.md) | "table" | Returns a type of the ApiTable class. |
 | [GetColumnWidth](./Methods/GetColumnWidth.md) | [EMU](../Enumeration/EMU.md) \| null | Returns the width of the specified column (by index) of the current table. |
 | [GetColumnsCount](./Methods/GetColumnsCount.md) | number | Returns a number of columns in the current table. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current table. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current table. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. |
 | [GetParent](./Methods/GetParent.md) | [ApiDocument](../ApiDocument/ApiDocument.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| null | Returns the document content that contains the current table. |
 | [GetParentContentControl](./Methods/GetParentContentControl.md) | [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) \| null | Returns a content control that contains the current table. |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | Returns a table that contains the current table. |
@@ -50,6 +50,8 @@ The following table lists the available methods.
 | [GetTables](./Methods/GetTables.md) | [ApiTable](../ApiTable/ApiTable.md)[] | Returns an array of tables that represents all the tables nested within the specified table. |
 | [InsertInContentControl](./Methods/InsertInContentControl.md) | [ApiTable](../ApiTable/ApiTable.md) \| [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) | Wraps the current table object with a content control. |
 | [MergeCells](./Methods/MergeCells.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null \| undefined | Merges an array of cells. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current table. The cursor is placed at the end of the last cell. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current table. The cursor is placed at the start of the first cell. |
 | [RemoveColumn](./Methods/RemoveColumn.md) | boolean | Removes a table column with a specified cell. |
 | [RemoveRow](./Methods/RemoveRow.md) | boolean | Removes a table row with a specified cell. |
 | [ReplaceByElement](./Methods/ReplaceByElement.md) | boolean | Replaces the current table with a new element. |

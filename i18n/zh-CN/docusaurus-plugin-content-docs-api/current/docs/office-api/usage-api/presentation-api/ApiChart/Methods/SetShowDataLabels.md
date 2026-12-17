@@ -17,7 +17,7 @@ expression.SetShowDataLabels(bShowSerName, bShowCatName, bShowVal, bShowPercent)
 | bShowSerName | 必需 | boolean |  | 是否显示或隐藏用于构建图表数据的源表列名。 |
 | bShowCatName | 必需 | boolean |  | 是否显示或隐藏用于构建图表数据的源表行名。 |
 | bShowVal | 必需 | boolean |  | 是否显示或隐藏图表数据值。 |
-| bShowPercent | 必需 | boolean |  | 是否显示或隐藏数据值的百分比（适用于堆叠图表类型）。 |
+| bShowPercent | 必需 | boolean |  | 是否显示或隐藏数据值的百分比（仅适用于饼图和圆环图）。 |
 
 ## 返回值
 

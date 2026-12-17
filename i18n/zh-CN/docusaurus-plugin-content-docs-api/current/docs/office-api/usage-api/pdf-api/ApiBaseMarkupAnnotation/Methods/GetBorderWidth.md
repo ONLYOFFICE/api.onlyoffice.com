@@ -2,6 +2,10 @@
 
 获取批注边框宽度。
 
+:::note
+对于图章返回 null，图章没有边框宽度。
+:::
+
 继承自 [ApiBaseAnnotation.GetBorderWidth](../../ApiBaseAnnotation/Methods/GetBorderWidth.md)。
 
 ## 语法
@@ -18,7 +22,7 @@ expression.GetBorderWidth();
 
 ## 返回值
 
-[pt](../../Enumeration/pt.md)
+[pt](../../Enumeration/pt.md) \| null \| undefined
 
 ## 示例
 

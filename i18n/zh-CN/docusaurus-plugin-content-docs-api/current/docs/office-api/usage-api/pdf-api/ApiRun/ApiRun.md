@@ -1,6 +1,6 @@
 # ApiRun
 
-表示称为“run”的小文本块的类。
+表示称为"run"的小文本块的类。
 
 ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 
@@ -11,7 +11,7 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | 在当前文本块位置添加换行符，并从新行开始下一个元素。 |
-| [AddTabStop](./Methods/AddTabStop.md) | boolean | 向当前文本块添加制表位。 |
+| [AddTabStop](./Methods/AddTabStop.md) | boolean | 在当前文本块末尾添加制表符。请改用带有 "\t" 字符的 AddText 方法。 |
 | [AddText](./Methods/AddText.md) | boolean | 向当前文本块添加文本。 |
 | [ClearContent](./Methods/ClearContent.md) | boolean | 清除当前文本块中的内容。 |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | 创建当前文本块的副本。 |
@@ -26,15 +26,18 @@ ApiRun 是 [ApiTextPr](../ApiTextPr/ApiTextPr.md) 的子类。
 | [GetFontSize](./Methods/GetFontSize.md) | [hps](../Enumeration/hps.md) \| null \| undefined | 从当前文本属性获取字体大小。 |
 | [GetHighlight](./Methods/GetHighlight.md) | string \| null \| undefined | 从当前文本属性获取高亮属性。 |
 | [GetItalic](./Methods/GetItalic.md) | boolean \| null \| undefined | 从当前文本属性获取斜体属性。 |
+| [GetLanguage](./Methods/GetLanguage.md) | string \| null \| undefined | 从当前文本属性获取语言。 |
 | [GetOutLine](./Methods/GetOutLine.md) | [ApiStroke](../ApiStroke/ApiStroke.md) | 从当前文本属性获取文本轮廓。 |
 | [GetSmallCaps](./Methods/GetSmallCaps.md) | boolean \| null \| undefined | 返回具有当前文本属性的文本是否显示为比实际字体大小小两磅的大写字母。 |
 | [GetSpacing](./Methods/GetSpacing.md) | [twips](../Enumeration/twips.md) \| null \| undefined | 从当前文本属性获取文本间距，以磅的二十分之一为单位。 |
 | [GetStrikeout](./Methods/GetStrikeout.md) | boolean \| null \| undefined | 从当前文本属性获取删除线属性。 |
+| [GetText](./Methods/GetText.md) | string | 从文本块返回文本。 |
 | [GetTextFill](./Methods/GetTextFill.md) | [ApiFill](../ApiFill/ApiFill.md) | 从当前文本属性获取文本填充。 |
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 返回当前文本块的文本属性。 |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | 返回表示当前文本块中所含部分文本的 ApiTextRange 对象。调用此方法前，文本块必须已附加到文档中。 |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | 从当前文本属性获取下划线属性。 |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | 从当前文本块中移除所有元素。 |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | 将文本块中嵌入 PDF 的字体替换为识别页面时为其选择的字体，与编辑文本时的效果相同（参见 ApiDrawing.ResetEmbeddedFonts）。 |
 | [SetBold](./Methods/SetBold.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 为文本字符设置粗体属性。 |
 | [SetCaps](./Methods/SetCaps.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 指定文本块中的任何小写字符仅格式化显示为其对应的大写字母。 |
 | [SetColor](./Methods/SetColor.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | 设置当前文本块的文本颜色。 |

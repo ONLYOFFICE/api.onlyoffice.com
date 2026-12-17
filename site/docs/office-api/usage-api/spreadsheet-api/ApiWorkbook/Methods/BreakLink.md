@@ -1,11 +1,11 @@
 # BreakLink
 
-Breaks the link to the specified workbook: the formulas that refer to it are replaced with their current values, and the link is removed from the workbook.
+Breaks the link to the specified workbook: the formulas that refer to it, also through defined names, are replaced with their current values, the defined names that refer to it become #REF!, and the link is removed from the workbook.
 
 ## Syntax
 
 ```javascript
-expression.BreakLink(sName);
+expression.BreakLink(name);
 ```
 
 `expression` - A variable that represents an [ApiWorkbook](../ApiWorkbook.md) class.
@@ -14,7 +14,7 @@ expression.BreakLink(sName);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sName | Required | string |  | The path of the linked workbook as returned by the [ApiWorkbook#GetLinkSources](../../ApiWorkbook/Methods/GetLinkSources.md) method. |
+| name | Required | string |  | The path of the linked workbook as returned by the [ApiWorkbook#GetLinkSources](../../ApiWorkbook/Methods/GetLinkSources.md) method, or its file name. |
 
 ## Returns
 

@@ -1,11 +1,11 @@
 # BreakLink
 
-断开与指定工作簿的链接：引用该工作簿的公式将替换为其当前值，并从工作簿中移除该链接。
+断开与指定工作簿的链接：引用该工作簿的公式（包括通过定义名称引用的公式）将替换为其当前值，引用该工作簿的定义名称将变为 #REF!，并从工作簿中移除该链接。
 
 ## 语法
 
 ```javascript
-expression.BreakLink(sName);
+expression.BreakLink(name);
 ```
 
 `expression` - 表示 [ApiWorkbook](../ApiWorkbook.md) 类的变量。
@@ -14,7 +14,7 @@ expression.BreakLink(sName);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sName | 必需 | string |  | [ApiWorkbook#GetLinkSources](../../ApiWorkbook/Methods/GetLinkSources.md) 方法返回的已链接工作簿的路径。 |
+| name | 必需 | string |  | 由 [ApiWorkbook#GetLinkSources](../../ApiWorkbook/Methods/GetLinkSources.md) 方法返回的链接工作簿路径，或其文件名。 |
 
 ## 返回值
 

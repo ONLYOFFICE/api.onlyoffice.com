@@ -1,10 +1,12 @@
 # InsertContent
 
 将元素数组插入到文档的当前位置。数组可以包含多种元素类型的组合：
-- \{@link DocumentElement\} 元素按原样插入。
-- \{@link ParagraphContent\} 元素会自动分组到段落中：连续的段落级元素   共用一个新段落。
-- 纯字符串和数字会包装到新的文本块中并添加到当前段落（分组规则与 \{@link ParagraphContent\} 相同）。
-- \{@link ApiDrawing\} 元素会包装到新的文本块中并添加到当前段落。已在文档中使用的元素将被跳过。
+- [DocumentElement](../../Enumeration/DocumentElement.md) 元素按原样插入。
+- [ParagraphContent](../../Enumeration/ParagraphContent.md) 元素会自动分组到段落中：连续的段落级元素共用一个新段落。
+- 纯字符串和数字会包装到新的文本块中并添加到当前段落（分组规则与 [ParagraphContent](../../Enumeration/ParagraphContent.md) 相同）。
+- ApiDrawing 元素会包装到新的文本块中并添加到当前段落。
+
+已在文档中使用的元素将被跳过。
 
 ## 语法
 

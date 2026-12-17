@@ -15,7 +15,7 @@ expression.SetRowAxisLayout(type, compact);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | type | Required | [PivotLayoutType](../../Enumeration/PivotLayoutType.md) |  | The layout type of the pivot table report. |
-| compact | Required | boolean |  | Specifies whether the pivot table items will be displayed in the compact form. |
+| compact | Optional | boolean |  | Specifies whether the pivot table items will be displayed in the compact form. If omitted, the current compact setting is kept. |
 
 ## Returns
 

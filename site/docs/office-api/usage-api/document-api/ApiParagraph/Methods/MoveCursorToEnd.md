@@ -1,10 +1,6 @@
 # MoveCursorToEnd
 
-Moves the cursor to the end of the paragraph.
-
-:::note
-This functionality is available in paid ONLYOFFICE Docs editions.
-:::
+Moves the cursor to the end of the current paragraph.
 
 ## Syntax
 

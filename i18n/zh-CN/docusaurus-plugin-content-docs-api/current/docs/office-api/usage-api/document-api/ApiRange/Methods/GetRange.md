@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.GetRange(Start, End);
+expression.GetRange(nStart, nEnd);
 ```
 
 `expression` - 表示 [ApiRange](../ApiRange.md) 类的变量。
@@ -14,8 +14,8 @@ expression.GetRange(Start, End);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Start | 可选 | Number | 0 | 当前范围中的起始位置索引。 |
-| End | 可选 | Number | -1 | 当前范围中的结束位置索引（如果 \<= 0，则范围取到末尾）。 |
+| nStart | 可选 | Number | 0 | 当前范围中的起始位置索引。 |
+| nEnd | 可选 | Number | -1 | 当前范围中的结束位置索引（如果 \<= 0，则范围取到末尾）。 |
 
 ## 返回值
 

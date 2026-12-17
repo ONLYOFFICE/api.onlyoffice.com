@@ -22,8 +22,8 @@ expression.CreateWordArt(oTextPr, sText, sTransform, oFill, oStroke, nRotAngle, 
 | nRotAngle | Optional | number | 0 | Rotation angle. |
 | nWidth | Optional | [EMU](../../Enumeration/EMU.md) | 1828800 | The Text Art width measured in English measure units. |
 | nHeight | Optional | [EMU](../../Enumeration/EMU.md) | 1828800 | The Text Art heigth measured in English measure units. |
-| nIndLeft | Optional | [EMU](../../Enumeration/EMU.md) | ApiPresentation.GetWidth() / 2 | The Text Art left side indentation value measured in English measure units. |
-| nIndTop | Optional | [EMU](../../Enumeration/EMU.md) | ApiPresentation.GetHeight() / 2 | The Text Art top side indentation value measured in English measure units. |
+| nIndLeft | Optional | [EMU](../../Enumeration/EMU.md) | (ApiPresentation.GetWidth() - nWidth) / 2 | The Text Art left side indentation value measured in English measure units. |
+| nIndTop | Optional | [EMU](../../Enumeration/EMU.md) | (ApiPresentation.GetHeight() - nHeight) / 2 | The Text Art top side indentation value measured in English measure units. |
 
 ## Returns
 

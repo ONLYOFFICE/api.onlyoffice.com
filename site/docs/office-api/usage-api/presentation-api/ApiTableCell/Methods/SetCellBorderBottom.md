@@ -5,7 +5,7 @@ Sets the border which shall be displayed at the bottom of the current table cell
 ## Syntax
 
 ```javascript
-expression.SetCellBorderBottom(sType, fSize, oApiFill);
+expression.SetCellBorderBottom(type, size, fill);
 ```
 
 `expression` - A variable that represents an [ApiTableCell](../ApiTableCell.md) class.
@@ -14,9 +14,9 @@ expression.SetCellBorderBottom(sType, fSize, oApiFill);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sType | Required | [BorderType](../../Enumeration/BorderType.md) |  | The cell bottom border style. |
-| fSize | Required | [mm](../../Enumeration/mm.md) |  | The width of the current border. |
-| oApiFill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the current border. |
+| type | Required | [BorderType](../../Enumeration/BorderType.md) |  | The cell bottom border style. |
+| size | Required | [mm](../../Enumeration/mm.md) |  | The width of the current border. |
+| fill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the current border. |
 
 ## Returns
 

@@ -16,4 +16,4 @@ This method doesn't have any parameters.
 
 ## Returns
 
-Base64
+[Base64](../../Enumeration/Base64.md)

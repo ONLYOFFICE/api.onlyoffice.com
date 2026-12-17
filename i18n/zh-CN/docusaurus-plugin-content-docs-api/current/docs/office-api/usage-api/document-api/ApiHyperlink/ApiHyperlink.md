@@ -17,6 +17,8 @@
 | [GetPosInParent](./Methods/GetPosInParent.md) | Number | 返回当前超链接在其父元素中的位置（索引）。 |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示指定超链接中所包含文档部分的 Range 对象。 |
 | [GetScreenTipText](./Methods/GetScreenTipText.md) | string | 返回超链接的屏幕提示文本。 |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到当前超链接的末尾。 |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | 将光标移动到当前超链接的开头。 |
 | [SetDefaultStyle](./Methods/SetDefaultStyle.md) | boolean | 设置默认超链接样式。 |
 | [SetDisplayedText](./Methods/SetDisplayedText.md) | boolean | 设置超链接显示文本。 |
 | [SetLink](./Methods/SetLink.md) | boolean | 设置超链接地址。 |

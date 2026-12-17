@@ -1,6 +1,6 @@
 # GetRegularExp
 
-获取文本控件的正则验证表达式。
+获取字段的正则表达式验证字符串。
 
 ## 语法
 
@@ -16,7 +16,7 @@ expression.GetRegularExp();
 
 ## 返回值
 
-boolean
+string \| null \| undefined
 
 ## 示例
 

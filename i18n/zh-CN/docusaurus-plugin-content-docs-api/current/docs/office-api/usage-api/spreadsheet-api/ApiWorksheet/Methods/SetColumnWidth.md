@@ -7,7 +7,7 @@
 ## 语法
 
 ```javascript
-expression.SetColumnWidth(nColumn, nWidth, bWithotPaddings);
+expression.SetColumnWidth(column, nWidth, bWithotPaddings);
 ```
 
 `expression` - 表示 [ApiWorksheet](../ApiWorksheet.md) 类的变量。
@@ -16,7 +16,7 @@ expression.SetColumnWidth(nColumn, nWidth, bWithotPaddings);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nColumn | 必需 | number |  | 要设置宽度的列号。 |
+| column | 必需 | number \| string |  | 要设置宽度的列号，或列字母，例如 "B" 或 "B:D"。 |
 | nWidth | 必需 | number |  | 列宽除以 7 像素。 |
 | bWithotPaddings | 可选 | boolean | false | 指定是否不使用标准填充来设置 nWidth。 |
 

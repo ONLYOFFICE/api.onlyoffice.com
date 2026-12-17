@@ -3,7 +3,7 @@
 向集合添加排序字段。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 ## 语法
@@ -22,7 +22,7 @@ expression.Add(Key, SortOn, Order, CustomOrder, DataOption);
 | SortOn | 可选 | [XlSortOn](../../Enumeration/XlSortOn.md) | "xlSortOnValues" | 用作排序条件的值。 |
 | Order | 可选 | [SortOrder](../../Enumeration/SortOrder.md) | "xlAscending" | 排序顺序。 |
 | CustomOrder | 可选 | number \| string | 0 | 保留。引擎尚不支持自定义顺序排序。 |
-| DataOption | 可选 | [XlSortDataOption](../../Enumeration/XlSortDataOption.md) | "xlSortNormal" | 数据排序选项。 |
+| DataOption | 可选 | [XlSortDataOption](../../Enumeration/XlSortDataOption.md) | "xlSortNormal" | 保留。数据排序选项已存储，但排序时尚未应用。 |
 
 ## 返回值
 

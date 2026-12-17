@@ -15,7 +15,7 @@ expression.Add(name, props);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | name | Required | string |  | The name of role being added. |
-| props | Required | [RoleProperties](../../Enumeration/RoleProperties.md) |  | The role properties. |
+| props | Optional | [RoleProperties](../../Enumeration/RoleProperties.md) |  | The role properties. |
 
 ## Returns
 

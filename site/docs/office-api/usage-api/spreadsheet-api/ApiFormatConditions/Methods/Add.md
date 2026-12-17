@@ -15,7 +15,7 @@ expression.Add(Type, Operator, Formula1, Formula2);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Type | Required | [XlFormatConditionType](../../Enumeration/XlFormatConditionType.md) |  | The format condition type. |
-| Operator | Optional | [XlFormatConditionOperator](../../Enumeration/XlFormatConditionOperator.md) |  | The format condition operator. |
+| Operator | Optional | [XlFormatConditionOperator](../../Enumeration/XlFormatConditionOperator.md) \| [XlTimePeriods](../../Enumeration/XlTimePeriods.md) |  | The format condition operator; for the "xlTimePeriod" type, the time period. |
 | Formula1 | Optional | string \| number \| [ApiRange](../../ApiRange/ApiRange.md) |  | The first formula. |
 | Formula2 | Optional | string \| number \| [ApiRange](../../ApiRange/ApiRange.md) |  | The second formula. |
 

@@ -1,10 +1,6 @@
 # MoveCursorToStart
 
-将光标移动到段落开头。
-
-:::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
-:::
+将光标移动到当前段落的开头。
 
 ## 语法
 

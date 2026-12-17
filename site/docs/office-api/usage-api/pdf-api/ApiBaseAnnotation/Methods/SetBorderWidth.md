@@ -2,6 +2,10 @@
 
 Sets annotation border width.
 
+:::note
+Not for stamps, they have no border width.
+:::
+
 ## Syntax
 
 ```javascript
@@ -14,7 +18,7 @@ expression.SetBorderWidth(width);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| width | Required | [pt](../../Enumeration/pt.md) |  | The border width in points. |
+| width | Required | [pt](../../Enumeration/pt.md) |  | The border width in points. Must be greater than or equal to 0. |
 
 ## Returns
 

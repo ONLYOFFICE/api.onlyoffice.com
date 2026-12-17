@@ -2,6 +2,10 @@
 
 设置新的字段部分名称。
 
+:::note
+name 参数不得包含点。
+:::
+
 继承自 [ApiBaseField.SetPartialName](../../ApiBaseField/Methods/SetPartialName.md)。
 
 ## 语法

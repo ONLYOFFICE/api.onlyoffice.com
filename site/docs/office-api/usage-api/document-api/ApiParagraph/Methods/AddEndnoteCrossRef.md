@@ -9,7 +9,7 @@ This paragraph must be in the document.
 ## Syntax
 
 ```javascript
-expression.AddEndnoteCrossRef(sRefType, oParaTo, bLink, bAboveBelow);
+expression.AddEndnoteCrossRef(sRefTo, oParaTo, bLink, bAboveBelow);
 ```
 
 `expression` - A variable that represents an [ApiParagraph](../ApiParagraph.md) class.
@@ -18,10 +18,10 @@ expression.AddEndnoteCrossRef(sRefType, oParaTo, bLink, bAboveBelow);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sRefType | Required | [endnoteRefTo](../../Enumeration/endnoteRefTo.md) |  | The text or numeric value of an endnote reference you want to insert. |
+| sRefTo | Required | [endnoteRefTo](../../Enumeration/endnoteRefTo.md) |  | The text or numeric value of an endnote reference you want to insert. |
 | oParaTo | Required | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | The first paragraph from an endnote to be referred to (must be in the document). |
 | bLink | Optional | boolean | true | Specifies if the reference will be inserted as a hyperlink. |
-| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (don't used with the "aboveBelow" sRefType). |
+| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (don't used with the "aboveBelow" sRefTo). |
 
 ## Returns
 

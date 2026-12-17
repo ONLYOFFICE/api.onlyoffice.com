@@ -26,6 +26,7 @@
 | [GetAllSlides](./Methods/GetAllSlides.md) | [ApiSlide](../ApiSlide/ApiSlide.md)[] | 返回当前演示文稿中所有幻灯片的数组。 |
 | [GetAllTables](./Methods/GetAllTables.md) | [ApiTable](../ApiTable/ApiTable.md)[] | 返回包含演示文稿幻灯片中所有表格的数组，不包括幻灯片版式和幻灯片母版中的表格。 |
 | [GetClassType](./Methods/GetClassType.md) | "presentation" | 返回 ApiPresentation 类的类型。 |
+| [GetCommentById](./Methods/GetCommentById.md) | [ApiComment](../ApiComment/ApiComment.md) \| null \| undefined | 通过 ID 从当前演示文稿返回批注。 |
 | [GetCore](./Methods/GetCore.md) | [ApiCore](../ApiCore/ApiCore.md) | 返回当前演示文稿的核心属性接口。 |
 | [GetCurSlideIndex](./Methods/GetCurSlideIndex.md) | number | 返回当前幻灯片的索引。 |
 | [GetCurrentSentence](./Methods/GetCurrentSentence.md) | string | 返回光标处的当前句子或当前句子的一部分。 |

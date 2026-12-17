@@ -38,7 +38,7 @@
 | Italic | boolean | 设置当前单元格或单元格范围中文本字符的斜体属性。 |
 | MergeArea | [ApiRange](../ApiRange/ApiRange.md) | 从合并区域返回单元格或单元格范围。 |
 | NumberFormat | string | 设置表示对象格式代码的值。 |
-| Orientation | [Angle](../Enumeration/Angle.md) | 返回当前单元格范围的角度。 |
+| Orientation | [Angle](../Enumeration/Angle.md) \| number | 返回或设置当前单元格范围的角度。返回 -90 到 90 之间的数字，竖排文本返回 255；设置时使用 Angle 值。 |
 | PivotTable | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md) \| null | 返回表示包含指定范围左上角的数据透视表报告的 ApiPivotTable 对象。 |
 | ReadingOrder | 'context' \| 'ltr' \| 'rtl' | 设置当前单元格范围中文本的方向（阅读顺序）。 |
 | Row | number | 返回所选单元格的行号。 |
@@ -79,7 +79,7 @@
 | [FindNext](./Methods/FindNext.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 继续使用 [ApiRange#Find](../ApiRange/Methods/Find.md) 方法开始的搜索。查找匹配相同条件的下一个单元格并返回表示该单元格的 ApiRange 对象。 |
 | [FindPrevious](./Methods/FindPrevious.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 继续使用 [ApiRange#Find](../ApiRange/Methods/Find.md) 方法开始的搜索。查找匹配相同条件的上一个单元格并返回表示该单元格的 ApiRange 对象。 |
 | [ForEach](./Methods/ForEach.md) | boolean | 为每个单元格执行一次提供的函数。 |
-| [GetAddress](./Methods/GetAddress.md) | string \| null | 返回范围地址。 |
+| [GetAddress](./Methods/GetAddress.md) | string | 返回范围地址。 |
 | [GetAreas](./Methods/GetAreas.md) | [ApiAreas](../ApiAreas/ApiAreas.md) | 返回范围的集合。 |
 | [GetCells](./Methods/GetCells.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示指定范围中所有单元格或指定单元格的 Range 对象。 |
 | [GetCellsCount](./Methods/GetCellsCount.md) | number | 返回当前范围中的单元格数量。 |
@@ -100,9 +100,9 @@
 | [GetFormula](./Methods/GetFormula.md) | string \| string[][] | 返回指定范围的公式。 |
 | [GetFormulaArray](./Methods/GetFormulaArray.md) | string \| null | 返回当前范围的数组公式。 |
 | [GetHidden](./Methods/GetHidden.md) | boolean | 返回值隐藏属性。 |
-| [GetHyperlinks](./Methods/GetHyperlinks.md) | ApiHyperlinks | 返回范围中所有超链接的集合。 |
+| [GetHyperlinks](./Methods/GetHyperlinks.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md)[] | 返回范围中所有超链接的数组。 |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string \| null | 返回表示当前范围的格式代码的值。 |
-| [GetOrientation](./Methods/GetOrientation.md) | [Angle](../Enumeration/Angle.md) | 返回当前范围的角度。 |
+| [GetOrientation](./Methods/GetOrientation.md) | number | 返回当前范围的角度。 |
 | [GetPivotTable](./Methods/GetPivotTable.md) | [ApiPivotTable](../ApiPivotTable/ApiPivotTable.md) \| null | 返回表示包含指定范围左上角的数据透视表报告的 ApiPivotTable 对象。 |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 返回表示单元格或单元格范围的 Range 对象。 |
 | [GetRow](./Methods/GetRow.md) | number | 返回所选单元格的行号。 |

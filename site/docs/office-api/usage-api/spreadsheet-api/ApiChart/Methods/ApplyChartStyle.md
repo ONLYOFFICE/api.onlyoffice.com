@@ -14,7 +14,7 @@ expression.ApplyChartStyle(nStyleId);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nStyleId | Required |  |  | One of the styles available in the editor. |
+| nStyleId | Required | number |  | One of the styles available in the editor. |
 
 ## Returns
 

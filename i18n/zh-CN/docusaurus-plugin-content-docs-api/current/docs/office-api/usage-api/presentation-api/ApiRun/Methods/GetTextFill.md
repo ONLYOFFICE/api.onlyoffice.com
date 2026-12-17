@@ -1,6 +1,6 @@
 # GetTextFill
 
-从当前文本属性获取文本填充。
+获取当前文本属性的文本填充。此方法与 [ApiTextPr#GetFill](../../ApiTextPr/Methods/GetFill.md) 相同。
 
 继承自 [ApiTextPr.GetTextFill](../../ApiTextPr/Methods/GetTextFill.md)。
 

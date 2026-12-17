@@ -6,6 +6,27 @@ sidebar_position: -1
 
 The list of changes for ONLYOFFICE Plugins and Macros API.
 
+## Version 10.0.5
+
+- Added the [AcceptReviewChange](../interacting-with-editors/document-api/Methods/AcceptReviewChange.md) method for Document API.
+- Added the `GetSelectionInfo` method for [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Methods/GetSelectionInfo.md) and [Presentation API](../interacting-with-editors/presentation-api/Methods/GetSelectionInfo.md).
+- Added the `GetToolbarDisableReasons` method for [Document API](../interacting-with-editors/document-api/Methods/GetToolbarDisableReasons.md), [Form API](../interacting-with-editors/form-api/Methods/GetToolbarDisableReasons.md), [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Methods/GetToolbarDisableReasons.md), [Presentation API](../interacting-with-editors/presentation-api/Methods/GetToolbarDisableReasons.md), and [PDF API](../interacting-with-editors/pdf-api/Methods/GetToolbarDisableReasons.md).
+- Added the [MoveToReviewChange](../interacting-with-editors/document-api/Methods/MoveToReviewChange.md) method for Document API.
+- Added the [RejectReviewChange](../interacting-with-editors/document-api/Methods/RejectReviewChange.md) method for Document API.
+- Added the [ResolveComments](../interacting-with-editors/document-api/Methods/ResolveComments.md) method for Document API.
+- Added the `onChangeToolbarDisableReasons` event for [Document API](../interacting-with-editors/document-api/Events/onChangeToolbarDisableReasons.md), [Form API](../interacting-with-editors/form-api/Events/onChangeToolbarDisableReasons.md), [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Events/onChangeToolbarDisableReasons.md), [Presentation API](../interacting-with-editors/presentation-api/Events/onChangeToolbarDisableReasons.md), and [PDF API](../interacting-with-editors/pdf-api/Events/onChangeToolbarDisableReasons.md).
+- Added the [onReviewOutlineUpdate](../interacting-with-editors/document-api/Events/onReviewOutlineUpdate.md) event for Document API.
+- Added the `editorType` type to the simple type definitions for [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/editorType.md) and [Presentation API](../interacting-with-editors/presentation-api/Enumeration/editorType.md).
+- Added the [Event_ReviewOutlineItem](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineItem.md) type to the simple type definitions for Document API.
+- Added the [Event_ReviewOutlineItemType](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineItemType.md) type to the simple type definitions for Document API.
+- Added the [Event_ReviewOutlineUpdate](../interacting-with-editors/document-api/Enumeration/Event_ReviewOutlineUpdate.md) type to the simple type definitions for Document API.
+- Added the `SelectionDrawingInfo` type to the simple type definitions for [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/SelectionDrawingInfo.md) and [Presentation API](../interacting-with-editors/presentation-api/Enumeration/SelectionDrawingInfo.md).
+- Added the `SelectionInfo` type to the simple type definitions for [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/SelectionInfo.md) and [Presentation API](../interacting-with-editors/presentation-api/Enumeration/SelectionInfo.md).
+- Added the [SelectionTableCells](../interacting-with-editors/presentation-api/Enumeration/SelectionTableCells.md) type to the simple type definitions for Presentation API.
+- Added the `isSelect` parameter to the [MoveToComment](../interacting-with-editors/document-api/Methods/MoveToComment.md) method, which selects the commented text instead of only moving the cursor to its start.
+- Changed the [SearchAndReplace](../interacting-with-editors/document-api/Methods/SearchAndReplace.md) method for Document API to return the number of replacements.
+- Added the `draw-on` field to the `watermark_on_draw` type for [Document API](../interacting-with-editors/document-api/Enumeration/watermark_on_draw.md), [Form API](../interacting-with-editors/form-api/Enumeration/watermark_on_draw.md), [Spreadsheet API](../interacting-with-editors/spreadsheet-api/Enumeration/watermark_on_draw.md), [Presentation API](../interacting-with-editors/presentation-api/Enumeration/watermark_on_draw.md), and [PDF API](../interacting-with-editors/pdf-api/Enumeration/watermark_on_draw.md), and described the default values of its fields.
+
 ## Version 10.0
 
 - Added the global [Editor](../interacting-with-editors/overview/how-to-call-methods.md#editor-object) object to the plugins API. Editor methods are now called as functions that return a Promise, for example, `await Editor.GetSelectedText()`, instead of through `window.Asc.plugin.executeMethod`. A callback passed as the last argument is still supported.

@@ -1,6 +1,6 @@
 # GetRect
 
-Sets field rect.
+Gets widget rect.
 
 Inherited from [ApiBaseWidget.GetRect](../../ApiBaseWidget/Methods/GetRect.md).
 

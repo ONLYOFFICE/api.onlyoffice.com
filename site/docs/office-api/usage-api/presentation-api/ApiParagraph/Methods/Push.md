@@ -14,7 +14,7 @@ expression.Push(oElement);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| oElement | Required | [ParagraphContent](../../Enumeration/ParagraphContent.md) |  | The document element which will be added at the current position. Returns false if the oElement type is not supported by a paragraph. |
+| oElement | Required | [ParagraphContent](../../Enumeration/ParagraphContent.md) \| string |  | The document element which will be added at the current position. A string is added as a new run with the text properties of the last run with text. |
 
 ## Returns
 

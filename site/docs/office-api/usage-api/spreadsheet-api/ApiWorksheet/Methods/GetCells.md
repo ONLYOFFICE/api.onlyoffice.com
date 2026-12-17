@@ -14,8 +14,8 @@ expression.GetCells(row, col);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| row | Required | number |  | The row number or the cell number (if only row is defined). |
-| col | Required | number |  | The column number. |
+| row | Optional | number |  | The row number or the cell number (if only row is defined). |
+| col | Optional | number |  | The column number. |
 
 ## Returns
 

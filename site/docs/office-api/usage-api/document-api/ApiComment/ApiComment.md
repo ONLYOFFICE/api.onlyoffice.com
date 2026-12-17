@@ -19,8 +19,10 @@ The following table lists the available methods.
 | [GetText](./Methods/GetText.md) | string | Returns the comment text. |
 | [GetTime](./Methods/GetTime.md) | Number | Returns the timestamp of the comment creation in the current time zone format. |
 | [GetTimeUTC](./Methods/GetTimeUTC.md) | Number | Returns the timestamp of the comment creation in UTC format. |
-| [GetUserId](./Methods/GetUserId.md) | string | Returns the user ID of the comment author. |
+| [GetUserId](./Methods/GetUserId.md) | string \| null | Returns the user ID of the comment author. |
 | [IsSolved](./Methods/IsSolved.md) | boolean | Checks if a comment is solved or not. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the text the current comment is attached to. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the text the current comment is attached to. |
 | [RemoveReplies](./Methods/RemoveReplies.md) | [ApiComment](../ApiComment/ApiComment.md) \| null \| undefined | Removes the specified comment replies. |
 | [SetAuthorName](./Methods/SetAuthorName.md) | [ApiComment](../ApiComment/ApiComment.md) | Sets the comment author's name. |
 | [SetSolved](./Methods/SetSolved.md) | [ApiComment](../ApiComment/ApiComment.md) | Marks a comment as solved. |

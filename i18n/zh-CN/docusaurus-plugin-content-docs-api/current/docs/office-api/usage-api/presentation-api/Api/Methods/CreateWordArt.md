@@ -22,8 +22,8 @@ expression.CreateWordArt(oTextPr, sText, sTransform, oFill, oStroke, nRotAngle, 
 | nRotAngle | 可选 | number | 0 | 旋转角度。 |
 | nWidth | 可选 | [EMU](../../Enumeration/EMU.md) | 1828800 | 以英制度量单位度量的艺术字宽度。 |
 | nHeight | 可选 | [EMU](../../Enumeration/EMU.md) | 1828800 | 以英制度量单位度量的艺术字高度。 |
-| nIndLeft | 可选 | [EMU](../../Enumeration/EMU.md) | ApiPresentation.GetWidth() / 2 | 以英制单位测量的艺术字左侧缩进值。 |
-| nIndTop | 可选 | [EMU](../../Enumeration/EMU.md) | ApiPresentation.GetHeight() / 2 | 以英制单位测量的艺术字顶部缩进值。 |
+| nIndLeft | 可选 | [EMU](../../Enumeration/EMU.md) | (ApiPresentation.GetWidth() - nWidth) / 2 | 以英制单位测量的艺术字左侧缩进值。 |
+| nIndTop | 可选 | [EMU](../../Enumeration/EMU.md) | (ApiPresentation.GetHeight() - nHeight) / 2 | 以英制单位测量的艺术字顶部缩进值。 |
 
 ## 返回值
 

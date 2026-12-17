@@ -3,7 +3,7 @@
 返回用于遍历当前图形对象文本（包括组合中嵌套的图形对象）的访问器对象。
 
 :::note
-此功能仅在 ONLYOFFICE Docs 付费版本中可用。
+此功能仅在 ONLYOFFICE 文档付费版本中可用。
 :::
 
 继承自 [ApiDrawing.GetVisitor](../../ApiDrawing/Methods/GetVisitor.md)。

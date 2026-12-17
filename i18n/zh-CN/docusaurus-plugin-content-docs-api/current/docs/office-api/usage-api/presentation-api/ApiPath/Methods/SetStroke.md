@@ -22,7 +22,7 @@ expression.SetStroke(bStroke);
 
 ## 示例
 
-在演示文稿中为自定义形状的路径应用轮廓。
+在演示文稿中移除自定义形状路径的轮廓。
 
 ```javascript editor-pptx
 // What options are available for the outline of a shape in a presentation?
@@ -35,7 +35,7 @@ let customGeometry = Api.CreateCustomGeometry();
 let path = customGeometry.AddPath();
 path.SetWidth(100 * 36000);
 path.SetHeight(100 * 36000);
-path.SetStroke(true);
+path.SetStroke(false);
 path.SetFill("norm");
 path.MoveTo(50 * 36000, 0);
 path.LineTo(70 * 36000, 45 * 36000);

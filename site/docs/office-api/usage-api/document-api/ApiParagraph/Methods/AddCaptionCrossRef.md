@@ -9,7 +9,7 @@ This paragraph must be in the document.
 ## Syntax
 
 ```javascript
-expression.AddCaptionCrossRef(sCaption, sRefType, oParaTo, bLink, bAboveBelow);
+expression.AddCaptionCrossRef(sCaption, sRefTo, oParaTo, bLink, bAboveBelow);
 ```
 
 `expression` - A variable that represents an [ApiParagraph](../ApiParagraph.md) class.
@@ -19,10 +19,10 @@ expression.AddCaptionCrossRef(sCaption, sRefType, oParaTo, bLink, bAboveBelow);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sCaption | Required | [CaptionLabel](../../Enumeration/CaptionLabel.md) \| string |  | The caption label ("Equation", "Figure", "Table", or another caption label). |
-| sRefType | Required | [captionRefTo](../../Enumeration/captionRefTo.md) |  | The text or numeric value of a caption reference you want to insert. |
+| sRefTo | Required | [captionRefTo](../../Enumeration/captionRefTo.md) |  | The text or numeric value of a caption reference you want to insert. |
 | oParaTo | Required | [ApiParagraph](../../ApiParagraph/ApiParagraph.md) |  | The caption paragraph to be referred to (must be in the document). |
 | bLink | Optional | boolean | true | Specifies if the reference will be inserted as a hyperlink. |
-| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (used only with the "pageNum" sRefType). |
+| bAboveBelow | Optional | boolean | false | Specifies if the above/below words indicating the position of the reference should be included (used only with the "pageNum" sRefTo). |
 
 ## Returns
 

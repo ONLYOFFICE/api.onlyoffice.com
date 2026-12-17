@@ -5,7 +5,7 @@
 ## 语法
 
 ```javascript
-expression.GetRange(start, rangeEnd);
+expression.GetRange(start, end);
 ```
 
 `expression` - 表示 [ApiTextRange](../ApiTextRange.md) 类的变量。
@@ -15,7 +15,7 @@ expression.GetRange(start, rangeEnd);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | start | 可选 | number | 0 | 相对于此范围开头的起始偏移量（从 0 开始）。 |
-| rangeEnd | 可选 | number | -1 | 相对于此范围开头的结束偏移量。-1 表示此范围的末尾。 |
+| end | 可选 | number | -1 | 相对于此范围开头的结束偏移量。-1 表示此范围的末尾。 |
 
 ## 返回值
 

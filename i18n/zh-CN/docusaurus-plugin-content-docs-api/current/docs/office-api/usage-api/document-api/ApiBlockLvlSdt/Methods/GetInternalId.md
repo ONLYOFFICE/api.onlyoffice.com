@@ -1,6 +1,6 @@
 # GetInternalId
 
-返回当前内容控件的内部 ID。
+返回当前内容控件的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。要获取保存到文件中的 ID，请使用 [ApiBlockLvlSdt#GetId](../../ApiBlockLvlSdt/Methods/GetId.md) 方法。
 
 ## 语法
 

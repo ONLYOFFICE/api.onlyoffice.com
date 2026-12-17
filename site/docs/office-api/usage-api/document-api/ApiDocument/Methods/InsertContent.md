@@ -1,10 +1,12 @@
 # InsertContent
 
 Inserts an array of elements into the current position of the document. The array may contain a mix of element types:
-- \{@link DocumentElement\} elements are inserted as-is.
-- \{@link ParagraphContent\} elements are automatically grouped into paragraphs: consecutive paragraph-level elements   share one new paragraph.
-- Plain strings and numbers are wrapped in a new run and added to the current paragraph (same grouping rules as \{@link ParagraphContent\}).
-- \{@link ApiDrawing\} elements are wrapped in a new run and added to the current paragraph. Elements that are already in use in a document are skipped.
+- [DocumentElement](../../Enumeration/DocumentElement.md) elements are inserted as-is.
+- [ParagraphContent](../../Enumeration/ParagraphContent.md) elements are automatically grouped into paragraphs: consecutive paragraph-level elements share one new paragraph.
+- Plain strings and numbers are wrapped in a new run and added to the current paragraph (same grouping rules as [ParagraphContent](../../Enumeration/ParagraphContent.md)).
+- ApiDrawing elements are wrapped in a new run and added to the current paragraph.
+
+Elements that are already in use in a document are skipped.
 
 ## Syntax
 

@@ -16,7 +16,7 @@
 | [GetClassType](./Methods/GetClassType.md) | "tableCell" | 返回 ApiTableCell 类的类型。 |
 | [GetContent](./Methods/GetContent.md) | [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) | 返回当前单元格的内容。 |
 | [GetIndex](./Methods/GetIndex.md) | Number | 返回当前单元格的索引。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格单元格的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格单元格的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
 | [GetNext](./Methods/GetNext.md) | [ApiTableCell](../ApiTableCell/ApiTableCell.md) \| null | 返回下一个单元格（如果存在）。 |
 | [GetParentRow](./Methods/GetParentRow.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | 返回当前单元格的父行。 |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | 返回当前单元格的父表格。 |

@@ -1,6 +1,6 @@
 # GetRect
 
-Sets field rect.
+Gets widget rect.
 
 ## Syntax
 

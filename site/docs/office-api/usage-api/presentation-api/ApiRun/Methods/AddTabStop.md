@@ -1,6 +1,6 @@
 # AddTabStop
 
-Adds a tab stop to the current run.
+Adds a tab character to the end of the current run. Use the AddText method with the "\t" character instead.
 
 ## Syntax
 

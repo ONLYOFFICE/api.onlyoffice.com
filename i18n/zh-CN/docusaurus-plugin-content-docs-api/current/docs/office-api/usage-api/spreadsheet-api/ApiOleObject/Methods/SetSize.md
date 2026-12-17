@@ -7,7 +7,7 @@
 ## 语法
 
 ```javascript
-expression.SetSize(nWidth, nHeight);
+expression.SetSize(width, height);
 ```
 
 `expression` - 表示 [ApiOleObject](../ApiOleObject.md) 类的变量。
@@ -16,8 +16,8 @@ expression.SetSize(nWidth, nHeight);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nWidth | 必需 | [EMU](../../Enumeration/EMU.md) |  | 对象宽度，以英制单位测量。 |
-| nHeight | 必需 | [EMU](../../Enumeration/EMU.md) |  | 对象高度，以英制单位测量。 |
+| width | 必需 | [EMU](../../Enumeration/EMU.md) |  | 对象宽度，以英制单位测量。 |
+| height | 必需 | [EMU](../../Enumeration/EMU.md) |  | 对象高度，以英制单位测量。 |
 
 ## 返回值
 

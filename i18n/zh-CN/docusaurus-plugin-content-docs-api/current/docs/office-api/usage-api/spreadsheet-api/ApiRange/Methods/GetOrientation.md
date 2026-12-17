@@ -16,7 +16,7 @@ expression.GetOrientation();
 
 ## 返回值
 
-[Angle](../../Enumeration/Angle.md)
+number
 
 ## 示例
 

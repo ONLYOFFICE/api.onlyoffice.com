@@ -28,8 +28,8 @@ The following table lists the available methods.
 | [GetDataBinding](./Methods/GetDataBinding.md) | [XmlMapping](../Enumeration/XmlMapping.md) \| null \| undefined | Retrieves the data binding of the content control. |
 | [GetDataForXmlMapping](./Methods/GetDataForXmlMapping.md) | string | Returns the content control data for the XML mapping. |
 | [GetDropdownList](./Methods/GetDropdownList.md) | [ApiContentControlList](../ApiContentControlList/ApiContentControlList.md) | Returns a list of values of the combo box / drop-down list content control. |
-| [GetId](./Methods/GetId.md) | string | Returns a unique ID for the current content control. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal id of the current content control. |
+| [GetId](./Methods/GetId.md) | number | Returns a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiBlockLvlSdt#GetInternalId](../ApiBlockLvlSdt/Methods/GetInternalId.md) method. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current content control. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. To get the ID which is saved to the file, use the [ApiBlockLvlSdt#GetId](../ApiBlockLvlSdt/Methods/GetId.md) method. |
 | [GetLabel](./Methods/GetLabel.md) | number | Returns the label attribute for the current container. |
 | [GetLock](./Methods/GetLock.md) | [SdtLock](../Enumeration/SdtLock.md) | Returns the lock type of the current container. |
 | [GetParent](./Methods/GetParent.md) | [ApiDocument](../ApiDocument/ApiDocument.md) \| [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md) \| null | Returns the document content that contains the current content control. |
@@ -42,6 +42,8 @@ The following table lists the available methods.
 | [GetTag](./Methods/GetTag.md) | string | Returns the tag attribute for the current container. |
 | [IsPicture](./Methods/IsPicture.md) | boolean | Checks whether the content control is a picture control. |
 | [MoveCursorOutside](./Methods/MoveCursorOutside.md) | boolean | Places a cursor before/after the current content control. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current content control. The cursor is placed inside the content control. To place it before or after the content control, use the MoveCursorOutside method. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current content control. The cursor is placed inside the content control. To place it before or after the content control, use the MoveCursorOutside method. |
 | [Push](./Methods/Push.md) | boolean | Pushes a paragraph or a table or a block content control to actually add it to the current container. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Clears the contents from the current content control. |
 | [ReplaceByElement](./Methods/ReplaceByElement.md) | boolean | Replaces the current content control with a new element. |
@@ -53,7 +55,7 @@ The following table lists the available methods.
 | [SetBorderColor](./Methods/SetBorderColor.md) | boolean | Sets the border color to the current content control. |
 | [SetColor](./Methods/SetColor.md) | boolean | Sets the tag color of the content control. |
 | [SetDataBinding](./Methods/SetDataBinding.md) | boolean | Sets the data binding for the content control. |
-| [SetId](./Methods/SetId.md) | None | Specifies a unique ID for the current content control. |
+| [SetId](./Methods/SetId.md) | None | Specifies a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiBlockLvlSdt#GetInternalId](../ApiBlockLvlSdt/Methods/GetInternalId.md) method. |
 | [SetLabel](./Methods/SetLabel.md) | boolean | Sets the label attribute to the current container. |
 | [SetLock](./Methods/SetLock.md) | boolean | Sets the lock to the current block text content control: |
 | [SetPicture](./Methods/SetPicture.md) | boolean | Sets the content (image) for the picture content control. |

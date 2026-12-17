@@ -5,7 +5,7 @@ Moves a cursor to the specified comment.
 ## Syntax
 
 ```javascript
-expression.MoveToComment(sId);
+expression.MoveToComment(sId, isSelect);
 ```
 
 `expression` - A variable that represents an [Api](../document-api.md) class.
@@ -15,6 +15,7 @@ expression.MoveToComment(sId);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sId | Required | string |  | The comment ID. |
+| isSelect | Optional | boolean | false | Specifies whether to select the commented text (**true**) or only move a cursor to its start (**false**). |
 
 ## Returns
 

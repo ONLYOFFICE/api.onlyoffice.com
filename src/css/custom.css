@@ -491,6 +491,12 @@ video {
   background-color: var(--color-foreground-link) !important;
 }
 
+/* DocSearch puts it at 380, above the search modal that the adapter lowers to fixed + 1.
+   The extra `html` outranks DocSearch's own rule, which the bundle places after this one. */
+html .DocSearch-SidepanelButton.floating {
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+}
+
 .DocSearch-SidepanelButton.floating:focus,
 .DocSearch-SidepanelButton.floating:hover {
   background-color: #e55e31 !important;

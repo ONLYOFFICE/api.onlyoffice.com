@@ -18,7 +18,7 @@ expression.GetAllTablesOnPage(page);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| page | Required |  |  | Page number. If it is not specified, an empty array will be returned. |
+| page | Required | number |  | Page number. If it is not specified, an empty array will be returned. |
 
 ## Returns
 

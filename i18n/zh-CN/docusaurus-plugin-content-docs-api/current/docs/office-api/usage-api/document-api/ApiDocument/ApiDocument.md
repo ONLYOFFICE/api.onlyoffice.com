@@ -32,7 +32,7 @@ ApiDocument 是 [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md
 | [CreateParagraph](./Methods/CreateParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | 创建新的空段落。 |
 | [CreateSection](./Methods/CreateSection.md) | [ApiSection](../ApiSection/ApiSection.md) \| null | 创建在指定段落处结束的新文档节。 |
 | [CreateStyle](./Methods/CreateStyle.md) | [ApiStyle](../ApiStyle/ApiStyle.md) | 使用指定的类型和名称创建新样式。 |
-| [CreateTable](./Methods/CreateTable.md) | [ApiTable](../ApiTable/ApiTable.md) | 创建具有指定行数和列数的新表格。 |
+| [CreateTable](./Methods/CreateTable.md) | [ApiTable](../ApiTable/ApiTable.md) | 创建具有指定行数和列数的新表格。创建的表格为空，没有任何设置：没有样式、没有边框，也没有宽度。 |
 | [DeleteBookmark](./Methods/DeleteBookmark.md) | boolean | 从文档中移除书签（如果存在）。 |
 | [EnterText](./Methods/EnterText.md) | boolean | 在光标位置向文档添加文本。 |
 | [GetActiveTable](./Methods/GetActiveTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | 返回当前文档中的当前表格。 |
@@ -90,7 +90,7 @@ ApiDocument 是 [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md
 | [GetFormsByTag](./Methods/GetFormsByTag.md) | [ApiForm](../Enumeration/ApiForm.md)[] | 返回文档中具有指定标签名称的所有表单的列表。 |
 | [GetFormsData](./Methods/GetFormsData.md) | [FormData](../Enumeration/FormData.md)[] | 返回当前文档中所有表单的数据。 |
 | [GetFormsHighlight](./Methods/GetFormsHighlight.md) | [ApiColor](../ApiColor/ApiColor.md) \| null | 返回文档中表单的高亮颜色。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前文档内容的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前文档内容的内部 ID。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。 |
 | [GetPageCount](./Methods/GetPageCount.md) | number | 返回当前文档的页数。 |
 | [GetRange](./Methods/GetRange.md) | [ApiRange](../ApiRange/ApiRange.md) | 返回表示指定文档中包含的文档部分的 Range 对象。 |
 | [GetRangeBySelect](./Methods/GetRangeBySelect.md) | [ApiRange](../ApiRange/ApiRange.md) \| null | 通过当前选区返回范围对象。 |
@@ -108,7 +108,7 @@ ApiDocument 是 [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md
 | [GoToPage](./Methods/GoToPage.md) | boolean | 将光标移动到文档中指定页面的开头。 |
 | [GroupDrawings](./Methods/GroupDrawings.md) | [ApiGroup](../ApiGroup/ApiGroup.md) | 在当前文档中将绘图数组分组。 |
 | [InsertBlankPage](./Methods/InsertBlankPage.md) | boolean | 在当前位置插入空白页。 |
-| [InsertContent](./Methods/InsertContent.md) | boolean | 将元素数组插入到文档的当前位置。数组可以包含多种元素类型的组合：- \{@link DocumentElement\} 元素按原样插入。- \{@link ParagraphContent\} 元素会自动分组到段落中：连续的段落级元素   共用一个新段落。- 纯字符串和数字会包装到新的文本块中并添加到当前段落（分组规则与 \{@link ParagraphContent\} 相同）。- \{@link ApiDrawing\} 元素会包装到新的文本块中并添加到当前段落。已在文档中使用的元素将被跳过。 |
+| [InsertContent](./Methods/InsertContent.md) | boolean | 将元素数组插入到文档的当前位置。数组可以包含多种元素类型的组合：- [DocumentElement](../Enumeration/DocumentElement.md) 元素按原样插入。- [ParagraphContent](../Enumeration/ParagraphContent.md) 元素会自动分组到段落中：连续的段落级元素共用一个新段落。- 纯字符串和数字会包装到新的文本块中并添加到当前段落（分组规则与 [ParagraphContent](../Enumeration/ParagraphContent.md) 相同）。- ApiDrawing 元素会包装到新的文本块中并添加到当前段落。 |
 | [InsertParagraphBreak](./Methods/InsertParagraphBreak.md) | boolean | 在光标位置向文档添加段落。 |
 | [InsertWatermark](./Methods/InsertWatermark.md) | boolean | 在每个文档页面上插入水印。 |
 | [IsEndnote](./Methods/IsEndnote.md) | boolean | 检查当前文档内容是否为尾注。 |
@@ -118,6 +118,7 @@ ApiDocument 是 [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md
 | [MoveCursorDown](./Methods/MoveCursorDown.md) | boolean | 向下移动光标。 |
 | [MoveCursorLeft](./Methods/MoveCursorLeft.md) | boolean | 向左移动光标。 |
 | [MoveCursorRight](./Methods/MoveCursorRight.md) | boolean | 向右移动光标。 |
+| [MoveCursorToElement](./Methods/MoveCursorToElement.md) | boolean | 将光标移动到指定元素的开头或末尾。这与调用该元素的 MoveCursorToStart 或 MoveCursorToEnd 方法相同。 |
 | [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | 将光标移动到文档末尾。 |
 | [MoveCursorToFooter](./Methods/MoveCursorToFooter.md) | boolean | 将光标移动到指定页面的页脚中，并将文档切换到页脚编辑模式。光标位于页脚的开头。 |
 | [MoveCursorToHeader](./Methods/MoveCursorToHeader.md) | boolean | 将光标移动到指定页面的页眉中，并将文档切换到页眉编辑模式。光标位于页眉的开头。 |
@@ -139,11 +140,11 @@ ApiDocument 是 [ApiDocumentContent](../ApiDocumentContent/ApiDocumentContent.md
 | [ReplaceCurrentWord](./Methods/ReplaceCurrentWord.md) | boolean | 用指定的文本替换当前单词或当前单词的一部分。 |
 | [ReplaceDrawing](./Methods/ReplaceDrawing.md) | boolean | 用新绘图替换绘图。 |
 | [Search](./Methods/Search.md) | [ApiRange](../ApiRange/ApiRange.md)[] | 搜索文档对象的范围。 |
-| [SearchAndReplace](./Methods/SearchAndReplace.md) | boolean | 查找并替换文本。 |
+| [SearchAndReplace](./Methods/SearchAndReplace.md) | number | 查找并替换文本。 |
 | [SelectCurrentSentence](./Methods/SelectCurrentSentence.md) | boolean | 如果可能，选择当前句子。 |
 | [SelectCurrentWord](./Methods/SelectCurrentWord.md) | object | 如果可能，选择当前单词。 |
 | [SelectNoteReference](./Methods/SelectNoteReference.md) | boolean | 选择此脚注/尾注的引用。 |
-| [SetAssistantTrackRevisions](./Methods/SetAssistantTrackRevisions.md) | boolean | 在文档中启用或禁用 AI 辅助修订跟踪。 |
+| [SetAssistantTrackRevisions](./Methods/SetAssistantTrackRevisions.md) | boolean | 启用或禁用文档中的 AI 辅助修订跟踪。仅开启当前用户的修订跟踪：文档设置不会更改。调用可以嵌套：当每个 isTrack 设置为 true 的调用都有一个 isTrack 设置为 false 的调用与之匹配时，将恢复之前的状态。启用期间，[ApiDocument#SetTrackRevisions](../ApiDocument/Methods/SetTrackRevisions.md) 不执行任何操作并返回 false。 |
 | [SetControlsHighlight](./Methods/SetControlsHighlight.md) | boolean | 为当前文档中的内容控件设置突出显示。 |
 | [SetEvenAndOddHdrFtr](./Methods/SetEvenAndOddHdrFtr.md) | boolean | 指定此文档中的节是否为奇数页和偶数页设置不同的页眉和页脚（奇数页使用一套页眉/页脚，偶数页使用另一套页眉/页脚）。 |
 | [SetFormsData](./Methods/SetFormsData.md) | boolean | 将数据设置到指定的表单。 |

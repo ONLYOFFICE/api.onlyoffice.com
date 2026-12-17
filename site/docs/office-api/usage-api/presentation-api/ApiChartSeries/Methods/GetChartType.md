@@ -1,6 +1,6 @@
 # GetChartType
 
-Returns a chart type of the current series.
+Returns a chart type of the current series using the legacy chart type names. To get a chart type name that can be passed to the ChangeChartType method, use the GetType method.
 
 ## Syntax
 

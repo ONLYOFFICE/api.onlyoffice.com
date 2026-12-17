@@ -15,7 +15,7 @@ The following table lists the available methods.
 | [Delete](./Methods/Delete.md) | boolean | Deletes the specified drawing object from the parent. |
 | [Fill](./Methods/Fill.md) | boolean | Sets the fill formatting properties to the current graphic object. |
 | [GetAllSeries](./Methods/GetAllSeries.md) | [ApiChartSeries](../ApiChartSeries/ApiChartSeries.md)[] | Returns all series from the chart space. |
-| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | Returns a type of the chart object. |
+| [GetChartType](./Methods/GetChartType.md) | [ChartTypeLegacy](../Enumeration/ChartTypeLegacy.md) | Returns a type of the chart object using the legacy chart type names. To get a chart type name that can be used to create a chart, use the GetType method. |
 | [GetClassType](./Methods/GetClassType.md) | "chart" | Returns a type of the ApiChart class. |
 | [GetDescription](./Methods/GetDescription.md) | string \| null | Gets the description of the current drawing. |
 | [GetFill](./Methods/GetFill.md) | [ApiFill](../ApiFill/ApiFill.md) \| null | Gets the fill formatting properties from the current graphic object. |
@@ -27,7 +27,7 @@ The following table lists the available methods.
 | [GetLockAspect](./Methods/GetLockAspect.md) | boolean | Returns whether the aspect ratio of the drawing is locked. |
 | [GetLockValue](./Methods/GetLockValue.md) | boolean | Returns the lock value for the specified lock type of the current drawing. |
 | [GetName](./Methods/GetName.md) | string | Returns the name of the current drawing. |
-| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | Returns the type of the ApiDrawing class. |
+| [GetParentPage](./Methods/GetParentPage.md) | [ApiPage](../ApiPage/ApiPage.md) \| null \| undefined | Returns the parent page of the current drawing. |
 | [GetPosX](./Methods/GetPosX.md) | [EMU](../Enumeration/EMU.md) | Gets the x position of the drawing on the page. |
 | [GetPosY](./Methods/GetPosY.md) | [EMU](../Enumeration/EMU.md) | Gets the y position of the drawing on the page. |
 | [GetRotation](./Methods/GetRotation.md) | number | Returns the rotation angle of the current drawing object. |
@@ -35,10 +35,11 @@ The following table lists the available methods.
 | [GetShadow](./Methods/GetShadow.md) | [ApiShadow](../ApiShadow/ApiShadow.md) \| null | Returns the shadow of the current graphic object. |
 | [GetTextRange](./Methods/GetTextRange.md) | [ApiTextRange](../ApiTextRange/ApiTextRange.md) \| null | Returns a text range that covers the whole text of the current drawing. Creates a text body if the drawing does not yet have one. |
 | [GetTitle](./Methods/GetTitle.md) | string \| null | Returns the chart title text. |
-| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | Returns a type of the chart object using the chart type names from the \{@link ChartType\} enumeration. |
+| [GetType](./Methods/GetType.md) | [ChartType](../Enumeration/ChartType.md) | Returns a type of the chart object using the chart type names from the [ChartType](../Enumeration/ChartType.md) enumeration. |
 | [GetWidth](./Methods/GetWidth.md) | [EMU](../Enumeration/EMU.md) | Returns the width of the current drawing. |
 | [HasTextContent](./Methods/HasTextContent.md) | boolean | Checks whether the current drawing has a text body. |
 | [RemoveSeria](./Methods/RemoveSeria.md) | boolean | Removes the specified series from the current chart. |
+| [ResetEmbeddedFonts](./Methods/ResetEmbeddedFonts.md) | boolean | Replaces the fonts embedded in the PDF in the text of the drawing with the fonts chosen for them when the page was recognized, as editing the text does. Needed before writing new text: the embedded fonts have only the source glyphs. |
 | [Select](./Methods/Select.md) | boolean | Selects the current graphic object. |
 | [SetAxisNumFormat](./Methods/SetAxisNumFormat.md) | boolean | Sets the specified numeric format to the axis values. |
 | [SetCategoryName](./Methods/SetCategoryName.md) | boolean | Sets a name to the specified chart category. |

@@ -5,7 +5,7 @@ Returns a new ApiTextRange that represents a sub-range of the current range.
 ## Syntax
 
 ```javascript
-expression.GetRange(start, rangeEnd);
+expression.GetRange(start, end);
 ```
 
 `expression` - A variable that represents an [ApiTextRange](../ApiTextRange.md) class.
@@ -15,7 +15,7 @@ expression.GetRange(start, rangeEnd);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | start | Optional | number | 0 | Start offset (0-based) relative to the beginning of this range. |
-| rangeEnd | Optional | number | -1 | End offset relative to the beginning of this range. -1 means the end of this range. |
+| end | Optional | number | -1 | End offset relative to the beginning of this range. -1 means the end of this range. |
 
 ## Returns
 

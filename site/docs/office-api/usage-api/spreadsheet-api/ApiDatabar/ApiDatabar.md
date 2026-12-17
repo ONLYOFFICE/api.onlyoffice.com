@@ -49,7 +49,7 @@ The following table lists the available methods.
 | [GetNegativeBorderColor](./Methods/GetNegativeBorderColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null | Returns the negative bar border color of the data bar. |
 | [GetNumberFormat](./Methods/GetNumberFormat.md) | string | Returns the number format applied to a cell when the conditional formatting rule evaluates to true. |
 | [GetOperator](./Methods/GetOperator.md) | [XlFormatConditionOperator](../Enumeration/XlFormatConditionOperator.md) | Returns the format condition operator. |
-| [GetPTCondition](./Methods/GetPTCondition.md) | PTCondition \| null | Returns the pivot table condition object. |
+| [GetPTCondition](./Methods/GetPTCondition.md) | boolean \| null | Returns whether the conditional formatting rule is applied to a pivot table. |
 | [GetParent](./Methods/GetParent.md) | [ApiRange](../ApiRange/ApiRange.md) | Returns the parent range object of the current format condition. |
 | [GetPercentMax](./Methods/GetPercentMax.md) | number | Returns the percent maximum value of the data bar. |
 | [GetPercentMin](./Methods/GetPercentMin.md) | number | Returns the percent minimum value of the data bar. |
@@ -63,13 +63,13 @@ The following table lists the available methods.
 | [Modify](./Methods/Modify.md) | [ApiFormatCondition](../ApiFormatCondition/ApiFormatCondition.md) \| null | Modifies the current format condition with the specified parameters. |
 | [ModifyAppliesToRange](./Methods/ModifyAppliesToRange.md) | None | Modifies the cell range to which the current conditional formatting rule applies. |
 | [SetAxisColor](./Methods/SetAxisColor.md) | None | Sets the axis color for the data bar conditional formatting rule. |
-| [SetAxisPosition](./Methods/SetAxisPosition.md) | None | Sets the axis position for the data bar conditional formatting rule. |
+| [SetAxisPosition](./Methods/SetAxisPosition.md) | boolean | Sets the axis position for the data bar conditional formatting rule. |
 | [SetBarBorderColor](./Methods/SetBarBorderColor.md) | None | Sets the bar border color for the data bar. |
 | [SetBarColor](./Methods/SetBarColor.md) | None | Sets the bar color for the data bar. |
-| [SetBarFillType](./Methods/SetBarFillType.md) | None | Sets the bar fill type for the data bar. |
+| [SetBarFillType](./Methods/SetBarFillType.md) | boolean | Sets the bar fill type for the data bar. |
 | [SetBorders](./Methods/SetBorders.md) | None | Sets the border style for the conditional formatting rule. |
 | [SetDateOperator](./Methods/SetDateOperator.md) | None | Sets the date operator for time period conditions. |
-| [SetDirection](./Methods/SetDirection.md) | None | Sets the direction for the data bar. |
+| [SetDirection](./Methods/SetDirection.md) | boolean | Sets the direction for the data bar. |
 | [SetFillColor](./Methods/SetFillColor.md) | None | Sets the background color to the format condition with the previously created color object. |
 | [SetFirstPriority](./Methods/SetFirstPriority.md) | None | Sets the priority value for the current conditional formatting rule to "1" so that it will be evaluated before all other rules on the worksheet. |
 | [SetLastPriority](./Methods/SetLastPriority.md) | None | Sets the evaluation order for the current conditional formatting rule so it is evaluated after all other rules on the worksheet. |
@@ -80,11 +80,11 @@ The following table lists the available methods.
 | [SetNegativeBarColor](./Methods/SetNegativeBarColor.md) | None | Sets the negative bar color for the data bar. |
 | [SetNegativeBorderColor](./Methods/SetNegativeBorderColor.md) | None | Sets the negative bar border color for the data bar. |
 | [SetNumberFormat](./Methods/SetNumberFormat.md) | None | Sets the number format applied to a cell when the conditional formatting rule evaluates to true. |
-| [SetPercentMax](./Methods/SetPercentMax.md) | None | Sets the percent maximum value for the data bar. |
-| [SetPercentMin](./Methods/SetPercentMin.md) | None | Sets the percent minimum value for the data bar. |
+| [SetPercentMax](./Methods/SetPercentMax.md) | boolean | Sets the percent maximum value for the data bar. |
+| [SetPercentMin](./Methods/SetPercentMin.md) | boolean | Sets the percent minimum value for the data bar. |
 | [SetPriority](./Methods/SetPriority.md) | None | Sets the priority value for the conditional formatting rule. |
 | [SetScopeType](./Methods/SetScopeType.md) | None | Sets the scope type for the conditional formatting rule. |
-| [SetShowValue](./Methods/SetShowValue.md) | None | Specifies whether the data bar displays the cell value. |
+| [SetShowValue](./Methods/SetShowValue.md) | boolean | Specifies whether the data bar displays the cell value. |
 | [SetStopIfTrue](./Methods/SetStopIfTrue.md) | None | Sets whether the editor will stop evaluating additional formatting rules if this rule evaluates to true. |
 | [SetText](./Methods/SetText.md) | None | Sets the text value used in text-based conditional formatting rules. |
 | [SetTextOperator](./Methods/SetTextOperator.md) | None | Sets the text operator for text-based conditional formatting rules. |

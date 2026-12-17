@@ -15,7 +15,7 @@ expression.Add(name, props);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | name | 必需 | string |  | 要添加的角色名称。 |
-| props | 必需 | [RoleProperties](../../Enumeration/RoleProperties.md) |  | 角色属性。 |
+| props | 可选 | [RoleProperties](../../Enumeration/RoleProperties.md) |  | 角色属性。 |
 
 ## 返回值
 

@@ -16,7 +16,7 @@ The following table lists the available methods.
 | [AddHyperlink](./Methods/AddHyperlink.md) | [ApiHyperlink](../ApiHyperlink/ApiHyperlink.md) \| null \| undefined | Adds a hyperlink to the current run. |
 | [AddLineBreak](./Methods/AddLineBreak.md) | boolean | Adds a line break to the current run position and starts the next element from a new line. |
 | [AddPageBreak](./Methods/AddPageBreak.md) | boolean | Adds a page break and starts the next element from a new page. |
-| [AddTabStop](./Methods/AddTabStop.md) | boolean | Adds a tab stop to the current run. |
+| [AddTabStop](./Methods/AddTabStop.md) | boolean | Adds a tab character to the end of the current run. Use the AddText method with the "\t" character instead. |
 | [AddText](./Methods/AddText.md) | boolean | Adds some text to the current run. |
 | [ClearContent](./Methods/ClearContent.md) | boolean | Clears the content from the current run. |
 | [Copy](./Methods/Copy.md) | [ApiRun](../ApiRun/ApiRun.md) | Creates a copy of the current run. |
@@ -51,7 +51,9 @@ The following table lists the available methods.
 | [GetTextPr](./Methods/GetTextPr.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Returns the text properties of the current run. |
 | [GetUnderline](./Methods/GetUnderline.md) | boolean \| null \| undefined | Gets the underline property from the current text properties. |
 | [GetVertAlign](./Methods/GetVertAlign.md) | string \| null \| undefined | Gets the vertical alignment type from the current text properties. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current run. |
 | [MoveCursorToPos](./Methods/MoveCursorToPos.md) | boolean | Moves a cursor to a specified position of the current text run. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current run. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Removes all the elements from the current run. |
 | [Select](./Methods/Select.md) | boolean | Selects the current run. |
 | [SetBold](./Methods/SetBold.md) | [ApiTextPr](../ApiTextPr/ApiTextPr.md) | Sets the bold property to the text character. |

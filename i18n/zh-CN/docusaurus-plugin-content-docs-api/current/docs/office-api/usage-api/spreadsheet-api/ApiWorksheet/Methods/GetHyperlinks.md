@@ -1,6 +1,6 @@
 # GetHyperlinks
 
-返回工作表上所有超链接的集合。
+返回工作表上所有超链接的数组。
 
 ## 语法
 
@@ -16,7 +16,7 @@ expression.GetHyperlinks();
 
 ## 返回值
 
-ApiHyperlinks
+[ApiHyperlink](../../ApiHyperlink/ApiHyperlink.md)[]
 
 ## 示例
 

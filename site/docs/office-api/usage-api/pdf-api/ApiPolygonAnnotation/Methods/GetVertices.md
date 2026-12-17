@@ -1,6 +1,6 @@
 # GetVertices
 
-Gets ink path list.
+Gets vertices of polygon annot.
 
 ## Syntax
 

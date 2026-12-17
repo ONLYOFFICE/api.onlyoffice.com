@@ -1,20 +1,18 @@
 # GetPageFields
 
-返回表示单个数据透视表页字段或所有可见页字段集合的集合。
+返回数据透视表中当前显示为页字段的所有字段。
 
 ## 语法
 
 ```javascript
-expression.GetPageFields(field);
+expression.GetPageFields();
 ```
 
 `expression` - 表示 [ApiPivotTable](../ApiPivotTable.md) 类的变量。
 
 ## 参数
 
-| **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| field | 必需 | number \| string \| undefined |  | 要返回的字段的名称或索引。 |
+此方法没有任何参数。
 
 ## 返回值
 

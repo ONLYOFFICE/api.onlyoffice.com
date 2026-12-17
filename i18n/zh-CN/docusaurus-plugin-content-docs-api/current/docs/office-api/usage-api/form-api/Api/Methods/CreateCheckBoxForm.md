@@ -14,7 +14,7 @@ expression.CreateCheckBoxForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [CheckBoxFormPr](../../Enumeration/CheckBoxFormPr.md) |  | 复选框/单选按钮属性。 |
+| formPr | 可选 | [CheckBoxFormPr](../../Enumeration/CheckBoxFormPr.md) |  | 复选框/单选按钮属性。 |
 
 ## 返回值
 

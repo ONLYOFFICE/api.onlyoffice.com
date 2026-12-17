@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-[ApiParaPr](../../ApiParaPr/ApiParaPr.md)
+[ApiRichParaPr](../../ApiRichParaPr/ApiRichParaPr.md)
 
 ## Example
 

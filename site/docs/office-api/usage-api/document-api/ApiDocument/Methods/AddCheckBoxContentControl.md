@@ -14,7 +14,7 @@ expression.AddCheckBoxContentControl(checkBoxPr);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| checkBoxPr | Required | [ContentControlCheckBoxPr](../../Enumeration/ContentControlCheckBoxPr.md) |  | The configuration object for the checkbox. |
+| checkBoxPr | Optional | [ContentControlCheckBoxPr](../../Enumeration/ContentControlCheckBoxPr.md) |  | The configuration object for the checkbox. |
 
 ## Returns
 

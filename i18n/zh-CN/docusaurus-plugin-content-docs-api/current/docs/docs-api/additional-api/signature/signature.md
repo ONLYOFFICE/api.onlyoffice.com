@@ -45,14 +45,14 @@ ONLYOFFICE 文档[使用](../../get-started/how-it-works/security.md)令牌，�
 
 ## 配置参数 {#configuration-parameters}
 
-| 参数                                        | 类型    | 示例 | 描述                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------ | ------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| services.CoAuthoring.secret.browser.string       | string  | secret  | 用于在客户端[浏览器请求](browser.md)中生成发送到 ONLYOFFICE 文档的令牌的密钥。                                                                                                                        |
-| services.CoAuthoring.secret.inbox.string         | string  | secret  | 用于生成[传入 HTTP 请求](request/token-in-body.md#incoming-request)中的令牌的*密钥*，这些请求带有来自**文档存储服务**到**文档命令服务**、**文档转换服务**和**文档生成服务**的命令。|
-| services.CoAuthoring.secret.outbox.string        | string  | secret  | *密钥* 用以通过文档编辑服务的在[传出 HTTP 请求](request/token-in-body.md#outgoing-requests)到 `callbackUrl` **地址中生成令牌**。                                                                                                                                                                                                          |
-| services.CoAuthoring.token.enable.browser        | boolean | true    | 是否启用客户端[浏览器请求](browser.md)中的令牌。                                                                                                                                                                                                                                                                                         |
-| services.CoAuthoring.token.enable.request.inbox  | boolean | true    | 是否启用[传入 HTTP 请求](request/token-in-body.md#incoming-request)中的令牌。                                                                                                                                                                                                                                                                               |
-| services.CoAuthoring.token.enable.request.outbox | boolean | true    | [传出 HTTP 请求](request/token-in-body.md#outgoing-requests)中的令牌是否已启用。                                                                                                                                                                                                                                                                               |
+| 参数 | 类型 | 示例 | 描述 |
+| ---- | ---- | ---- | ---- |
+| `services.CoAuthoring.secret.inbox.string` | string | `secret` | 用于生成令牌的密钥，适用于发送到 ONLYOFFICE 文档的客户端[浏览器请求](browser.md)，以及从**文档存储服务**向**文档命令服务**、**文档转换服务**和**文档生成服务**发送命令的[传入 HTTP 请求](request/token-in-body.md#incoming-request)。 |
+| `services.CoAuthoring.secret.outbox.string` | string | `secret` | 用于在**文档编辑服务**向 `callbackUrl` 地址发出的[传出 HTTP 请求](request/token-in-body.md#outgoing-requests)中生成令牌的密钥。 |
+| `services.CoAuthoring.secret.session.string` | string | `secret` | 用于生成会话令牌的密钥。 |
+| `services.CoAuthoring.token.enable.browser` | boolean | `true` | 是否启用客户端[浏览器请求](browser.md)中的令牌。 |
+| `services.CoAuthoring.token.enable.request.inbox` | boolean | `true` | 是否启用[传入 HTTP 请求](request/token-in-body.md#incoming-request)中的令牌。 |
+| `services.CoAuthoring.token.enable.request.outbox` | boolean | `true` | 是否启用[传出 HTTP 请求](request/token-in-body.md#outgoing-requests)中的令牌。 |
 
 在 `default.json` 中，所有令牌均已启用，每个密钥都设置为占位符 `developer-only-not-a-real-secret`。只要 `inbox`、`outbox` 或 `session` 密钥仍为该占位符，ONLYOFFICE 文档就会在启动时记录一条警告。请在 `local.json` 中将该占位符替换为您自己的密钥。
 
@@ -63,13 +63,13 @@ ONLYOFFICE 文档[使用](../../get-started/how-it-works/security.md)令牌，�
   "services": {
     "CoAuthoring": {
       "secret": {
-        "browser": {
-          "string": "secret"
-        },
         "inbox": {
           "string": "secret"
         },
         "outbox": {
+          "string": "secret"
+        },
+        "session": {
           "string": "secret"
         }
       },

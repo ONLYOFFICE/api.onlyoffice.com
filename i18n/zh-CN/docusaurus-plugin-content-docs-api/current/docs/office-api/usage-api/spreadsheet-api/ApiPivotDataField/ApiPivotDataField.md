@@ -39,7 +39,7 @@ ApiPivotDataField 是 [ApiPivotField](../ApiPivotField/ApiPivotField.md) 的子�
 | [GetIndex](./Methods/GetIndex.md) | number | 返回数据字段的索引。 |
 | [GetLayoutBlankLine](./Methods/GetLayoutBlankLine.md) | boolean | 返回指定是否在每个项目后插入空白行的设置。 |
 | [GetLayoutCompactRow](./Methods/GetLayoutCompactRow.md) | boolean | 返回指定数据透视表字段是否紧凑的设置。 |
-| [GetLayoutForm](./Methods/GetLayoutForm.md) | [PivotLayoutType](../Enumeration/PivotLayoutType.md) | 返回指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| [GetLayoutForm](./Methods/GetLayoutForm.md) | [PivotLayoutType](../Enumeration/PivotLayoutType.md) | 返回指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | [GetLayoutPageBreak](./Methods/GetLayoutPageBreak.md) | boolean | 返回指定是否在每个字段后插入分页符的设置。 |
 | [GetLayoutSubtotalLocation](./Methods/GetLayoutSubtotalLocation.md) | [LayoutSubtotalLocationType](../Enumeration/LayoutSubtotalLocationType.md) | 返回布局分类汇总位置。 |
 | [GetLayoutSubtotals](./Methods/GetLayoutSubtotals.md) | boolean | 返回指定是否显示分类汇总的设置。 |
@@ -70,7 +70,7 @@ ApiPivotDataField 是 [ApiPivotField](../ApiPivotField/ApiPivotField.md) 的子�
 | [SetFunction](./Methods/SetFunction.md) | 无 | 为当前数据字段设置函数。 |
 | [SetLayoutBlankLine](./Methods/SetLayoutBlankLine.md) | 无 | 设置指定是否在每个项目后插入空白行的设置。 |
 | [SetLayoutCompactRow](./Methods/SetLayoutCompactRow.md) | 无 | 设置指定数据透视表字段是否紧凑的设置。 |
-| [SetLayoutForm](./Methods/SetLayoutForm.md) | 无 | 设置指定数据透视表项目的显示方式 - 表格格式或大纲格式。 |
+| [SetLayoutForm](./Methods/SetLayoutForm.md) | 无 | 设置指定数据透视表项目的显示方式：表格格式或大纲格式。 |
 | [SetLayoutPageBreak](./Methods/SetLayoutPageBreak.md) | 无 | 设置指定是否在每个字段后插入分页符的设置。 |
 | [SetLayoutSubtotalLocation](./Methods/SetLayoutSubtotalLocation.md) | 无 | 设置布局分类汇总位置。 |
 | [SetLayoutSubtotals](./Methods/SetLayoutSubtotals.md) | 无 | 设置指定是否显示分类汇总的设置。 |

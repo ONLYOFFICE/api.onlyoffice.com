@@ -17,7 +17,7 @@ The following table lists the available methods.
 | [GetBorderEffectIntensity](./Methods/GetBorderEffectIntensity.md) | number | Gets annotation border effect intensity. |
 | [GetBorderEffectStyle](./Methods/GetBorderEffectStyle.md) | [AnnotBorderEffectStyle](../Enumeration/AnnotBorderEffectStyle.md) | Gets annotation border effect style. |
 | [GetBorderStyle](./Methods/GetBorderStyle.md) | [AnnotBorderStyle](../Enumeration/AnnotBorderStyle.md) | Gets annotation border style. |
-| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) | Gets annotation border width. |
+| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) \| null \| undefined | Gets annotation border width. |
 | [GetClassType](./Methods/GetClassType.md) | "polyLineAnnot" | Returns a type of the ApiPolyLineAnnotation class. |
 | [GetContents](./Methods/GetContents.md) | string \| null \| undefined | Gets annotation contents. |
 | [GetCreationDate](./Methods/GetCreationDate.md) | number | Gets annotation creation date. |
@@ -27,14 +27,14 @@ The following table lists the available methods.
 | [GetFillColor](./Methods/GetFillColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | Gets annotation fill color. |
 | [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current annotation. |
 | [GetModDate](./Methods/GetModDate.md) | number | Gets annotation last modification date. |
-| [GetOpacity](./Methods/GetOpacity.md) | string | Gets annotation opacity. |
+| [GetOpacity](./Methods/GetOpacity.md) | [percentage](../Enumeration/percentage.md) | Gets annotation opacity. |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | Gets annotation position. |
 | [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Gets annotation rect. |
 | [GetReplies](./Methods/GetReplies.md) | [ApiTextAnnotation](../ApiTextAnnotation/ApiTextAnnotation.md)[] | Gets replies on this annot. |
 | [GetStartStyle](./Methods/GetStartStyle.md) | [LineEndStyle](../Enumeration/LineEndStyle.md) | Gets a line start style. |
 | [GetSubject](./Methods/GetSubject.md) | string \| null \| undefined | Gets annotation subject. |
 | [GetUniqueName](./Methods/GetUniqueName.md) | string | Gets annotation unique name. |
-| [GetVertices](./Methods/GetVertices.md) | [Path](../Enumeration/Path.md) | Gets ink path list. |
+| [GetVertices](./Methods/GetVertices.md) | [Path](../Enumeration/Path.md) | Gets vertices of polyline annot. |
 | [SetAuthorName](./Methods/SetAuthorName.md) | boolean | Sets annotation author name. |
 | [SetBorderColor](./Methods/SetBorderColor.md) | boolean | Sets annotation border color. |
 | [SetBorderEffectIntensity](./Methods/SetBorderEffectIntensity.md) | boolean | Sets annotation border effect intensity. |

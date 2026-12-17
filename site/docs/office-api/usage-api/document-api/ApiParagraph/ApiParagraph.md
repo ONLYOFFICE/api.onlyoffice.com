@@ -28,7 +28,7 @@ The following table lists the available methods.
 | [AddPageBreakBefore](./Methods/AddPageBreakBefore.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | Forces a page break before the paragraph. |
 | [AddPageNumber](./Methods/AddPageNumber.md) | [ApiRun](../ApiRun/ApiRun.md) | Inserts a number of the current document page into the paragraph. |
 | [AddPagesCount](./Methods/AddPagesCount.md) | [ApiRun](../ApiRun/ApiRun.md) | Inserts a number of pages in the current document into the paragraph. |
-| [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds a tab stop to the current paragraph. |
+| [AddTabStop](./Methods/AddTabStop.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds a tab character to the end of the current paragraph. Use the AddText method with the "\t" character instead. |
 | [AddText](./Methods/AddText.md) | [ApiRun](../ApiRun/ApiRun.md) | Adds some text to the current paragraph. |
 | [Copy](./Methods/Copy.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) | Creates a paragraph copy. |
 | [Delete](./Methods/Delete.md) | boolean | Deletes the current paragraph. |
@@ -50,7 +50,7 @@ The following table lists the available methods.
 | [GetIndFirstLine](./Methods/GetIndFirstLine.md) | [twips](../Enumeration/twips.md) \| undefined | Returns the paragraph first line indentation. |
 | [GetIndLeft](./Methods/GetIndLeft.md) | [twips](../Enumeration/twips.md) \| undefined | Returns the paragraph left side indentation. |
 | [GetIndRight](./Methods/GetIndRight.md) | [twips](../Enumeration/twips.md) \| undefined | Returns the paragraph right side indentation. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current paragraph. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current paragraph. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. |
 | [GetJc](./Methods/GetJc.md) | "left" \| "right" \| "both" \| "center" \| undefined | Returns the paragraph contents justification. |
 | [GetKeepLines](./Methods/GetKeepLines.md) | boolean \| undefined | Returns the keep lines value of the current paragraph. |
 | [GetKeepNext](./Methods/GetKeepNext.md) | boolean \| undefined | Returns the keep next value of the current paragraph. |
@@ -85,11 +85,11 @@ The following table lists the available methods.
 | [GetTopBorder](./Methods/GetTopBorder.md) | [Border](../Enumeration/Border.md) \| undefined | Returns the top border of the current paragraph. |
 | [GetWidowControl](./Methods/GetWidowControl.md) | boolean \| undefined | Returns the widow control value of the current paragraph. |
 | [InsertInContentControl](./Methods/InsertInContentControl.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| [ApiBlockLvlSdt](../ApiBlockLvlSdt/ApiBlockLvlSdt.md) | Wraps the paragraph object with a rich text content control. |
-| [InsertParagraph](./Methods/InsertParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| null | Inserts a paragraph at the specified position. |
+| [InsertParagraph](./Methods/InsertParagraph.md) | [ApiParagraph](../ApiParagraph/ApiParagraph.md) \| null | Inserts a paragraph before or after the current paragraph. |
 | [IsEmpty](./Methods/IsEmpty.md) | boolean | Returns true if the paragraph has no content elements (only the paragraph end mark). |
 | [Last](./Methods/Last.md) | [ParagraphContent](../Enumeration/ParagraphContent.md) \| null \| undefined | Returns the last element of the paragraph. |
-| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the paragraph. |
-| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the paragraph. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current paragraph. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current paragraph. |
 | [Push](./Methods/Push.md) | boolean | Adds an element to the current paragraph. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Removes all the elements from the current paragraph. |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | Removes an element using the position specified. |

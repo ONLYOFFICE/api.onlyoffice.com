@@ -1,6 +1,6 @@
 # GetRegularExp
 
-Gets text widget regular validate expression.
+Gets regular expression validate string of field.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ This method doesn't have any parameters.
 
 ## Returns
 
-boolean
+string \| null \| undefined
 
 ## Example
 

@@ -1,6 +1,6 @@
 # CreateTable
 
-Creates a new table with a specified number of rows and columns.
+Creates a new table with a specified number of rows and columns. The table is created empty, without any settings: it has no style, no borders and no width.
 
 ## Syntax
 

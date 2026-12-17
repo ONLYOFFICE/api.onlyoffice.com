@@ -8,6 +8,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 
 | 方法 | 返回值 | 描述 |
 | ------ | ------- | ----------- |
+| [AcceptReviewChange](./Methods/AcceptReviewChange.md) | 无 | 接受指定的审阅修订。 |
 | [AcceptReviewChanges](./Methods/AcceptReviewChanges.md) | 无 | 接受审阅修订。 |
 | [AddAddinField](./Methods/AddAddinField.md) | [AddinFieldData](./Enumeration/AddinFieldData.md) | 使用请求中指定的数据创建新的加载项字段。 |
 | [AddComment](./Methods/AddComment.md) | string \| null | 向文档添加批注。 |
@@ -55,6 +56,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [GetSelectedOleObjects](./Methods/GetSelectedOleObjects.md) | [OLEProperties](./Enumeration/OLEProperties.md)[] | 返回所选 OLE 对象的数组。 |
 | [GetSelectedText](./Methods/GetSelectedText.md) | string | 返回文档中的所选文本。 |
 | [GetSelectionType](./Methods/GetSelectionType.md) | [SelectionType](./Enumeration/SelectionType.md) | 返回当前选择的类型。 |
+| [GetToolbarDisableReasons](./Methods/GetToolbarDisableReasons.md) | string[] | 返回编辑器工具栏被禁用的原因，与 onChangeToolbarDisableReasons 事件传递的相同。 |
 | [GetVBAMacros](./Methods/GetVBAMacros.md) | string \| null | 返回文档中的所有 VBA 宏。 |
 | [GetVersion](./Methods/GetVersion.md) | string | 返回编辑器版本。 |
 | [InputText](./Methods/InputText.md) | 无 | 向文档中插入文本。 |
@@ -75,6 +77,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [MoveCursorToStart](./Methods/MoveCursorToStart.md) | 无 | 将光标移动到当前编辑区域（文档正文、页眉/页脚、脚注或自选图形）的开头。 |
 | [MoveToComment](./Methods/MoveToComment.md) | 无 | 将光标移动到指定的批注。 |
 | [MoveToNextReviewChange](./Methods/MoveToNextReviewChange.md) | 无 | 浏览审阅修订。 |
+| [MoveToReviewChange](./Methods/MoveToReviewChange.md) | 无 | 将光标移动到指定的审阅修订。 |
 | [OnDropEvent](./Methods/OnDropEvent.md) | 无 | 实现外部拖放模拟。 |
 | [OnEncryption](./Methods/OnEncryption.md) | 无 | 加密文档。 |
 | [OpenFile](./Methods/OpenFile.md) | 无 | 打开包含字段的文件。 |
@@ -82,6 +85,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [PasteText](./Methods/PasteText.md) | 无 | 将文本粘贴到文档中。 |
 | [PutImageDataToSelection](./Methods/PutImageDataToSelection.md) | 无 | 用参数中指定的图像替换第一个选定的图形。 |
 | [Redo](./Methods/Redo.md) | 无 | 恢复用户上一次撤销的操作。 |
+| [RejectReviewChange](./Methods/RejectReviewChange.md) | 无 | 拒绝指定的审阅修订。 |
 | [RejectReviewChanges](./Methods/RejectReviewChanges.md) | 无 | 拒绝审阅修订。 |
 | [RemoveAddinField](./Methods/RemoveAddinField.md) | 无 | 删除指定的加载项字段。 |
 | [RemoveAnnotationRange](./Methods/RemoveAnnotationRange.md) | 无 | 从文档中移除特定的注解范围。 |
@@ -96,7 +100,8 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [ReplaceCurrentSentence](./Methods/ReplaceCurrentSentence.md) | 无 | 用指定的字符串替换当前句子。 |
 | [ReplaceCurrentWord](./Methods/ReplaceCurrentWord.md) | 无 | 用指定的字符串替换当前单词。 |
 | [ReplaceTextSmart](./Methods/ReplaceTextSmart.md) | boolean | 用字符串数组中的相应文本替换选定内容中的每个段落（或单元格中的文本）。 |
-| [SearchAndReplace](./Methods/SearchAndReplace.md) | 无 | 查找并替换文本。 |
+| [ResolveComments](./Methods/ResolveComments.md) | 无 | 解决指定的批注。 |
+| [SearchAndReplace](./Methods/SearchAndReplace.md) | number | 查找并替换文本。 |
 | [SearchNext](./Methods/SearchNext.md) | boolean | 从当前位置开始查找并选择下一个匹配的文本。 |
 | [SelectAddinField](./Methods/SelectAddinField.md) | 无 | 选择指定的加载项字段。 |
 | [SelectAnnotationRange](./Methods/SelectAnnotationRange.md) | 无 | 使用给定的注解在文档中选择文本。 |
@@ -133,6 +138,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [onChangeContentControl](./Events/onChangeContentControl.md) | 用于显示哪个内容控件已更改的函数。 |
 | [onChangeCurrentPage](./Events/onChangeCurrentPage.md) | 当前页面发生更改时调用的函数。 |
 | [onChangeRestrictions](./Events/onChangeRestrictions.md) | 当编辑器中的限制更改时调用的函数。 |
+| [onChangeToolbarDisableReasons](./Events/onChangeToolbarDisableReasons.md) | 当禁用编辑器工具栏的原因列表发生更改时调用的函数。 |
 | [onClick](./Events/onClick.md) | 用户点击元素时调用的函数。 |
 | [onClickAnnotation](./Events/onClickAnnotation.md) | 用户点击批注时调用的函数。 |
 | [onDocumentContentReady](./Events/onDocumentContentReady.md) | 当文档完全加载时调用的函数。 |
@@ -145,6 +151,7 @@ Document API 列出了插件在 ONLYOFFICE 文档中处理文本文档时可以�
 | [onInsertOleObjects](./Events/onInsertOleObjects.md) | 当一个或多个 OLE 对象插入文档时调用的函数。 |
 | [onParagraphText](./Events/onParagraphText.md) | 当文档中的段落文本更新时调用的函数。 |
 | [onRemoveComment](./Events/onRemoveComment.md) | 使用 [RemoveComments](./../../../../docs/plugins/interacting-with-editors/document-api/Methods/RemoveComments.md) 方法删除指定批注时调用的函数。 |
+| [onReviewOutlineUpdate](./Events/onReviewOutlineUpdate.md) | 审阅修订和批注的公共列表更新时调用的函数。每次插件订阅此事件时，都会使用整个当前列表调用该函数：先是 "Clear" 更新，然后是 "Add" 更新。 |
 | [onShowContentControlTrack](./Events/onShowContentControlTrack.md) | 当内容控件获得焦点并显示其轨道时调用的函数。 |
-| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击"完成并提交"按钮时调用的函数。 |
+| [onSubmitForm](./Events/onSubmitForm.md) | 用户点击“完成并提交”按钮时调用的函数。 |
 | [onTargetPositionChanged](./Events/onTargetPositionChanged.md) | 当编辑器中的目标位置发生更改时调用的函数。 |

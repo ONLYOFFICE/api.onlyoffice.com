@@ -14,7 +14,7 @@ expression.EndAction(type, description, status);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| type | 必需 | "Information" \| "Block" |  | 操作类型：**"Information"** - 结束非阻塞的信息性操作，**"Block"** - 结束阻塞的交互操作。 |
+| type | 必需 | "Information" \| "Block" |  | 操作类型：**"Information"**：结束非阻塞的信息性操作，**"Block"**：结束阻塞的交互操作。 |
 | description | 可选 | string |  | 操作期间显示的字符串描述。 |
 | status | 可选 | string |  | 错误状态代码。如果未发生错误，则传递空字符串。 |
 

@@ -1,6 +1,6 @@
 # GetPTCondition
 
-返回数据透视表条件对象。
+返回条件格式规则是否应用于数据透视表。
 
 ## 语法
 
@@ -16,4 +16,4 @@ expression.GetPTCondition();
 
 ## 返回值
 
-PTCondition \| null
+boolean \| null

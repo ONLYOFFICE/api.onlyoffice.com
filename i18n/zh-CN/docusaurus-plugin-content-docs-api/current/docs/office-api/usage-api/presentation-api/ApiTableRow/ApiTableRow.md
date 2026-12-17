@@ -17,7 +17,7 @@ ApiTableRow 是 [ApiTableRowPr](../ApiTableRowPr/ApiTableRowPr.md) 的子类。
 | [GetClassType](./Methods/GetClassType.md) | "tableRow" | 返回 ApiTableRow 类的类型。 |
 | [GetHeight](./Methods/GetHeight.md) | [EMU](../Enumeration/EMU.md) \| null | 返回当前表格行的高度。 |
 | [GetIndex](./Methods/GetIndex.md) | Number | 返回当前行的索引。 |
-| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格行的内部 ID。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前表格行的内部 ID。内部 ID 仅在当前编辑会话中有效：在演示文稿打开期间保持不变，但不会保存到文件中，重新打开演示文稿后可能会不同。 |
 | [GetNext](./Methods/GetNext.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | 返回下一行（如果存在）。 |
 | [GetParentTable](./Methods/GetParentTable.md) | [ApiTable](../ApiTable/ApiTable.md) \| null | 返回当前行的父表格。 |
 | [GetPrevious](./Methods/GetPrevious.md) | [ApiTableRow](../ApiTableRow/ApiTableRow.md) \| null | 返回上一行（如果存在）。 |

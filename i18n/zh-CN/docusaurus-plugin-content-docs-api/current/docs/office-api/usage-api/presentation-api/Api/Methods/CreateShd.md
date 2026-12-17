@@ -14,7 +14,7 @@ expression.CreateShd(type, color);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| type | 必需 | [ShdType](../../Enumeration/ShdType.md) |  | 底纹类型：**“nil”** - 无底纹，**“clear”** - 纯色填充。 |
+| type | 必需 | [ShdType](../../Enumeration/ShdType.md) |  | 底纹类型：**"nil"**：无底纹，**"clear"**：纯色填充。 |
 | color | 可选 | [ApiColor](../../ApiColor/ApiColor.md) |  | 底纹颜色。对于 **"clear"** 类型为必需项。 |
 
 ## 返回值

@@ -16,7 +16,7 @@ expression.Delete(keepContent);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| keepContent | Required | boolean |  | Specifies if the content will be deleted or not. |
+| keepContent | Optional | boolean | false | Specifies if the content will be deleted or not. |
 
 ## Returns
 

@@ -7,7 +7,7 @@ One unit of column width is equal to the width of one character in the Normal st
 ## Syntax
 
 ```javascript
-expression.SetColumnWidth(nColumn, nWidth, bWithotPaddings);
+expression.SetColumnWidth(column, nWidth, bWithotPaddings);
 ```
 
 `expression` - A variable that represents an [ApiWorksheet](../ApiWorksheet.md) class.
@@ -16,7 +16,7 @@ expression.SetColumnWidth(nColumn, nWidth, bWithotPaddings);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nColumn | Required | number |  | The number of the column to set the width to. |
+| column | Required | number \| string |  | The number of the column to set the width to, or the column letter(s), e.g. "B" or "B:D". |
 | nWidth | Required | number |  | The width of the column divided by 7 pixels. |
 | bWithotPaddings | Optional | boolean | false | Specifies whether nWidth will be set without standard paddings. |
 

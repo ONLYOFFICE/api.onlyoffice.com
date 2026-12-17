@@ -17,7 +17,7 @@ expression.GetRange(Range1, Range2);
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Range1 | Required | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | The range of cells from the current sheet. |
-| Range2 | Required | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | The range of cells from the current sheet. |
+| Range2 | Optional | string \| [ApiRange](../../ApiRange/ApiRange.md) |  | The range of cells from the current sheet. |
 
 ## Returns
 

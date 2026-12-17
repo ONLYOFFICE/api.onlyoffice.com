@@ -62,5 +62,6 @@ pivotTable.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
 let pivotField = pivotTable.GetPivotFields('Region');
+pivotField.PivotFilters.Add("xlCaptionEquals", null, "East");
 pivotField.ClearAllFilters();
 ```

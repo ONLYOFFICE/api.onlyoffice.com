@@ -5,7 +5,7 @@ Sets the bottom margin of the sheet.
 ## Syntax
 
 ```javascript
-expression.SetBottomMargin(nPoints);
+expression.SetBottomMargin(margin);
 ```
 
 `expression` - A variable that represents an [ApiWorksheet](../ApiWorksheet.md) class.
@@ -14,7 +14,7 @@ expression.SetBottomMargin(nPoints);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nPoints | Required | number |  | The bottom margin size measured in points. |
+| margin | Required | number |  | The bottom margin size measured in millimeters. |
 
 ## Returns
 

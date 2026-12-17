@@ -14,7 +14,7 @@ expression.ShowComment(commentId);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| commentId | Required | string \| Array.string |  | The comment ID. |
+| commentId | Required | string \| string[] |  | The comment ID or an array of comment IDs. |
 
 ## Returns
 

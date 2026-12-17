@@ -14,7 +14,7 @@ expression.CreatePictureForm(formPr);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| formPr | 必需 | [PictureFormPr](../../Enumeration/PictureFormPr.md) |  | 图片表单属性。 |
+| formPr | 可选 | [PictureFormPr](../../Enumeration/PictureFormPr.md) |  | 图片表单属性。 |
 
 ## 返回值
 

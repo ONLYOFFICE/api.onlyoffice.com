@@ -21,6 +21,7 @@ import APITable from '@site/src/components/APITable/APITable';
 | argument  | object  | 非必填         | 要传递给创建的文档的参数。请参阅[支持的属性](../../document-builder/builder-framework/CDocBuilder/SetProperty.md#--argument)了解如何使用参数的详细信息。                                                                                                                                                                               |
 | async     | boolean | 非必填         | 对**文档生成器服务**的请求类型：异步与否。当设置为 `true` 时，响应立即形成并包含一个 `key`。然后您必须使用此 `key` 发送请求进行轮询，直到文档生成完成（当 `end` 变为 `true` 时）。默认值为 `false`。                                                                                                                                    |
 | key       | string  | 视情况而定     | 用于明确标识请求的请求标识符。key 在**文档生成器服务**端形成，并作为对第一个请求的响应返回。当使用异步请求时（`async` 参数设置为 `true`），key 不存在于第一个请求中，但必须存在于将在文档生成完成之前发送的所有后续请求中。使用同步请求时（`async` 参数设置为 `false`），不需要该参数。                                                  |
+| sign      | boolean \| object | 非必填 | 是否使用 `FileConverter.converter.signing` [服务器设置](../get-started/configuration/server-config/server-config.md#converter)中的服务器证书对输出的 PDF 文件签名。传入 `true`，或传入包含 `reason` 和 `location` 字符串的对象，以代替 `signing.meta` 中的值写入签名。脚本必须只创建一个 PDF 文件。如果请求包含令牌，则仅使用令牌中的 `sign` 值。此参数从版本 10.0.5 开始可用。 |
 | token     | string  | 配置要求       | 以[令牌](./signature/request/token-in-body.md#document-builder)的形式添加到 **ONLYOFFICE 文档**配置的加密签名。                                                                                                                                                                                                     |
 | url       | string  | 必填           |  `.js` 脚本文件的绝对 URL。                                                                                                                                                                                                                                                                                                            |
 
@@ -266,6 +267,46 @@ curl -X POST "https://documentserver/docbuilder" \
 
 有关文档比较的更多详细信息，请参阅[文档比较](../../document-builder/using-cli/comparing-documents.md)。
 
+### 对输出的 PDF 文件签名 {#signing-the-output-pdf-file}
+
+从版本 10.0.5 开始，可以使用服务器证书对脚本创建的 PDF 文件签名。脚本必须只创建一个 PDF 文件：
+
+```js
+builder.CreateFile("docx");
+const doc = Api.GetDocument();
+const paragraph = doc.GetElement(0);
+paragraph.AddText("Approved contract");
+builder.SaveFile("pdf", "contract.pdf");
+builder.CloseFile();
+```
+
+```bash
+curl -X POST "https://documentserver/docbuilder" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "async": false,
+    "url": "https://example.com/url-to-example-script.js",
+    "sign": {
+      "reason": "Approved",
+      "location": "Riga"
+    }
+  }'
+```
+
+**响应：**
+
+```json
+{
+  "key": "af86C7e71Ca8",
+  "urls": {
+    "contract.pdf": "https://documentserver/contract.pdf"
+  },
+  "end": true
+}
+```
+
+要使用 `FileConverter.converter.signing.meta` [服务器设置](../get-started/configuration/server-config/server-config.md#converter)中的 `reason` 和 `location` 值，请传入 `"sign": true`。如果签名失败，响应中将包含 `-3` 错误。
+
 ## 以文件形式发送脚本 {#sending-the-script-as-a-file}
 
 从 10.0 版本开始，可以直接在请求中发送 `.js` 脚本文件，而不是其 URL。脚本通过 `multipart/form-data` 格式的 POST 请求发送到 `https://documentserver/docbuilder/from-file` 地址。
@@ -275,7 +316,7 @@ curl -X POST "https://documentserver/docbuilder" \
 | 部分   | 类型   | 是否必填 | 描述 |
 | ------ | ------ | -------- | ---- |
 | file   | file   | 必填     | `.js` 脚本文件。只能发送一个文件。文件大小受[服务器设置](../get-started/configuration/server-config/server-config.md#converter) `FileConverter.converter.maxDownloadBytes` 限制。超出限制的文件将被拒绝，并返回 HTTP 413 状态码。仅在通过 `key` 检查异步请求状态时可以省略该文件。 |
-| params | string | 必填     | JSON 对象形式的请求参数：`argument`、`async` 和 `key`。不使用 `url` 参数。如果参数通过令牌发送，则可以省略 `params` 部分。 |
+| params | string | 必填     | JSON 对象形式的请求参数：`argument`、`async`、`key` 和 `sign`。不使用 `url` 参数。如果参数通过令牌发送，则可以省略 `params` 部分。 |
 | token  | string | 非必填   | 包含请求参数的令牌。令牌也可以作为 `params` 部分的 `token` 字段发送，或通过 `Authorization` 标头发送。启用令牌验证后，参数仅从令牌中获取。令牌的有效负载必须包含值为 `docbuilder` 的 `operation` 字段，且不得包含 `url` 字段。 |
 
 </APITable>
@@ -309,4 +350,5 @@ curl -X POST "https://documentserver/docbuilder/from-file" \
 | -3       | 文档生成错误。                     |
 | -4       | 下载要生成的文档文件时出错。       |
 | -6       | 访问文档生成结果数据库时出错。     |
+| -7       | 请求参数无效，例如为未只创建一个 PDF 文件的脚本指定了 `sign`。 |
 | -8       | 令牌无效。                         |

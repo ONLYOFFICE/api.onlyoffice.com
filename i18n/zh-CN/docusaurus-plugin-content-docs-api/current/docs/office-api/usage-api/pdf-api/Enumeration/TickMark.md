@@ -15,7 +15,7 @@
 
 ## 示例
 
-为垂直坐标轴指定 “cross” 主刻度线类型。
+为垂直坐标轴指定 "cross" 主刻度线类型。
 
 ```javascript editor-pdf
 // How do I set the major tick mark type of a chart?

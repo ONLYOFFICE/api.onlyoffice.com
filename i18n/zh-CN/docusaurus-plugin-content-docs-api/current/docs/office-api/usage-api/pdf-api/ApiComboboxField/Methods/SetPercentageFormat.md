@@ -14,7 +14,7 @@ expression.SetPercentageFormat(decimalPlaces, separatorStyle);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| decimalPlaces | 必需 | number |  | 小数点后的位数。 |
+| decimalPlaces | 必需 | number |  | 小数点后的位数（非负整数）。 |
 | separatorStyle | 必需 | [NumberSepStyle](../../Enumeration/NumberSepStyle.md) |  | 数字分隔符样式。 |
 
 ## 返回值

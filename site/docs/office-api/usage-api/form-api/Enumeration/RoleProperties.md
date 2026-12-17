@@ -10,7 +10,7 @@ Object
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| color | string | The role color. |
+| color | [ApiColor](../../document-api/ApiColor/ApiColor.md) \| string | The role color. |
 
 ## Example
 
@@ -21,6 +21,6 @@ Create properties and add a new role with the specified properties.
 
 // Add a "customer" role with the specified color.
 
-let rolePr = {"color": "#ffefbf"};
+let rolePr = {"color": Api.RGB(255, 239, 191)};
 formRoles.Add("customer", rolePr);
 ```

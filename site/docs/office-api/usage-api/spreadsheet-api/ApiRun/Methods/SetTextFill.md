@@ -1,13 +1,13 @@
 # SetTextFill
 
-Sets the text fill to the current text run.
+Sets the text fill to the current text run. This method is the same as [ApiTextPr#SetFill](../../ApiTextPr/Methods/SetFill.md).
 
 Inherited from [ApiTextPr.SetTextFill](../../ApiTextPr/Methods/SetTextFill.md).
 
 ## Syntax
 
 ```javascript
-expression.SetTextFill(oApiFill);
+expression.SetTextFill(fill);
 ```
 
 `expression` - A variable that represents an [ApiRun](../ApiRun.md) class.
@@ -16,7 +16,7 @@ expression.SetTextFill(oApiFill);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| oApiFill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the text color. |
+| fill | Required | [ApiFill](../../ApiFill/ApiFill.md) |  | The color or pattern used to fill the text color. |
 
 ## Returns
 

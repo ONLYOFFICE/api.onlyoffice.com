@@ -1,6 +1,6 @@
 # SetFirstPriority
 
-将当前条件格式规则的优先级值设置为“1”，使其在工作表上的所有其他规则之前计算。
+将当前条件格式规则的优先级值设置为"1"，使其在工作表上的所有其他规则之前计算。
 
 ## 语法
 
@@ -37,8 +37,8 @@ worksheet.GetRange("A4").SetValue(45);
 let range = worksheet.GetRange("A2:A4");
 let formatConditions = range.GetFormatConditions();
 
-let iconCondition = formatConditions.AddIconSetCondition();
 let dataBarCondition = formatConditions.AddDatabar();
+let iconCondition = formatConditions.AddIconSetCondition();
 
 worksheet.GetRange("B1").SetValue("Priority before: " + iconCondition.GetPriority());
 

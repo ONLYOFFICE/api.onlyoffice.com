@@ -11,7 +11,7 @@ Inherited from [ApiDrawing.SetPosition](../../ApiDrawing/Methods/SetPosition.md)
 ## Syntax
 
 ```javascript
-expression.SetPosition(nFromCol, nColOffset, nFromRow, nRowOffset);
+expression.SetPosition(fromCol, colOffset, fromRow, rowOffset);
 ```
 
 `expression` - A variable that represents an [ApiShape](../ApiShape.md) class.
@@ -20,10 +20,10 @@ expression.SetPosition(nFromCol, nColOffset, nFromRow, nRowOffset);
 
 | **Name** | **Required/Optional** | **Data type** | **Default** | **Description** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| nFromCol | Required | number |  | The number of the column where the beginning of the drawing object will be placed. |
-| nColOffset | Required | [EMU](../../Enumeration/EMU.md) |  | The offset from the nFromCol column to the left part of the drawing object measured in English measure units. |
-| nFromRow | Required | number |  | The number of the row where the beginning of the drawing object will be placed. |
-| nRowOffset | Required | [EMU](../../Enumeration/EMU.md) |  | The offset from the nFromRow row to the upper part of the drawing object measured in English measure units. |
+| fromCol | Required | number |  | The number of the column where the beginning of the drawing object will be placed. |
+| colOffset | Required | [EMU](../../Enumeration/EMU.md) |  | The offset from the fromCol column to the left part of the drawing object measured in English measure units. |
+| fromRow | Required | number |  | The number of the row where the beginning of the drawing object will be placed. |
+| rowOffset | Required | [EMU](../../Enumeration/EMU.md) |  | The offset from the fromRow row to the upper part of the drawing object measured in English measure units. |
 
 ## Returns
 

@@ -24,6 +24,7 @@
 | [GetBackground](./Methods/GetBackground.md) | [ApiFill](../ApiFill/ApiFill.md) \| null | 返回当前幻灯片母版的背景填充。 |
 | [GetClassType](./Methods/GetClassType.md) | "master" | 返回 ApiMaster 类的类型。 |
 | [GetDrawingsByPlaceholderType](./Methods/GetDrawingsByPlaceholderType.md) | [Drawing](../Enumeration/Drawing.md)[] | 按指定的占位符类型返回绘图数组。 |
+| [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前幻灯片母版的内部 ID。内部 ID 仅在当前编辑会话中有效：在演示文稿打开期间保持不变，但不会保存到文件中，重新打开演示文稿后可能会不同。 |
 | [GetLayout](./Methods/GetLayout.md) | [ApiLayout](../ApiLayout/ApiLayout.md) \| null | 按位置返回指定幻灯片母版的版式。 |
 | [GetLayoutByType](./Methods/GetLayoutByType.md) | [ApiLayout](../ApiLayout/ApiLayout.md) \| null | 返回与幻灯片母版的指定版式类型对应的版式。 |
 | [GetLayoutsCount](./Methods/GetLayoutsCount.md) | number | 返回版式对象的数量。 |

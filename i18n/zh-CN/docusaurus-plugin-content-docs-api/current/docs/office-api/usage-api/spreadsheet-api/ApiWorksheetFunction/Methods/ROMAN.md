@@ -15,7 +15,7 @@ expression.ROMAN(arg1, arg2);
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | arg1 | 必需 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 一个大于或等于 1 且小于 3999 的数值。 |
-| arg2 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 罗马数字类型：**0** - 经典、**1** - 更简洁、**2** - 更简洁、**3** - 更简洁、**4** - 简化。 |
+| arg2 | 可选 | [ApiRange](../../ApiRange/ApiRange.md) \| [ApiName](../../ApiName/ApiName.md) \| number |  | 罗马数字类型：**0**：经典、**1**：更简洁、**2**：更简洁、**3**：更简洁、**4**：简化。 |
 
 ## 返回值
 

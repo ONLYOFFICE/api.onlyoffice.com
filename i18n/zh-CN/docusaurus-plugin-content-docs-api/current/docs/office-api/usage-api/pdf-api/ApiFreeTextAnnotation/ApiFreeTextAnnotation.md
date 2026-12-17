@@ -17,7 +17,7 @@ ApiFreeTextAnnotation 是 [ApiBaseAnnotation](../ApiBaseAnnotation/ApiBaseAnnota
 | [GetBorderEffectIntensity](./Methods/GetBorderEffectIntensity.md) | number | 获取批注边框效果强度。 |
 | [GetBorderEffectStyle](./Methods/GetBorderEffectStyle.md) | [AnnotBorderEffectStyle](../Enumeration/AnnotBorderEffectStyle.md) | 获取批注边框效果样式。 |
 | [GetBorderStyle](./Methods/GetBorderStyle.md) | [AnnotBorderStyle](../Enumeration/AnnotBorderStyle.md) | 获取批注边框样式。 |
-| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) | 获取批注边框宽度。 |
+| [GetBorderWidth](./Methods/GetBorderWidth.md) | [pt](../Enumeration/pt.md) \| null \| undefined | 获取批注边框宽度。 |
 | [GetCallout](./Methods/GetCallout.md) | [FreeTextCallout](../Enumeration/FreeTextCallout.md) \| null \| undefined | 获取批注标注。 |
 | [GetClassType](./Methods/GetClassType.md) | "freeTextAnnot" | 返回 ApiFreeTextAnnotation 类的类型。 |
 | [GetContent](./Methods/GetContent.md) | [ApiRichContent](../ApiRichContent/ApiRichContent.md) | 获取批注富文本内容。 |
@@ -30,7 +30,7 @@ ApiFreeTextAnnotation 是 [ApiBaseAnnotation](../ApiBaseAnnotation/ApiBaseAnnota
 | [GetIntent](./Methods/GetIntent.md) | [FreeTextIntent](../Enumeration/FreeTextIntent.md) | 获取此批注的意图类型。 |
 | [GetInternalId](./Methods/GetInternalId.md) | string | 返回当前注释的内部 ID。 |
 | [GetModDate](./Methods/GetModDate.md) | number | 获取批注最后修改日期。 |
-| [GetOpacity](./Methods/GetOpacity.md) | string | 获取批注不透明度。 |
+| [GetOpacity](./Methods/GetOpacity.md) | [percentage](../Enumeration/percentage.md) | 获取批注不透明度。 |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | 获取批注位置。 |
 | [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | 获取注释矩形。 |
 | [GetRectDiff](./Methods/GetRectDiff.md) | [Rect](../Enumeration/Rect.md) | 获取批注矩形差值。 |

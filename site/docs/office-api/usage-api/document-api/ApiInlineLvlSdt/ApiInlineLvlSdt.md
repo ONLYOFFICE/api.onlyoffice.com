@@ -27,8 +27,8 @@ The following table lists the available methods.
 | [GetElement](./Methods/GetElement.md) | [ParagraphContent](../Enumeration/ParagraphContent.md) \| null \| undefined | Returns an element of the current inline text content control using the position specified. |
 | [GetElementIndex](./Methods/GetElementIndex.md) | Number | Returns the position (index) of the specified element within the current inline content control. |
 | [GetElementsCount](./Methods/GetElementsCount.md) | number | Returns a number of elements in the current inline text content control. |
-| [GetId](./Methods/GetId.md) | string | Returns a unique ID for the current content control. |
-| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current content control. |
+| [GetId](./Methods/GetId.md) | number | Returns a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiInlineLvlSdt#GetInternalId](../ApiInlineLvlSdt/Methods/GetInternalId.md) method. |
+| [GetInternalId](./Methods/GetInternalId.md) | string | Returns an internal ID of the current content control. The internal ID is valid only for the current editing session: it stays the same while the document is open, but it is not saved to the file and can be different after the document is reopened. To get the ID which is saved to the file, use the [ApiInlineLvlSdt#GetId](../ApiInlineLvlSdt/Methods/GetId.md) method. |
 | [GetLabel](./Methods/GetLabel.md) | number | Returns the label attribute for the current container. |
 | [GetLock](./Methods/GetLock.md) | [SdtLock](../Enumeration/SdtLock.md) | Returns the lock type of the current container. |
 | [GetParent](./Methods/GetParent.md) | [ParagraphLikeContainer](../Enumeration/ParagraphLikeContainer.md) \| null \| undefined | Returns the parent element (a paragraph or an inline content control) that directly contains the current inline content control. |
@@ -48,6 +48,8 @@ The following table lists the available methods.
 | [IsForm](./Methods/IsForm.md) | boolean | Checks if the content control is a form. |
 | [IsPicture](./Methods/IsPicture.md) | boolean | Checks whether the content control is a picture control. |
 | [MoveCursorOutside](./Methods/MoveCursorOutside.md) | boolean | Places a cursor before/after the current content control. |
+| [MoveCursorToEnd](./Methods/MoveCursorToEnd.md) | boolean | Moves the cursor to the end of the current content control. The cursor is placed inside the content control. To place it before or after the content control, use the MoveCursorOutside method. |
+| [MoveCursorToStart](./Methods/MoveCursorToStart.md) | boolean | Moves the cursor to the start of the current content control. The cursor is placed inside the content control. To place it before or after the content control, use the MoveCursorOutside method. |
 | [Push](./Methods/Push.md) | boolean | Adds an element to the end of inline text content control. |
 | [RemoveAllElements](./Methods/RemoveAllElements.md) | boolean | Removes all the elements from the current inline text content control. |
 | [RemoveElement](./Methods/RemoveElement.md) | boolean | Removes an element using the position specified from the current inline text content control. |
@@ -63,7 +65,7 @@ The following table lists the available methods.
 | [SetDataBinding](./Methods/SetDataBinding.md) | boolean | Sets the data binding for the current content control. |
 | [SetDate](./Methods/SetDate.md) | boolean | Sets the value for the datepicker content control. |
 | [SetDateFormat](./Methods/SetDateFormat.md) | boolean | Sets the date format for the datepicker content control. |
-| [SetId](./Methods/SetId.md) | boolean | Specifies a unique ID for the current content control. |
+| [SetId](./Methods/SetId.md) | boolean | Specifies a unique ID for the current content control. This ID is saved to the file, unlike the internal ID returned by the [ApiInlineLvlSdt#GetInternalId](../ApiInlineLvlSdt/Methods/GetInternalId.md) method. |
 | [SetLabel](./Methods/SetLabel.md) | boolean | Adds a string label to the current inline text content control. |
 | [SetLock](./Methods/SetLock.md) | boolean | Sets the lock to the current inline text content control: |
 | [SetPicture](./Methods/SetPicture.md) | boolean | Sets the content (image) for the picture content control. |

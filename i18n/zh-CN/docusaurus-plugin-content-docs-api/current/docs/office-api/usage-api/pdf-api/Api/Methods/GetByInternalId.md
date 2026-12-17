@@ -1,6 +1,6 @@
 # GetByInternalId
 
-通过内部 ID 返回对象。
+通过内部 ID 返回对象。内部 ID 仅在当前编辑会话中有效：在文档打开期间保持不变，但不会保存到文件中，重新打开文档后可能会不同。
 
 ## 语法
 
@@ -22,19 +22,31 @@ expression.GetByInternalId(id);
 
 ## 示例
 
-在 PDF 中按内部 ID 获取对象。
+通过内部 ID 查找段落并在 PDF 中显示其文本。
 
 ```javascript editor-pdf
-// Useful for finding a PDF API object by its internal identifier.
+// Pass the ID returned by GetInternalId to get the same paragraph back in a PDF.
 
-// Create a field, get its internal ID, and retrieve the same field by that ID.
+// Find a paragraph by an internal ID that stays valid only while the PDF is open.
 
-let doc = Api.GetDocument();
-let page = doc.GetPage(0);
-let textField = Api.CreateTextField([10, 10, 160, 30]);
-page.AddObject(textField);
+const doc = Api.GetDocument();
+const page = doc.GetPage(0);
 
-let internalId = textField.GetInternalId();
-let fieldById = Api.GetByInternalId(internalId);
-fieldById.SetValue("Field was found by internal ID");
+const fill = Api.CreateSolidFill(Api.RGB(255, 111, 61));
+const stroke = Api.CreateStroke(0, Api.CreateNoFill());
+const shape = Api.CreateShape('rect', Api.MillimetersToEmus(300), Api.MillimetersToEmus(130), fill, stroke);
+shape.SetPosition(Api.MillimetersToEmus(20), Api.MillimetersToEmus(35));
+const docContent = shape.GetContent();
+const paragraph = docContent.GetElement(0);
+paragraph.AddText('Original paragraph text.');
+
+const internalId = paragraph.GetInternalId();
+const found = Api.GetByInternalId(internalId);
+
+const resultParagraph = Api.CreateParagraph();
+resultParagraph.AddText('Found object class type: ' + found.GetClassType());
+resultParagraph.AddLineBreak();
+resultParagraph.AddText('Found paragraph text: ' + found.GetText());
+docContent.Push(resultParagraph);
+page.AddObject(shape);
 ```

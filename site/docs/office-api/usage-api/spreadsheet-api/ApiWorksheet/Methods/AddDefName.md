@@ -16,7 +16,7 @@ expression.AddDefName(sName, sRef, isHidden);
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sName | Required | string |  | The range name. |
 | sRef | Required | string |  | Must contain the sheet name, followed by sign ! and a range of cells. Example: "Sheet1!$A$1:$B$2". |
-| isHidden | Required | boolean |  | Defines if the range name is hidden or not. |
+| isHidden | Optional | boolean | false | Defines if the range name is hidden or not. |
 
 ## Returns
 

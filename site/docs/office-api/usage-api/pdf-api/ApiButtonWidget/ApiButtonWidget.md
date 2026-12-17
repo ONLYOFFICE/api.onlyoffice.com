@@ -26,8 +26,8 @@ The following table lists the available methods.
 | [GetLayout](./Methods/GetLayout.md) | [ButtonLayout](../Enumeration/ButtonLayout.md) | Gets button widget layout type |
 | [GetParent](./Methods/GetParent.md) | [ApiField](../Enumeration/ApiField.md) | Gets parent field. |
 | [GetPosition](./Methods/GetPosition.md) | [Point](../Enumeration/Point.md) | Gets widget position. |
-| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Sets field rect. |
-| [GetScaleHow](./Methods/GetScaleHow.md) | [ButtonScaleHow](../Enumeration/ButtonScaleHow.md) | Gets button widget scale when type |
+| [GetRect](./Methods/GetRect.md) | [Rect](../Enumeration/Rect.md) | Gets widget rect. |
+| [GetScaleHow](./Methods/GetScaleHow.md) | [ButtonScaleHow](../Enumeration/ButtonScaleHow.md) | Gets button widget scale how type |
 | [GetScaleWhen](./Methods/GetScaleWhen.md) | [ButtonScaleWhen](../Enumeration/ButtonScaleWhen.md) | Gets button widget scale when type |
 | [GetTextAlign](./Methods/GetTextAlign.md) | [WidgetTextAlign](../Enumeration/WidgetTextAlign.md) \| undefined | Gets widget text alignment. |
 | [GetTextColor](./Methods/GetTextColor.md) | [ApiColor](../ApiColor/ApiColor.md) \| null \| undefined | Gets widget text color. |

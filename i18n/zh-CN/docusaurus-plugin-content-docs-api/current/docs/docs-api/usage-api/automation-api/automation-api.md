@@ -19,7 +19,7 @@ sidebar_position: -2
 | 用例 | 描述 |
 | -------- | ----------- |
 | [处理评论](../../samples/automation-api/working-with-comments.md) | 在自定义界面中收集和显示所有文档评论。从您自己的 UI 添加、删除和导航评论。 |
-| [管理审阅修订](../../samples/automation-api/working-with-review-changes.md) | 从外部控制审阅流程——从自定义面板接受或拒绝修订并在修订之间导航。 |
+| [管理审阅修订](../../samples/automation-api/working-with-review-changes.md) | 在自定义面板中按文档顺序显示文档的审阅修订和批注，并在面板中逐一接受、拒绝或解决它们。 |
 | [填写表单](../../samples/automation-api/filling-out-the-form.md) | 使用外部数据自动填充表单字段。在您的界面和文档之间实时同步表单值。 |
 | [使用内容控件](../../samples/automation-api/working-with-content-controls.md) | 添加不同类型的内容控件，并从外部 UI 查看其属性。 |
 | [处理水印](../../samples/automation-api/working-with-watermark.md) | 从自定义面板更改绘制在文档页面上的水印：文本、颜色、不透明度和角度。 |
