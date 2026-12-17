@@ -11,7 +11,7 @@ In the examples below, `example.com` represents the server where your **document
 ## Incoming request
 
 :::note
-Starting from version 10.0, the token of an incoming request can contain the `operation` field with the type of the request: `command` for the **document command service**, `converter` for the **document conversion service**, and `docbuilder` for the **document builder service**. If the field is present, it must match the service the request is sent to. These services also no longer accept the token from the editor configuration. How strictly the token is checked is set by the `services.CoAuthoring.token.purposeCheck` [server setting](../../../get-started/configuration/server-config/server-config.md#token).
+Starting from version 10.0, the token of an incoming request can contain the `operation` field with the type of the request: `command` for the **document command service**, `converter` for the **document conversion service**, and `docbuilder` for the **document builder service**. We recommend adding this field. If it is present, it must match the service the request is sent to. Without it, the **document command service** and the **document builder service** accept a token only with the parameters listed for their requests. The field is required for the [/converter/from-file](../../conversion-api/request-from-file.md) and [/docbuilder/from-file](../../document-builder-api.md#sending-the-script-as-a-file) requests, and for all these requests if the `services.CoAuthoring.token.purposeCheck` [server setting](../../../get-started/configuration/server-config/server-config.md#token) is `strict`. These services also no longer accept the token from the editor configuration.
 :::
 
 :::warning

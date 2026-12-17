@@ -36,7 +36,7 @@ import APITable from '@site/src/components/APITable/APITable';
 | --------- | ---- | -------- | ----------- |
 | async | boolean | optional | 转换请求类型：异步与否。支持的值：**true**，**false**。使用异步请求类型时，响应立即形成。在这种情况下，要获得结果，必须在转换完成之前发送不更改参数的请求。默认值为 **false**。 |
 | codePage | integer | optional | 从 *csv* 或 *txt* 格式转换时的文件编码。主要支持的值：**932**：日语（Shift-JIS），**950**：繁体中文（Big5），**1250**：中欧（Windows），**1251**：西里尔字母（Windows），**65001** - Unicode（UTF-8）。您可以在[此文件](https://github.com/ONLYOFFICE/server/blob/master/Common/sources/commondefines.js)中找到所有支持的值。 |
-| delimiter | integer | optional | 从 *csv* 格式转换时用于分隔值的定界符。支持的值：**0**：没有定界符，**1**：制表符，**2**：分号，**3**：冒号，**4**：逗号，**5**：空格。 |
+| delimiter | integer | optional | 从 *csv* 或 *tsv* 格式转换或转换为这些格式时用于分隔值的定界符。支持的值：**0**：没有定界符，**1**：制表符，**2**：分号，**3**：冒号，**4**：逗号，**5**：空格。*tsv* 的默认值为 **1**，*csv* 的默认值为 **4**。 |
 | documentLayout | object | optional | 文档布局，该布局指定参数，用于说明将表单打印为 *pdf* 文档还是图像。 |
 | documentLayout.drawPlaceHolders | boolean | optional | 是否将绘制占位符。 |
 | documentLayout.drawFormHighlight | boolean | optional | 表单是否突出显示。 |
@@ -50,6 +50,8 @@ import APITable from '@site/src/components/APITable/APITable';
 | pdf | object | optional | 将文档文件转换为 pdf 的设置。 |
 | pdf.form | boolean | optional | 文档是否转换为 *pdf* 格式（**true**）或常规 *pdf* 文件（**false**）。如果省略此参数，则不会更改文档内容。 |
 | pdf.version | string | optional | 输出 *pdf* 文件的 PDF/A 版本：**PDF/A-1a** 或 **PDF/A-2a**。其他 PDF/A 版本将替换为最接近的支持版本。从版本 10.0.5 开始可用。 |
+| pdfLayout | object | optional | 将 *pdf* 文件转换为 *pdf* 的设置。从版本 9.3 开始可用。 |
+| pdfLayout.content | string | optional | 输出 *pdf* 文件的内容，与 PDF 编辑器**打印**对话框中的选项相同：**doc**：带表单字段的文档，**docAndMarkups**：带所有批注的文档，**docAndStamps**：带图章和表单字段的文档，**formsOnly**：仅表单字段。 |
 | region | string | optional | 从*电子表格*格式转换为 *pdf* 时货币、日期和时间的默认显示格式。使用四个字母（**en-US**、**fr-FR** 等）语言代码设置。默认值为 **en-US**。 |
 | spreadsheetLayout | object | optional | 将电子表格转换为 pdf 的设置。 |
 | spreadsheetLayout.fitToHeight | integer | optional | 设置转换区域的高度，以页数为单位。默认值为 **0**。 |
@@ -75,7 +77,7 @@ import APITable from '@site/src/components/APITable/APITable';
 | title | string | optional | 转换后的文件名。 |
 | token | string | required by configuration | 以[令牌](../signature/request/token-in-body.md#convert-document)的形式添加到 **ONLYOFFICE 文档**配置的加密签名。 |
 | url | string | required | 要转换的文档的绝对 URL。使用本地链接时请务必添加[令牌](../../get-started/how-it-works/security.md)。否则会出现错误。 |
-| watermark | object | optional | 一个 JSON 对象，其中包含水印的[属性](../../../plugins/interacting-with-editors/document-api/Enumeration/watermark_on_draw.md)，在转换过程中将其插入到 pdf 和图像文件中。 |
+| watermark | object | optional | 一个 JSON 对象，其中包含水印的[属性](../../../plugins/interacting-with-editors/document-api/Enumeration/watermark_on_draw.md)，在转换过程中将其插入到 pdf 和图像文件中。从版本 10.0.5 开始，如果指定了 `draw-on` 字段，则仅当其包含 `download` 时才插入水印。 |
 
 </APITable>
 
