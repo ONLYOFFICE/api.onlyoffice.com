@@ -87,13 +87,13 @@ To show the plugin modal window / panel in the editor, use the **show** method.
 newWindow.show(variation);
 ```
 
-You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`.
+You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`, which the **show** method calls. Pass the ID of a `PluginWindow` object and add the `windowID` parameter with this ID to the window URL: **show** does it automatically, and without it the window page does not connect to the plugin.
 
 **Parameters**:
 
 | Name      | Type        | Description                        |
 | --------- | ----------- | ---------------------------------- |
-| frameId   | `string`    | The frame ID.                      |
+| frameId   | `string`    | The window ID (`newWindow.id`).    |
 | variation | `variation` | The modal window / panel settings. |
 
 **Returns**: This method doesn't return any data.
@@ -102,7 +102,7 @@ You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`.
 
 ```ts
 const variation = {
-  url: location.href.replace(file, "modal.html"),
+  url: getFullUrl("modal.html") + "?windowID=" + newWindow.id,
   description: window.Asc.plugin.tr("Warning"),
   isVisual: true,
   isModal: true,
@@ -119,7 +119,7 @@ const variation = {
     },
   ],
 };
-window.Asc.plugin.executeMethod("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", variation]);
+window.Asc.plugin.executeMethod("ShowWindow", [newWindow.id, variation]);
 ```
 
 ## Activating a window
@@ -128,16 +128,16 @@ To activate (move forward) the plugin window / panel, use the **ActivateWindow**
 
 **Parameters**:
 
-| Name    | Type     | Description   |
-| ------- | -------- | ------------- |
-| frameId | `string` | The frame ID. |
+| Name    | Type     | Description                                                 |
+| ------- | -------- | ----------------------------------------------------------- |
+| frameId | `string` | The window ID, or the plugin GUID to open the plugin panel. |
 
 **Returns**: This method doesn't return any data.
 
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("ActivateWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}"]);
+window.Asc.plugin.executeMethod("ActivateWindow", [newWindow.id]);
 ```
 
 ## Interacting with a window
@@ -150,7 +150,7 @@ You can send an event to the plugin when the mouse button is moved inside the pl
 
 | Name    | Type     | Description       |
 | ------- | -------- | ----------------- |
-| frameId | `string` | The frame ID.     |
+| frameId | `string` | The window ID.    |
 | x       | `number` | The X coordinate. |
 | y       | `number` | The Y coordinate. |
 
@@ -159,7 +159,7 @@ You can send an event to the plugin when the mouse button is moved inside the pl
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseMoveWindow", [newWindow.id, 70, 40]);
 ```
 
 ### MouseUpWindow
@@ -170,7 +170,7 @@ You can send an event to the plugin when the mouse button is released inside the
 
 | Name    | Type     | Description       |
 | ------- | -------- | ----------------- |
-| frameId | `string` | The frame ID.     |
+| frameId | `string` | The window ID.    |
 | x       | `number` | The X coordinate. |
 | y       | `number` | The Y coordinate. |
 
@@ -179,7 +179,7 @@ You can send an event to the plugin when the mouse button is released inside the
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("MouseUpWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseUpWindow", [newWindow.id, 70, 40]);
 ```
 
 ### ResizeWindow
@@ -188,19 +188,19 @@ You can resize the plugin modal window by using the **ResizeWindow** method of `
 
 **Parameters**:
 
-| Name    | Type     | Description             |
-| ------- | -------- | ----------------------- |
-| frameId | `string` | The frame ID.           |
-| size    | `number` | The frame size.         |
-| minSize | `number` | The frame minimum size. |
-| maxSize | `number` | The frame maximum size. |
+| Name    | Type       | Description                               |
+| ------- | ---------- | ----------------------------------------- |
+| frameId | `string`   | The window ID.                            |
+| size    | `number[]` | The window size: [width, height].         |
+| minSize | `number[]` | The window minimum size: [width, height]. |
+| maxSize | `number[]` | The window maximum size: [width, height]. |
 
 **Returns**: This method doesn't return any data.
 
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("ResizeWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 392, 392, 392]);
+window.Asc.plugin.executeMethod("ResizeWindow", [newWindow.id, [392, 147], [392, 147], [392, 147]]);
 ```
 
 ### resizeWindow
@@ -274,7 +274,7 @@ You can send a message to the plugin modal window / panel by using the **SendToW
 
 | Name     | Type     | Description     |
 | -------- | -------- | --------------- |
-| windowID | `string` | The frame ID.   |
+| windowID | `string` | The window ID.  |
 | name     | `string` | The event name. |
 | data     | `object` | The event data. |
 
@@ -283,7 +283,7 @@ You can send a message to the plugin modal window / panel by using the **SendToW
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("SendToWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", "onWindowMessage", {config: oConfig}]);
+window.Asc.plugin.executeMethod("SendToWindow", [newWindow.id, "onWindowMessage", {config: oConfig}]);
 ```
 
 ### attachEditorEvent
@@ -313,9 +313,9 @@ To close the plugin window / panel, use the **CloseWindow** method of `window.As
 
 **Parameters**:
 
-| Name    | Type     | Description   |
-| ------- | -------- | ------------- |
-| frameId | `string` | The frame ID. |
+| Name    | Type     | Description    |
+| ------- | -------- | -------------- |
+| frameId | `string` | The window ID. |
 
 **Returns**: This method doesn't return any data.
 
