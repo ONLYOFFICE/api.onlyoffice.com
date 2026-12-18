@@ -28,6 +28,7 @@
 * Fixed the `formsubmit` WOPI action description: form filling requires write permission
 * Removed the outdated 20-connection live viewer limit for the open source version
 * Replaced the link to the deprecated `request` library in the server configuration default request section
+* Fixed the `ShowWindow` and `ActivateWindow` plugin examples to pass the `PluginWindow` ID, and noted that the window URL needs the `windowID` parameter
 
 ## 10.4.0
 
