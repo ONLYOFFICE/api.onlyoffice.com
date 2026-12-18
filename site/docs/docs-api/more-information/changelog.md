@@ -15,6 +15,10 @@ The list of changes of ONLYOFFICE Docs API.
 - Added the [sign](../additional-api/document-builder-api.md#signing-the-output-pdf-file) parameter to the Document Builder API, which signs the output PDF file with the server certificate. Before, the server signed only the forms submitted from the editor.
 - Added the `pdf.version` parameter to the [conversion request](../additional-api/conversion-api/request.md), which sets the PDF/A version of the output *pdf* file: **PDF/A-1a** or **PDF/A-2a**. Other PDF/A versions are replaced with the closest supported one.
 - The `PDFVer` parameter of the [WOPI conversion API](../using-wopi/conversion-api.md) now supports **PDF/A-1a** as well as **PDF/A-2a**. Other PDF/A versions are replaced with the closest supported one. Before, only PDF/A-2a was supported.
+- Added the `/hosting/convert-to` endpoint to the [WOPI conversion API](../using-wopi/conversion-api.md). The `/cool/convert-to` and `/lool/convert-to` endpoints are still supported.
+- Added the `aiToolsVersion` parameter to the response of the [version](../additional-api/command-service/version.md) command. It contains the version of the installed AI Tools, or **null** if AI Tools is not installed or turned off.
+- The [watermark](../additional-api/conversion-api/request.md#watermark) of the conversion request is now inserted only if its `draw-on` field contains `download`, when this field is specified.
+- The [IP filter](../using-wopi/overview.md#ip-filter) rules can now contain a port, such as `wopi.example.com:8080`. A rule with a port applies only to the requests sent to this port.
 
 ## Version 10.0
 
@@ -53,6 +57,11 @@ The list of changes of ONLYOFFICE Docs API.
 - Removed the deprecated `editorConfig.customization.commentAuthorOnly` field.
 - Added the `roles` parameter to the [onStartFilling](../usage-api/config/events.md#onstartfilling) event with role and user information.
 - Fixed a memory leak in the [destroyEditor](../usage-api/methods.md#destroyeditor) method that prevented full cleanup.
+
+## Version 9.3
+
+- Added the [pdfLayout](../additional-api/conversion-api/request.md#pdfLayout) parameter to the conversion request, which sets the content of the output *pdf* file when converting a *pdf* file to *pdf*, as in the **Print** dialog of the PDF editor.
+- The file type lists in the [WOPI configuration](../using-wopi/config.md), such as `wopi.wordView`, are now empty by default, and the file types are taken from the *onlyoffice-docs-formats.json* file. A non-empty list replaces these file types.
 
 ## Version 9.1
 
