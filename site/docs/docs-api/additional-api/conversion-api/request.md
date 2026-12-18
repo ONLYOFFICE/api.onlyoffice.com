@@ -36,7 +36,7 @@ Starting from version 10.0, you can also send the file itself in the request ins
 | --------- | ---- | -------- | ----------- |
 | async | boolean | optional | The conversion request type: asynchronous or not. Supported values: **true**, **false**. When the asynchronous request type is used, the response is formed instantly. In this case to get the result it is necessary to send requests without parameter change until the conversion is finished. The default value is **false**. |
 | codePage | integer | optional | The file encoding when converting from *csv* or *txt* format. Main supported values: **932** - Japanese (Shift-JIS), **950** - Chinese Traditional (Big5), **1250** - Central European (Windows), **1251** - Cyrillic (Windows), **65001** - Unicode (UTF-8). You can find all the supported values [in this file](https://github.com/ONLYOFFICE/server/blob/master/Common/sources/commondefines.js). |
-| delimiter | integer | optional | The delimiter characters for separating values when converting from *csv* format. Supported values: **0** - no delimiter, **1** - tab, **2** - semicolon, **3** - colon, **4** - comma, **5** - space. |
+| delimiter | integer | optional | The delimiter characters for separating values when converting from or to *csv* or *tsv* format. Supported values: **0** - no delimiter, **1** - tab, **2** - semicolon, **3** - colon, **4** - comma, **5** - space. The default value is **1** for *tsv* and **4** for *csv*. |
 | documentLayout | object | optional | The document layout which specifies parameters for printing forms as *pdf* documents or images. |
 | documentLayout.drawPlaceHolders | boolean | optional | Whether placeholders will be drawn or not. |
 | documentLayout.drawFormHighlight | boolean | optional | Whether forms will be highlighted or not. |
@@ -50,6 +50,8 @@ Starting from version 10.0, you can also send the file itself in the request ins
 | pdf | object | optional | The settings for converting document files to pdf. |
 | pdf.form | boolean | optional | Whether the document will be converted to the *pdf* form (**true**) or to a regular *pdf* file (**false**). If this parameter is omitted, the document contents will not be changed. |
 | pdf.version | string | optional | The PDF/A version of the output *pdf* file: **PDF/A-1a** or **PDF/A-2a**. Other PDF/A versions are replaced with the closest supported one. Available from version 10.0.5. |
+| pdfLayout | object | optional | The settings for converting a *pdf* file to *pdf*. Available from version 9.3. |
+| pdfLayout.content | string | optional | The content of the output *pdf* file, as in the **Print** dialog of the PDF editor: **doc** - the document with the form fields, **docAndMarkups** - the document with all annotations, **docAndStamps** - the document with the stamps and form fields, **formsOnly** - the form fields only. |
 | region | string | optional | The default display format for currency and date and time when converting from *Spreadsheet format* to *pdf*. Is set using the four letter (**en-US**, **fr-FR**, etc.) language codes. The default value is **en-US**. |
 | spreadsheetLayout | object | optional | The settings for converting the spreadsheet to pdf. |
 | spreadsheetLayout.fitToHeight | integer | optional | Sets the height of the converted area, measured in the number of pages. The default value is **0**. |
@@ -75,7 +77,7 @@ Starting from version 10.0, you can also send the file itself in the request ins
 | title | string | optional | The converted file name. |
 | token | string | required by configuration | The encrypted signature added to the **ONLYOFFICE Docs** config in the form of a [token](../signature/request/token-in-body.md#convert-document). |
 | url | string | required | The absolute URL to the document to be converted. Be sure to add a [token](../../get-started/how-it-works/security.md) when using local links. Otherwise, an error will occur. |
-| watermark | object | optional | A JSON object containing the [properties](../../../plugins/interacting-with-editors/document-api/Enumeration/watermark_on_draw.md) of a watermark which is inserted into the pdf and image files during conversion. |
+| watermark | object | optional | A JSON object containing the [properties](../../../plugins/interacting-with-editors/document-api/Enumeration/watermark_on_draw.md) of a watermark which is inserted into the pdf and image files during conversion. Starting from version 10.0.5, if the `draw-on` field is specified, the watermark is inserted only when it contains `download`. |
 
 </APITable>
 

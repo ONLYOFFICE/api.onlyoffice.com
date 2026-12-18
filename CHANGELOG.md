@@ -1,5 +1,34 @@
 # Change log
 
+## 10.4.1
+
+### New features
+
+#### Docs API
+
+* Added the `pdfLayout` conversion parameter, conversion to and from `tsv` with its default delimiter, and `tsv` to the spreadsheet file types
+* Added the `aiToolsVersion` parameter to the `version` command response
+* Added the `newext` discovery attribute, the `X-WOPI-CorrelationId` and `X-WOPI-SessionId` request headers, and the port in IP filter rules to the WOPI pages
+* Added the `wopi.diagramView` and `wopi.diagramEdit` settings to the WOPI configuration
+* Added the `services.CoAuthoring.socketio.connection.transports` parameter to the server configuration
+* Added the 9.3 section to the Docs API changelog, and the `/hosting/convert-to` endpoint, `aiToolsVersion`, the watermark `draw-on` rule and the IP filter port to its 10.0.5 section
+
+### Improvements
+
+#### Docs API
+
+* Described the `/hosting/convert-to` WOPI conversion endpoint and the `wopi.convertTo.allowedAddresses` restriction, listed as a breaking change in the 10.0.5 changelog
+* Explained when the `operation` token field is required, and that the `token` and `params` parts must come before the `file` part in the from-file requests
+* Noted that the conversion watermark is inserted only when its `draw-on` field contains `download`, and that the from-file response is sent as an `application/octet-stream` attachment
+* Updated the WOPI file type lists, which are empty by default starting from version 9.3 and taken from `onlyoffice-docs-formats.json`
+* Noted that the Socket.IO connection parameters are passed directly to the Socket.IO server
+
+### Fixes
+
+* Fixed the `formsubmit` WOPI action description: form filling requires write permission
+* Removed the outdated 20-connection live viewer limit for the open source version
+* Replaced the link to the deprecated `request` library in the server configuration default request section
+
 ## 10.4.0
 
 ### New features

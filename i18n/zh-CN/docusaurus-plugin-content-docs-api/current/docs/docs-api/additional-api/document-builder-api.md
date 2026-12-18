@@ -317,7 +317,7 @@ curl -X POST "https://documentserver/docbuilder" \
 | ------ | ------ | -------- | ---- |
 | file   | file   | 必填     | `.js` 脚本文件。只能发送一个文件。文件大小受[服务器设置](../get-started/configuration/server-config/server-config.md#converter) `FileConverter.converter.maxDownloadBytes` 限制。超出限制的文件将被拒绝，并返回 HTTP 413 状态码。仅在通过 `key` 检查异步请求状态时可以省略该文件。 |
 | params | string | 必填     | JSON 对象形式的请求参数：`argument`、`async`、`key` 和 `sign`。不使用 `url` 参数。如果参数通过令牌发送，则可以省略 `params` 部分。 |
-| token  | string | 非必填   | 包含请求参数的令牌。令牌也可以作为 `params` 部分的 `token` 字段发送，或通过 `Authorization` 标头发送。启用令牌验证后，参数仅从令牌中获取。令牌的有效负载必须包含值为 `docbuilder` 的 `operation` 字段，且不得包含 `url` 字段。 |
+| token  | string | 非必填   | 包含请求参数的令牌。令牌也可以作为 `params` 部分的 `token` 字段发送，或通过 `Authorization` 标头发送。如果在请求正文中发送令牌，`token` 和 `params` 部分必须位于 `file` 部分之前。启用令牌验证后，参数仅从令牌中获取。令牌的有效负载必须包含值为 `docbuilder` 的 `operation` 字段，且不得包含 `url` 字段。 |
 
 </APITable>
 

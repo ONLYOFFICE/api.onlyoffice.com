@@ -4,7 +4,7 @@ sidebar_position: -3
 
 # Conversion API
 
-In order to convert different file formats in the online office, the POST request should be used. These requests are sent to the */cool/convert-to/\<format>&\<lang=xx-XX>* or */lool/convert-to/\<format>&\<lang=xx-XX>* endpoints.
+In order to convert different file formats in the online office, the POST request should be used. These requests are sent to the */hosting/convert-to/\<format>&\<lang=xx-XX>* endpoint. Before version 10.0.5, the */cool/convert-to/\<format>&\<lang=xx-XX>* or */lool/convert-to/\<format>&\<lang=xx-XX>* endpoint is used instead. Starting from version 10.0.5, the conversion requests are accepted only from the addresses in the `wopi.convertTo.allowedAddresses` [server setting](../get-started/configuration/server-config/server-config.md#wopi), which are private networks by default. Other requests get the 403 error.
 
 ## Request parameters and their description
 

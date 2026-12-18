@@ -21,7 +21,7 @@ This endpoint is available in ONLYOFFICE Docs starting with version 10.0. It is 
 | ---- | ---- | -------- | ----------- |
 | file | file | required | The file to convert. Only one file can be sent. Its size is limited by the `FileConverter.converter.maxDownloadBytes` [server setting](../../get-started/configuration/server-config/server-config.md#converter). A larger file is rejected with the HTTP 413 status code. The file can be omitted only when [checking the status](#asynchronous-request) of an asynchronous conversion. |
 | params | string | required | The conversion parameters as a JSON object. It takes the same parameters as the [request](./request.md#request-parameters) to the `/converter` address, except `url`, which is not used. If `filetype` is not specified, it is taken from the extension of the uploaded file name. The `params` part can be omitted if the parameters are sent in a token. |
-| token | string | optional | The [token](#request-with-token) with the conversion parameters. The token can also be sent as the `token` field of the `params` part or in the `Authorization` header. |
+| token | string | optional | The [token](#request-with-token) with the conversion parameters. The token can also be sent as the `token` field of the `params` part or in the `Authorization` header. If the token is sent in the request body, the `token` and `params` parts must come before the `file` part. |
 
 </APITable>
 
@@ -31,7 +31,7 @@ Any other part makes the request invalid, and the `-7` error is returned.
 
 The response depends on the conversion result:
 
-- When the conversion is completed, the response body is the converted file itself. The file name in the `Content-Disposition` header is formed from the `title` parameter or the uploaded file name, with the extension of the output format.
+- When the conversion is completed, the response body is the converted file itself, sent as an attachment of the `application/octet-stream` type. The file name in the `Content-Disposition` header is formed from the `title` parameter or the uploaded file name, with the extension of the output format.
 - When an [asynchronous](#asynchronous-request) conversion is still in progress, the [response](./response.md) is returned in JSON format with the `endConvert` parameter set to `false`.
 - When an error occurs, the response is returned in JSON format with the `error` parameter. The possible values are listed on the [error codes](./error-codes.md) page.
 

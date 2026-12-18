@@ -18,7 +18,7 @@ JSON Web 令牌的 `payload` 包含请求正文参数。
 ## 传入请求 {#incoming-request}
 
 :::note
-从 10.0 版本开始，传入请求的令牌可以包含 `operation` 字段，用于标明请求类型：**文档命令服务**为 `command`，**文档转换服务**为 `converter`，**文档生成服务**为 `docbuilder`。如果包含该字段，其值必须与请求发送到的服务一致。这些服务也不再接受编辑器配置中的令牌。令牌的检查严格程度由[服务器设置](../../../get-started/configuration/server-config/server-config.md#token) `services.CoAuthoring.token.purposeCheck` 决定。
+从 10.0 版本开始，传入请求的令牌可以包含 `operation` 字段，用于标明请求类型：**文档命令服务**为 `command`，**文档转换服务**为 `converter`，**文档生成服务**为 `docbuilder`。建议添加此字段。如果包含该字段，其值必须与请求发送到的服务一致。如果不包含该字段，**文档命令服务**和**文档生成服务**仅接受只含其请求所列参数的令牌。[/converter/from-file](../../conversion-api/request-from-file.md) 和 [/docbuilder/from-file](../../document-builder-api.md#sending-the-script-as-a-file) 请求必须包含该字段；如果[服务器设置](../../../get-started/configuration/server-config/server-config.md#token) `services.CoAuthoring.token.purposeCheck` 为 `strict`，则上述所有请求都必须包含该字段。这些服务也不再接受编辑器配置中的令牌。
 :::
 
 ### 获取文档状态 {#get-document-status}

@@ -4,7 +4,7 @@ sidebar_position: -3
 
 # 转换 API
 
-在线办公中要转换不同的文件格式，就要用到 POST 请求。这些请求被发送到 */cool/convert-to/\<format>&\<lang=xx-XX>* 或 */lool/convert-to/\<format>&\<lang=xx-XX>* 端点。
+在线办公中要转换不同的文件格式，就要用到 POST 请求。这些请求被发送到 */hosting/convert-to/\<format>&\<lang=xx-XX>* 端点。在 10.0.5 版本之前，改用 */cool/convert-to/\<format>&\<lang=xx-XX>* 或 */lool/convert-to/\<format>&\<lang=xx-XX>* 端点。从 10.0.5 版本开始，仅接受来自[服务器设置](../get-started/configuration/server-config/server-config.md#wopi) `wopi.convertTo.allowedAddresses` 中地址的转换请求，默认为私有网络。其他请求将收到 403 错误。
 
 ## 请求参数及其说明：
 

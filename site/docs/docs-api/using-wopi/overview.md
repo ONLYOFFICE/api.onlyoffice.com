@@ -100,7 +100,8 @@ Follow the steps below to configure the ONLYOFFICE Docs [IP filter](../get-start
    - IP in the X.X.X.X format for ipv4,
    - IP in the xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx format for ipv6,
    - dns-name,
-   - \* wildcard to replace any symbol/symbols.
+   - \* wildcard to replace any symbol/symbols,
+   - an optional port, such as `wopi.example.com:8080`, starting from version 10.0.5. A rule with a port applies only to the requests sent to this port.
 
 3. Change the *"allowed"* rule that can be **true** or **false**.
 

@@ -14,7 +14,7 @@ ONLYOFFICE Docs supports two viewing modes for documents, spreadsheets, presenta
 - **Common viewer** — shows a static snapshot of the document. The user does not see other users' edits until the page is reloaded.
 
 :::note
-The live viewer is available starting from version 7.2. Server connections for the live viewer are counted separately from editing connections and limited by the [`connections_view`](../../additional-api/command-service/license.md#license.connections_view) parameter in the license. The open source version limit is 20. The live viewer is not available for older licenses.
+The live viewer is available starting from version 7.2. Server connections for the live viewer are counted separately from editing connections and limited by the [`connections_view`](../../additional-api/command-service/license.md#license.connections_view) parameter in the license. The live viewer is not available for older licenses.
 :::
 
 To control which viewing mode is used, configure the [`editorConfig.coEditing`](../../usage-api/config/editor/editor.md#coediting) parameter:

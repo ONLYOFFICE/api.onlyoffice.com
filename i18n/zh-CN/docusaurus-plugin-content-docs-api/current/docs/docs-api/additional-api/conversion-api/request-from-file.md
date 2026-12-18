@@ -21,7 +21,7 @@ import APITable from '@site/src/components/APITable/APITable';
 | ---- | ---- | -------- | ---- |
 | file | file | 必填 | 要转换的文件。只能发送一个文件。文件大小受[服务器设置](../../get-started/configuration/server-config/server-config.md#converter) `FileConverter.converter.maxDownloadBytes` 限制。超出限制的文件将被拒绝，并返回 HTTP 413 状态码。仅在[检查异步转换状态](#asynchronous-request)时可以省略该文件。 |
 | params | string | 必填 | JSON 对象形式的转换参数。它接受与发送到 `/converter` 地址的[请求](./request.md#请求参数)相同的参数，但不使用 `url`。如果未指定 `filetype`，则从上传文件名的扩展名中获取。如果参数通过令牌发送，则可以省略 `params` 部分。 |
-| token | string | 非必填 | 包含转换参数的[令牌](#request-with-token)。令牌也可以作为 `params` 部分的 `token` 字段发送，或通过 `Authorization` 标头发送。 |
+| token | string | 非必填 | 包含转换参数的[令牌](#request-with-token)。令牌也可以作为 `params` 部分的 `token` 字段发送，或通过 `Authorization` 标头发送。如果在请求正文中发送令牌，`token` 和 `params` 部分必须位于 `file` 部分之前。 |
 
 </APITable>
 
@@ -31,7 +31,7 @@ import APITable from '@site/src/components/APITable/APITable';
 
 响应取决于转换结果：
 
-- 转换完成后，响应正文就是转换后的文件本身。`Content-Disposition` 标头中的文件名由 `title` 参数或上传的文件名加上输出格式的扩展名构成。
+- 转换完成后，响应正文就是转换后的文件本身，以 `application/octet-stream` 类型的附件形式发送。`Content-Disposition` 标头中的文件名由 `title` 参数或上传的文件名加上输出格式的扩展名构成。
 - 当[异步](#asynchronous-request)转换仍在进行时，将以 JSON 格式返回[响应](./response.md)，其中 `endConvert` 参数为 `false`。
 - 发生错误时，将以 JSON 格式返回包含 `error` 参数的响应。可能的值列在[错误代码](./error-codes.md)页面中。
 
