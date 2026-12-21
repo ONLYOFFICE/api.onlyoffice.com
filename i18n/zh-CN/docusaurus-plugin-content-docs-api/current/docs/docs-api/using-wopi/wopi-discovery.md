@@ -80,7 +80,7 @@ ui=en-us&amp;thm=1&amp;"/>
 
 ## Collabora 特性
 
-请注意 Collabora 连接器的 *discovery.xml* 结构。他们通过包含在以下结构的 *app* 元素中的 MIME 类型打开编辑器：
+请注意 Collabora 连接器的 `discovery.xml` 结构。他们通过包含在以下结构的 `app` 元素中的 MIME 类型打开编辑器：
 
 ```xml
 <app name="application/msword">
@@ -88,7 +88,7 @@ ui=en-us&amp;thm=1&amp;"/>
 </app>
 ```
 
-像这样的 *app* 元素：
+像这样的 `app` 元素：
 
 ```xml
 <app name="Word" favIconUrl="http://localhost:8000/web-apps/apps/documenteditor/main/resources/img/favicon.ico">

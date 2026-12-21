@@ -40,7 +40,7 @@ All the necessary [WOPI settings](../get-started/configuration/server-config/ser
 </Tabs>
 
 :::note
-The default values are available in the *default.json* configuration file, which is available in the folders above (for Linux and Windows). Please do not edit the contents of the *default.json* file directly. The default values will be restored each time you restart Docker container or upgrade **ONLYOFFICE Docs** to a new version and all your changes will be lost.
+The default values are available in the `default.json` configuration file, which is available in the folders above (for Linux and Windows). Please do not edit the contents of the `default.json` file directly. The default values will be restored each time you restart Docker container or upgrade **ONLYOFFICE Docs** to a new version and all your changes will be lost.
 :::
 
 ## Enabling WOPI
@@ -69,7 +69,7 @@ ONLYOFFICE Docs must work only with trusted WOPI hosts. This is the same idea as
 
 Follow the steps below to configure the ONLYOFFICE Docs [IP filter](../get-started/configuration/server-config/server-config.md#ip-filter):
 
-1. Open the */etc/onlyoffice/documentserver/local.json* file using any available text editor:
+1. Open the `/etc/onlyoffice/documentserver/local.json` file using any available text editor:
 
    ``` json
    {
@@ -121,7 +121,7 @@ In Docker, set the rules when you start the container, with the `IP_FILTER_RULES
 docker run -itd -p 80:80 -e WOPI_ENABLED=true -e IP_FILTER_RULES="allow wopi.example.com; deny all" onlyoffice/documentserver
 ```
 
-If this variable is set, it replaces the rules in *local.json* each time the container starts. For other Docker parameters, see the [Docker-DocumentServer](https://github.com/ONLYOFFICE/Docker-DocumentServer) repository.
+If this variable is set, it replaces the rules in `local.json` each time the container starts. For other Docker parameters, see the [Docker-DocumentServer](https://github.com/ONLYOFFICE/Docker-DocumentServer) repository.
 
 ### Requiring an explicit rule for the WOPI host
 

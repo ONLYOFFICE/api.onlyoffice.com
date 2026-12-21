@@ -80,7 +80,7 @@ ui=en-us&amp;thm=1&amp;"/>
 
 ## Collabora specific
 
-Please pay attention to the *discovery.xml* structure of the Collabora connectors. They open the editor via the MIME-type which is included in the *app* element of the following structure:
+Please pay attention to the `discovery.xml` structure of the Collabora connectors. They open the editor via the MIME-type which is included in the `app` element of the following structure:
 
 ```xml
 <app name="application/msword">
@@ -88,7 +88,7 @@ Please pay attention to the *discovery.xml* structure of the Collabora connector
 </app>
 ```
 
-The *app* element like this:
+The `app` element like this:
 
 ```xml
 <app name="Word" favIconUrl="http://localhost:8000/web-apps/apps/documenteditor/main/resources/img/favicon.ico">
