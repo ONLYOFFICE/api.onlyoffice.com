@@ -14,7 +14,7 @@ expression.MouseMoveWindow(frameId, x, y);
 
 | **名称** | **必需/可选** | **数据类型** | **默认值** | **描述** |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| frameId | 必需 | string |  | 框架 ID。 |
+| frameId | 必需 | string |  | 窗口 ID。 |
 | x | 必需 | number |  | X 坐标。 |
 | y | 必需 | number |  | Y 坐标。 |
 
@@ -25,5 +25,19 @@ expression.MouseMoveWindow(frameId, x, y);
 ## 示例
 
 ```javascript
-window.Asc.plugin.executeMethod ("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+const newWindow = new window.Asc.PluginWindow();
+newWindow.show({
+    url : 'modal.html',
+    description : window.Asc.plugin.tr('Warning'),
+    isVisual : true,
+    isModal : true,
+    EditorsSupport : ['word', 'cell', 'slide', 'pdf'],
+    size : [392, 147]
+});
+window.Asc.plugin.button = function (id, windowId) {
+    if (windowId) {
+        window.Asc.plugin.executeMethod ("CloseWindow", [windowId]);
+    }
+};
+window.Asc.plugin.executeMethod ("MouseMoveWindow", [newWindow.id, 70, 40]);
 ```

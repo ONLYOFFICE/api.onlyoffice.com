@@ -317,7 +317,7 @@ Starting from version 10.0, the `.js` script file can be sent in the request its
 | ------ | ------ | -------- | ----------- |
 | file   | file   | required | The `.js` script file. Only one file can be sent. Its size is limited by the `FileConverter.converter.maxDownloadBytes` [server setting](../get-started/configuration/server-config/server-config.md#converter). A larger file is rejected with the HTTP 413 status code. The file can be omitted only when checking the status of an asynchronous request by its `key`. |
 | params | string | required | The request parameters as a JSON object: `argument`, `async`, `key`, and `sign`. The `url` parameter is not used. The `params` part can be omitted if the parameters are sent in a token. |
-| token  | string | optional | The token with the request parameters. The token can also be sent as the `token` field of the `params` part or in the `Authorization` header. When the token validation is enabled, the parameters are taken from the token only. The token payload must contain the `operation` field with the `docbuilder` value and must not contain the `url` field. |
+| token  | string | optional | The token with the request parameters. The token can also be sent as the `token` field of the `params` part or in the `Authorization` header. If the token is sent in the request body, the `token` and `params` parts must come before the `file` part. When the token validation is enabled, the parameters are taken from the token only. The token payload must contain the `operation` field with the `docbuilder` value and must not contain the `url` field. |
 
 </APITable>
 

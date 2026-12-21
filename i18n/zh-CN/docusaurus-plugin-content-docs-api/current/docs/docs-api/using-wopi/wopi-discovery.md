@@ -28,18 +28,23 @@ import APITable from '@site/src/components/APITable/APITable';
 | interactivepreview | 呈现文档的只读交互式预览，例如在 SharePoint 详细信息窗格中。它与 *embedview* 操作使用相同的 URL。此操作从版本 10.0 开始可用。 |
 | imagepreview | 将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。此操作从版本 10.0.5 开始可用。 |
 | convert    | 将[二进制格式](./editing-binary-documents.md)（*doc、ppt、xls*）的文档转换为现代格式（*docx、pptx、xlsx*），以便可以在在线办公中进行编辑。此操作从版本 7.3 开始可用。 |
-| formsubmit | 支持在表单填写模式下打开 *pdf* 文件。在这种情况下，即使用户没有使用 *edit* 操作的权限，他们也可能能够对 *pdf* 文件进行更改。此操作从 8.1 版开始可用。       |
+| formsubmit | 在表单填写模式下打开 *pdf* 文件。填写表单需要对文件的写入权限，否则文件将以查看模式打开。此操作从 8.1 版开始可用。       |
 | mobileView | 呈现文档的不可编辑视图，该视图已针对智能手机等移动设备上的查看进行了优化。此操作从版本 7.4 开始可用。                                                                                |
 | mobileEdit | 允许用户在智能手机等移动设备上编辑文档。此操作从版本 7.4 开始可用。                                                                                                                        |
 
 </APITable>
 
-### 属性
+### 属性 {#attributes}
+
+<APITable>
 
 | 名称     | 描述                                                                      |
 | -------- | -------------------------------------------------------------------------------- |
+| newext   | 当 *editnew* 操作创建的文件格式与 *ext* 不同时，所创建文件的格式：*dotx* 对应 *docx*，*xltx* 对应 *xlsx*，*potx* 对应 *pptx*。此属性从 9.4 版开始可用。 |
 | requires | 使用操作所需的 WOPI REST 端点。                             |
 | urlsrc   | 为了对特定文件调用操作而导航到的 URL。 |
+
+</APITable>
 
 ### 示例
 
@@ -79,7 +84,7 @@ ui=en-us&amp;thm=1&amp;"/>
 
 ## Collabora 特性
 
-请注意 Collabora 连接器的 *discovery.xml* 结构。他们通过包含在以下结构的 *app* 元素中的 MIME 类型打开编辑器：
+请注意 Collabora 连接器的 `discovery.xml` 结构。他们通过包含在以下结构的 `app` 元素中的 MIME 类型打开编辑器：
 
 ```xml
 <app name="application/msword">
@@ -87,7 +92,7 @@ ui=en-us&amp;thm=1&amp;"/>
 </app>
 ```
 
-像这样的 *app* 元素：
+像这样的 `app` 元素：
 
 ```xml
 <app name="Word" favIconUrl="http://localhost:8000/web-apps/apps/documenteditor/main/resources/img/favicon.ico">

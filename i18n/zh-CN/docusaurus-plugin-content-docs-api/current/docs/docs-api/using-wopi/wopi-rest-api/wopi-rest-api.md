@@ -17,16 +17,18 @@ ONLYOFFICE 文档使用以下 WOPI 操作：
 - [PutRelativeFile](putrelativefile.md)：基于当前文件在主机上创建一个新文件。
 - [RenameFile](renamefile.md)：重命名文件。
 
+从 9.1 版本开始，ONLYOFFICE 文档在每个请求中发送 `X-WOPI-CorrelationId` 和 `X-WOPI-SessionId` 标头。如果操作 URL 中指定了 `usid` 参数，则会话 ID 取自该参数。
+
 ## 可能的错误代码及其描述
 
 | 错误代码                   | 描述                                                                                                                                                                               |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 200 OK                       | 成功                                                                                                                                                                                   |
-| 400 Bad Request              | **X-WOPI-Lock** 未提供或为空/指定名称非法                                                                                                                 |
+| 400 Bad Request              | `X-WOPI-Lock` 未提供或为空/指定名称非法                                                                                                                 |
 | 401 Unauthorized             | 无效的访问令牌                                                                                                                                                                      |
 | 404 Not Found                | 未找到资源/用户未经授权                                                                                                                                                      |
-| 409 Conflict                 | 锁不匹配/被另一个接口锁定；使用此响应代码时，必须始终包含包含文件当前锁定值的 **X-WOPI-Lock** 响应标头 |
-| 412 Precondition Failed      | 文件大于 **X-WOPI-MaxExpectedSize**                                                                                                                                            |
+| 409 Conflict                 | 锁不匹配/被另一个接口锁定；使用此响应代码时，必须始终包含包含文件当前锁定值的 `X-WOPI-Lock` 响应标头 |
+| 412 Precondition Failed      | 文件大于 `X-WOPI-MaxExpectedSize`                                                                                                                                            |
 | 413 Request Entity Too Large | 文件太大；最大文件大小是特定于主机的                                                                                                                                 |
 | 500 Internal Server Error    | 服务器错误                                                                                                                                                                              |
 | 501 Not Implemented          | 不支持操作                                                                                                                                                                   |

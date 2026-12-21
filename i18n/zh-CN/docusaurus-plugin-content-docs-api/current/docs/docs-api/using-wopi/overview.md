@@ -40,7 +40,7 @@ import TabItem from '@theme/TabItem';
 </Tabs>
 
 :::note
-默认值在 *default.json* 配置文件中可用，该文件位于上述文件夹中（适用于 Linux 和 Windows）。请不要直接编辑 *default.json* 文件的内容。每次重新启动 Docker 容器或将 **ONLYOFFICE 文档**升级到新版本时都会恢复默认值，并且所有更改都将丢失。
+默认值在 `default.json` 配置文件中可用，该文件位于上述文件夹中（适用于 Linux 和 Windows）。请不要直接编辑 `default.json` 文件的内容。每次重新启动 Docker 容器或将 **ONLYOFFICE 文档**升级到新版本时都会恢复默认值，并且所有更改都将丢失。
 :::
 
 ## 启用 WOPI {#enabling-wopi}
@@ -69,7 +69,7 @@ ONLYOFFICE 文档只能与受信任的 WOPI 主机配合使用。这与 WOPI 文
 
 按照以下步骤配置 ONLYOFFICE 文档 [IP 过滤器](../get-started/configuration/server-config/server-config.md#ip-filter)：
 
-1. 使用任何可用的文本编辑器打开 */etc/onlyoffice/documentserver/local.json* 文件：
+1. 使用任何可用的文本编辑器打开 `/etc/onlyoffice/documentserver/local.json` 文件：
 
    ``` json
    {
@@ -99,8 +99,9 @@ ONLYOFFICE 文档只能与受信任的 WOPI 主机配合使用。这与 WOPI 文
 
    - ipv4 的 XXXX 格式的 IP，
    - ipv6 的 xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx.xxxx 格式的 IP，
-   - dns-name,
-   - \* 通配符替换任何符号。
+   - dns-name，
+   - \* 通配符替换任何符号，
+   - 可选端口，例如 `wopi.example.com:8080`（从 10.0.5 版本开始）。带端口的规则仅适用于发送到该端口的请求。
 
 3. 更改*“允许”*规则，可以为 **true** 或 **false** 的。
 
@@ -120,7 +121,7 @@ ONLYOFFICE 文档只能与受信任的 WOPI 主机配合使用。这与 WOPI 文
 docker run -itd -p 80:80 -e WOPI_ENABLED=true -e IP_FILTER_RULES="allow wopi.example.com; deny all" onlyoffice/documentserver
 ```
 
-如果设置了此变量，每次启动容器时它都会替换 *local.json* 中的规则。有关其他 Docker 参数，请参阅 [Docker-DocumentServer](https://github.com/ONLYOFFICE/Docker-DocumentServer) 仓库。
+如果设置了此变量，每次启动容器时它都会替换 `local.json` 中的规则。有关其他 Docker 参数，请参阅 [Docker-DocumentServer](https://github.com/ONLYOFFICE/Docker-DocumentServer) 仓库。
 
 ### 为 WOPI 主机要求显式规则 {#requiring-an-explicit-rule-for-the-wopi-host}
 

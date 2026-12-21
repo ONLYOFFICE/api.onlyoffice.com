@@ -4,11 +4,21 @@ ONLYOFFICE 文档 API 的更改列表。
 
 ## 版本 10.0.5 {#version-1005}
 
+### 重大变更
+
+- 所有 [WOPI 转换 API](../using-wopi/conversion-api.md) 端点（包括新增的 `/hosting/convert-to`）现在仅接受来自[服务器设置](../get-started/configuration/server-config/server-config.md#wopi) `wopi.convertTo.allowedAddresses` 中地址的请求，默认为私有网络。
+
+### 其他变更
+
 - WOPI 发现中新增 [imagepreview](../using-wopi/wopi-discovery.md#imagepreview) 操作，用于将文档的第一页作为 JPEG 图像返回，例如用于 SharePoint 搜索结果中的文档预览。
 - 新增 [editorConfig.customization.symbols](../usage-api/config/editor/customization/customization-standard-branding.md#symbols) 参数，用于向**插入**选项卡上的**符号**菜单添加符号。
 - 为文档生成器 API 新增 [sign](../additional-api/document-builder-api.md#signing-the-output-pdf-file) 参数，用于使用服务器证书对输出的 PDF 文件签名。此前，服务器仅对从编辑器提交的表单签名。
 - 为[转换请求](../additional-api/conversion-api/request.md)新增 `pdf.version` 参数，用于设置输出 *pdf* 文件的 PDF/A 版本：**PDF/A-1a** 或 **PDF/A-2a**。其他 PDF/A 版本将替换为最接近的支持版本。
 - [WOPI 转换 API](../using-wopi/conversion-api.md) 的 `PDFVer` 参数现在除 **PDF/A-2a** 外还支持 **PDF/A-1a**。其他 PDF/A 版本将替换为最接近的支持版本。此前仅支持 PDF/A-2a。
+- 为 [WOPI 转换 API](../using-wopi/conversion-api.md) 新增 `/hosting/convert-to` 端点。`/cool/convert-to` 和 `/lool/convert-to` 端点仍受支持。
+- 在 [version](../additional-api/command-service/version.md) 命令的响应中新增 `aiToolsVersion` 参数，包含已安装的 AI 工具的版本；如果未安装或已关闭 AI 工具，则为 **null**。
+- 如果指定了 `draw-on` 字段，转换请求的[水印](../additional-api/conversion-api/request.md#watermark)现在仅当该字段包含 `download` 时才插入。
+- [IP 过滤器](../using-wopi/overview.md#ip-filter)规则现在可以包含端口，例如 `wopi.example.com:8080`。带端口的规则仅适用于发送到该端口的请求。
 
 ## 版本 10.0 {#version-100}
 
@@ -47,11 +57,18 @@ ONLYOFFICE 文档 API 的更改列表。
 - 移除了已弃用的 `editorConfig.customization.commentAuthorOnly` 字段。
 - 为 [onStartFilling](../usage-api/config/events.md#onstartfilling) 事件添加了 `roles` 参数，包含角色和用户信息。
 - 修复了 [destroyEditor](../usage-api/methods.md#destroyeditor) 方法中的内存泄漏问题，该问题导致无法完全释放内存。
+- 在 WOPI 发现的 `editnew` 操作中新增 [newext](../using-wopi/wopi-discovery.md#newext) 属性，表示从模板创建的文件的格式：`dotx` 对应 `docx`，`xltx` 对应 `xlsx`，`potx` 对应 `pptx`。
+
+## 版本 9.3 {#version-93}
+
+- 为转换请求新增 [pdfLayout](../additional-api/conversion-api/request.md#pdfLayout) 参数，用于在将 *pdf* 文件转换为 *pdf* 时设置输出 *pdf* 文件的内容，与 PDF 编辑器**打印**对话框中的选项相同。
+- [WOPI 配置](../using-wopi/config.md)中的文件类型列表（例如 `wopi.wordView`）现在默认为空，文件类型取自 *onlyoffice-docs-formats.json* 文件。非空列表将替换这些文件类型。
 
 ## 版本 9.1 {#version-91}
 
 - 如果文档无法在 WOPI 中被[锁定](../using-wopi/key-concepts.md#lock)，则文档将以查看器模式打开并显示错误消息。
 - 在 `CheckFileInfo` WOPI 操作中添加了 [UserCanOnlyComment](../using-wopi/wopi-rest-api/checkfileinfo.md#UserCanOnlyComment) 属性。
+- ONLYOFFICE 文档现在在每个 [WOPI 请求](../using-wopi/wopi-rest-api/wopi-rest-api.md)中发送 `X-WOPI-CorrelationId` 和 `X-WOPI-SessionId` 标头。如果操作 URL 中指定了 `usid` 参数，则会话 ID 取自该参数。
 - [editorConfig.customization.uitheme](../usage-api/config/editor/customization/customization-standard-branding.md#uitheme) 参数现已可用于移动编辑器。
 - 新增对 [hml](../usage-api/config/document/document.md#filetype) 格式的打开支持。
 - 为 `Connector` 类添加了 [sendEvent](../usage-api/automation-api/connector-class.md#sendevent) 方法。

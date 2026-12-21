@@ -15,7 +15,7 @@ sidebar_position: -2
 1. 主机对二进制文件执行**转换**操作。
 2. 在线办公从主机上取回文件并进行转换。
 3. 在线办公将转换后的文档以原文件 ID 执行 **PutRelativeFile** 操作回传给主机。
-4. 主机使用 **PutRelativeFile** 操作的 **X-WOPI-FileConversion** 请求标头来确定请求是在文件转换的上下文中发出的。
+4. 主机使用 **PutRelativeFile** 操作的 `X-WOPI-FileConversion` 请求标头来确定请求是在文件转换的上下文中发出的。
 5. 文档转换成功后，在线办公将用户重定向到 **PutRelativeFile** 响应体中返回的 [HostEditUrl](./wopi-rest-api/checkfileinfo.md#HostEditUrl)。
 
 现在用户可以编辑 OOXML 格式的文档。
@@ -40,7 +40,7 @@ sidebar_position: -2
 
 **选项 2**。以不同方式处理转换后的文档
 
-通过在转换过程中调用 [PutRelativeFile](./wopi-rest-api/putrelativefile.md) 操作时以不同方式处理，主机可以以独特的方式处理转换后的文档。**X-WOPI-FileConversion** 标头告诉主机何时从转换流调用操作，因此主机可以选择如何最好地处理这些请求。
+通过在转换过程中调用 [PutRelativeFile](./wopi-rest-api/putrelativefile.md) 操作时以不同方式处理，主机可以以独特的方式处理转换后的文档。`X-WOPI-FileConversion` 标头告诉主机何时从转换流调用操作，因此主机可以选择如何最好地处理这些请求。
 
 **选项 3**。重定向到插页
 

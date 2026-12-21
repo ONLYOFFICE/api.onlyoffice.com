@@ -50,9 +50,9 @@ WOPI 访问令牌必须遵循[此处](https://learn.microsoft.com/zh-cn/microsof
 - 锁的有效期为 30 分钟，除非进行（[刷新](./wopi-rest-api/refreshlock.md)）操作；
 - 锁不应与特定用户绑定。
 
-所有涉及文件修改的 WOPI 操作（例如 [PutFile](./wopi-rest-api/putfile.md)）都会在请求中附带一个锁 ID 作为参数，该 ID 通常通过`X-WOPI-Lock`请求头进行传递。
+所有涉及文件修改的 WOPI 操作（例如 [PutFile](./wopi-rest-api/putfile.md)）都会在请求中附带一个锁 ID 作为参数，该 ID 通常通过 `X-WOPI-Lock` 请求头进行传递。
 
-WOPI 要求主机对 WOPI 请求中的锁 ID 与文件当前锁 ID 进行比对，一旦发现不匹配，主机需在`X-WOPI-Lock`响应标头中返回当前锁 ID。这一步骤至关重要，因为它帮助 WOPI 客户端决定后续应采取哪些 WOPI 调用。
+WOPI 要求主机对 WOPI 请求中的锁 ID 与文件当前锁 ID 进行比对，一旦发现不匹配，主机需在 `X-WOPI-Lock` 响应标头中返回当前锁 ID。这一步骤至关重要，因为它帮助 WOPI 客户端决定后续应采取哪些 WOPI 调用。
 
 ## WOPI 源地址（WOPISrc）{#wopisrc}
 

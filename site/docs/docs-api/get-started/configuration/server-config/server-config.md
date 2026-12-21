@@ -1692,7 +1692,7 @@ These parameters configure the [Request Filtering Agent configuration](https://g
 
 ## Default request {#default-request}
 
-These parameters configure the [default request configuration](https://github.com/request/request#requestoptions-callback).
+These parameters configure the default options of the outgoing HTTP requests.
 
 <APITable>
 
@@ -1733,12 +1733,13 @@ These parameters configure the Socket.IO module configuration.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| services.CoAuthoring.socketio.connection | object |  | The connection properties. |
+| services.CoAuthoring.socketio.connection | object |  | The connection parameters that are passed directly to the [Socket.IO server](https://socket.io/docs/v4/server-options), including the options not listed below. |
 | services.CoAuthoring.socketio.connection.maxHttpBufferSize | integer | `100000000` | The maximum number of bytes a single message can be, before closing the socket. |
 | services.CoAuthoring.socketio.connection.path | string | `"/doc/"` | The path that is captured on the server side. |
 | services.CoAuthoring.socketio.connection.pingInterval | integer | `25000` | The interval time in milliseconds, which is used to check if the connection is still alive between the server and the client.<br/>The server sends a ping packet to the client, and if the client does not respond with a pong within a `pingTimeout` period,<br/>the server considers that the connection is closed. |
 | services.CoAuthoring.socketio.connection.pingTimeout | integer | `20000` | The timeout period in milliseconds within which the client must respond with a pong to the server ping.<br/>If there is no response, the server considers that the connection is closed.<br/>The connection between the server and the client is checked every `pingInterval` milliseconds. |
 | services.CoAuthoring.socketio.connection.serveClient | boolean | `false` | Whether the client files will be served or not. |
+| services.CoAuthoring.socketio.connection.transports | string[] | `["polling","websocket"]` | The transports that the server accepts: `polling` for HTTP long-polling and `websocket` for WebSocket. To keep all editors on HTTP long-polling, for example when a proxy does not pass WebSocket connections, set the value to `["polling"]`. |
 
 </APITable>
 

@@ -7,9 +7,9 @@ Updates a file’s binary contents for the `HTTP://server/<...>/wopi*/files/<id>
 This operation works as follows:
 
 1. The WOPI host checks if a file is currently locked or not.
-2. If the file is currently **locked** and the **X-WOPI-Lock** value does not match the lock currently on the file, the host must return **409 Conflict** (*"lock mismatch"*) and include the **X-WOPI-Lock** response header containing the value of the current lock on the file. In the case where the file is unlocked, the host must set **X-WOPI-Lock** to the empty string.
+2. If the file is currently **locked** and the `X-WOPI-Lock` value does not match the lock currently on the file, the host must return **409 Conflict** (*"lock mismatch"*) and include the `X-WOPI-Lock` response header containing the value of the current lock on the file. In the case where the file is unlocked, the host must set `X-WOPI-Lock` to the empty string.
 3. If the file is **unlocked**, the host must check the current size of the file. If it is 0 bytes, the **PutFile** request should be considered valid and should proceed. If it is any value other than 0 bytes, or is missing altogether, the host should respond with **409 Conflict**.
-4. In the case where the file is locked by a third-party client, hosts should still always include the current lock ID in the **X-WOPI-Lock** response header.
+4. In the case where the file is locked by a third-party client, hosts should still always include the current lock ID in the `X-WOPI-Lock` response header.
 
 ## Parameters
 

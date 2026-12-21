@@ -28,7 +28,7 @@ The **action** element of the discovery XML provides the important characteristi
 | interactivepreview | Renders a read-only interactive preview of a document, for example in the SharePoint details pane. It uses the same URL as the *embedview* action. This action is available starting from version 10.0. |
 | imagepreview | Returns the first page of a document as a JPEG image, for example for the document previews in SharePoint search results. This action is available starting from version 10.0.5. |
 | convert    | Converts a document in a [binary format](./editing-binary-documents.md) (*doc, ppt, xls*) into a modern format (*docx, pptx, xlsx*) so that it can be edited in the online office. This action is available starting from version 7.3. |
-| formsubmit | Supports opening *pdf* files in the form filling mode. In this case, a user might be able to make changes to a *pdf* file even if they didn't have permission to use the *edit* action. This action is available starting from version 8.1.       |
+| formsubmit | Opens *pdf* files in the form filling mode. Form filling requires write permission for the file; otherwise, the file is opened for viewing. This action is available starting from version 8.1.       |
 | mobileView | Renders a non-editable view of a document that is optimized for viewing on mobile devices such as smartphones. This action is available starting from version 7.4.                                                                                |
 | mobileEdit | Allows users to edit a document on mobile devices such as smartphones. This action is available starting from version 7.4.                                                                                                                        |
 
@@ -36,10 +36,15 @@ The **action** element of the discovery XML provides the important characteristi
 
 ### Attributes
 
+<APITable>
+
 | Name     | Description                                                                      |
 | -------- | -------------------------------------------------------------------------------- |
+| newext   | The format of the file created by the *editnew* action if it differs from *ext*: *docx* for *dotx*, *xlsx* for *xltx*, *pptx* for *potx*. This attribute is available starting from version 9.4. |
 | requires | The WOPI REST endpoints required to use the actions.                             |
 | urlsrc   | The URL that you navigate to in order to invoke the action on a particular file. |
+
+</APITable>
 
 ### Example
 
@@ -79,7 +84,7 @@ ui=en-us&amp;thm=1&amp;"/>
 
 ## Collabora specific
 
-Please pay attention to the *discovery.xml* structure of the Collabora connectors. They open the editor via the MIME-type which is included in the *app* element of the following structure:
+Please pay attention to the `discovery.xml` structure of the Collabora connectors. They open the editor via the MIME-type which is included in the `app` element of the following structure:
 
 ```xml
 <app name="application/msword">
@@ -87,7 +92,7 @@ Please pay attention to the *discovery.xml* structure of the Collabora connector
 </app>
 ```
 
-The *app* element like this:
+The `app` element like this:
 
 ```xml
 <app name="Word" favIconUrl="http://localhost:8000/web-apps/apps/documenteditor/main/resources/img/favicon.ico">

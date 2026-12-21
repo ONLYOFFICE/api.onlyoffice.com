@@ -1,5 +1,42 @@
 # Change log
 
+## 10.4.1
+
+### New features
+
+#### Docs API
+
+* Added the `pdfLayout` conversion parameter, conversion to and from `tsv` with its default delimiter, and `tsv` to the spreadsheet file types
+* Added the `aiToolsVersion` parameter to the `version` command response
+* Added the `newext` discovery attribute, the `X-WOPI-CorrelationId` and `X-WOPI-SessionId` request headers, and the port in IP filter rules to the WOPI pages
+* Added the `wopi.diagramView` and `wopi.diagramEdit` settings to the WOPI configuration
+* Added the `services.CoAuthoring.socketio.connection.transports` parameter to the server configuration
+* Added the 9.3 section to the Docs API changelog, the `/hosting/convert-to` endpoint, `aiToolsVersion`, the watermark `draw-on` rule and the IP filter port to its 10.0.5 section, the `newext` attribute to its 9.4 section, and the `X-WOPI-CorrelationId` and `X-WOPI-SessionId` headers to its 9.1 section
+
+### Improvements
+
+#### Docs API
+
+* Described the `/hosting/convert-to` WOPI conversion endpoint and the `wopi.convertTo.allowedAddresses` restriction, listed as a breaking change in the 10.0.5 changelog
+* Explained when the `operation` token field is required, and that the `token` and `params` parts must come before the `file` part in the from-file requests
+* Noted that the conversion watermark is inserted only when its `draw-on` field contains `download`, and that the from-file response is sent as an `application/octet-stream` attachment
+* Updated the WOPI file type lists, which are empty by default starting from version 9.3 and taken from `onlyoffice-docs-formats.json`
+* Noted that the Socket.IO connection parameters are passed directly to the Socket.IO server
+* Formatted the WOPI endpoints, file names, paths and `X-WOPI-*` header names as inline code
+
+#### Plugins and macros
+
+* Documented the `EditorsSupport` window setting, which the window needs to open, the `close` method, and closing a window with its buttons: the × button only calls `window.Asc.plugin.button`, and without it closes the whole plugin
+
+### Fixes
+
+* Fixed the `formsubmit` WOPI action description: form filling requires write permission
+* Removed the outdated 20-connection live viewer limit for the open source version
+* Replaced the link to the deprecated `request` library in the server configuration default request section
+* Fixed the `ShowWindow`, `ActivateWindow`, `CloseWindow`, `SendToWindow`, `ResizeWindow`, `MouseMoveWindow` and `MouseUpWindow` plugin examples and parameter descriptions to use the `PluginWindow` ID instead of a frame ID, and the `ResizeWindow` parameter types: `size`, `minSize` and `maxSize` are `[width, height]` arrays (`number[]`), not `number`
+* Fixed the WOPI conversion API page: `/cool/convert-to` and `/lool/convert-to` are aliases of `/hosting/convert-to`, the curl examples attach the file, and `lang` is sent as a form field
+* Fixed the × button of the Playground plugin windows, which did not close the window
+
 ## 10.4.0
 
 ### New features

@@ -29,5 +29,6 @@ Requests the current version number of ONLYOFFICE Docs.
 
 | Parameter | Type    | Presence | Description                          |
 | --------- | ------- | -------- | ------------------------------------ |
+| aiToolsVersion | string | required | The version of the installed AI Tools, or **null** if AI Tools is not installed or turned off. This parameter is available starting from version 10.0.5. |
 | error     | integer | required | An error code.               |
 | version   | string  | required | The document server version. |

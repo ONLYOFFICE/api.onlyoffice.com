@@ -26,6 +26,7 @@ To create a modal window / panel for the plugin:
    | variations.url         | `string`   | "settings.html"                                                                                                      | The modal window / panel entry point, i.e. an HTML file which connects the `plugin.js` file (the base file needed for work with plugins) and launches the plugin code. See the [index.html](../configuration/entry-point.md) section for the detailed information. |
    | variations.description | `string`   | "Description"                                                                                                        | The description for the modal window / panel.                                                                                                                                                                                                                  |
    | variations.type        | `string`   | "window"                                                                                                             | The plugin [type](../configuration/configuration.md#variationstype). Use the `"window"` value for modal windows, `"panel"` for left panels and `"panelRight"` for right panels.                                                                |
+   | variations.EditorsSupport | `string[]` | ["word", "cell", "slide", "pdf"]                                                                                  | The editors in which the modal window / panel is shown: `"word"` (also for forms), `"cell"`, `"slide"` and `"pdf"`. If the current editor is not in the list, the window / panel is not shown.                                                              |
    | variations.size        | `number[]` | [343, 122]                                                                                                           | The modal window size. This parameter is used only for modal windows.                                                                                                                                                                                          |
    | variations.buttons     | `Button[]` | [\{ "text": "Cancel", "primary": false, "isViewer": false, "textLocale": \{ "fr": "Annuler", "es": "Cancelar" \} \}] | The list of skinnable plugin buttons used in the modal windows. This parameter is used only for modal windows.                                                                                                                                                 |
    | variations.isActivated | `boolean`  | false                                                                                                                | Specifies whether the created panel will be collapsed (`false`) or expanded (`true`). The default value is `true`. This parameter is only available since version 8.3 and if the `variations.type` parameter is "panel" or "panelRight".                 |
@@ -44,6 +45,7 @@ To create a modal window / panel for the plugin:
      url: getFullUrl("settings.html"),
      description: "Description",
      type: "window",
+     EditorsSupport: ["word", "cell", "slide", "pdf"],
      size: [343, 122],
      buttons: [
        {
@@ -87,13 +89,13 @@ To show the plugin modal window / panel in the editor, use the **show** method.
 newWindow.show(variation);
 ```
 
-You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`.
+You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`, which the **show** method calls. Pass the ID of a `PluginWindow` object and add the `windowID` parameter with this ID to the window URL: **show** does it automatically, and without it the window page does not connect to the plugin.
 
 **Parameters**:
 
 | Name      | Type        | Description                        |
 | --------- | ----------- | ---------------------------------- |
-| frameId   | `string`    | The frame ID.                      |
+| frameId   | `string`    | The window ID (`newWindow.id`).    |
 | variation | `variation` | The modal window / panel settings. |
 
 **Returns**: This method doesn't return any data.
@@ -102,11 +104,11 @@ You can also use the **ShowWindow** method of `window.Asc.plugin.executeMethod`.
 
 ```ts
 const variation = {
-  url: location.href.replace(file, "modal.html"),
+  url: getFullUrl("modal.html") + "?windowID=" + newWindow.id,
   description: window.Asc.plugin.tr("Warning"),
   isVisual: true,
   isModal: true,
-  EditorsSupport: ["word", "cell", "slide"],
+  EditorsSupport: ["word", "cell", "slide", "pdf"],
   size: [350, 100],
   buttons: [
     {
@@ -119,7 +121,7 @@ const variation = {
     },
   ],
 };
-window.Asc.plugin.executeMethod("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", variation]);
+window.Asc.plugin.executeMethod("ShowWindow", [newWindow.id, variation]);
 ```
 
 ## Activating a window
@@ -128,16 +130,16 @@ To activate (move forward) the plugin window / panel, use the **ActivateWindow**
 
 **Parameters**:
 
-| Name    | Type     | Description   |
-| ------- | -------- | ------------- |
-| frameId | `string` | The frame ID. |
+| Name    | Type     | Description                                                 |
+| ------- | -------- | ----------------------------------------------------------- |
+| frameId | `string` | The window ID, or the plugin GUID to open the plugin panel. |
 
 **Returns**: This method doesn't return any data.
 
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("ActivateWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}"]);
+window.Asc.plugin.executeMethod("ActivateWindow", [newWindow.id]);
 ```
 
 ## Interacting with a window
@@ -150,7 +152,7 @@ You can send an event to the plugin when the mouse button is moved inside the pl
 
 | Name    | Type     | Description       |
 | ------- | -------- | ----------------- |
-| frameId | `string` | The frame ID.     |
+| frameId | `string` | The window ID.    |
 | x       | `number` | The X coordinate. |
 | y       | `number` | The Y coordinate. |
 
@@ -159,7 +161,7 @@ You can send an event to the plugin when the mouse button is moved inside the pl
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseMoveWindow", [newWindow.id, 70, 40]);
 ```
 
 ### MouseUpWindow
@@ -170,7 +172,7 @@ You can send an event to the plugin when the mouse button is released inside the
 
 | Name    | Type     | Description       |
 | ------- | -------- | ----------------- |
-| frameId | `string` | The frame ID.     |
+| frameId | `string` | The window ID.    |
 | x       | `number` | The X coordinate. |
 | y       | `number` | The Y coordinate. |
 
@@ -179,7 +181,7 @@ You can send an event to the plugin when the mouse button is released inside the
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("MouseUpWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseUpWindow", [newWindow.id, 70, 40]);
 ```
 
 ### ResizeWindow
@@ -188,19 +190,19 @@ You can resize the plugin modal window by using the **ResizeWindow** method of `
 
 **Parameters**:
 
-| Name    | Type     | Description             |
-| ------- | -------- | ----------------------- |
-| frameId | `string` | The frame ID.           |
-| size    | `number` | The frame size.         |
-| minSize | `number` | The frame minimum size. |
-| maxSize | `number` | The frame maximum size. |
+| Name    | Type       | Description                               |
+| ------- | ---------- | ----------------------------------------- |
+| frameId | `string`   | The window ID.                            |
+| size    | `number[]` | The window size: [width, height].         |
+| minSize | `number[]` | The window minimum size: [width, height]. |
+| maxSize | `number[]` | The window maximum size: [width, height]. |
 
 **Returns**: This method doesn't return any data.
 
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("ResizeWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 392, 392, 392]);
+window.Asc.plugin.executeMethod("ResizeWindow", [newWindow.id, [500, 300], [392, 147], [800, 600]]);
 ```
 
 ### resizeWindow
@@ -274,7 +276,7 @@ You can send a message to the plugin modal window / panel by using the **SendToW
 
 | Name     | Type     | Description     |
 | -------- | -------- | --------------- |
-| windowID | `string` | The frame ID.   |
+| windowID | `string` | The window ID.  |
 | name     | `string` | The event name. |
 | data     | `object` | The event data. |
 
@@ -283,7 +285,7 @@ You can send a message to the plugin modal window / panel by using the **SendToW
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("SendToWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", "onWindowMessage", {config: oConfig}]);
+window.Asc.plugin.executeMethod("SendToWindow", [newWindow.id, "onWindowMessage", {config: oConfig}]);
 ```
 
 ### attachEditorEvent
@@ -309,29 +311,42 @@ Asc.plugin.attachEditorEvent("messageName", (message) => {
 
 ## Closing a window
 
-To close the plugin window / panel, use the **CloseWindow** method of `window.Asc.plugin.executeMethod`.
-
-**Parameters**:
-
-| Name    | Type     | Description   |
-| ------- | -------- | ------------- |
-| frameId | `string` | The frame ID. |
+To close the plugin window / panel, use the **close** method.
 
 **Returns**: This method doesn't return any data.
 
 **Example**:
 
 ```ts
-window.Asc.plugin.button = (id, windowId) => {
-  if (!modalWindow) {
-    return;
-  }
+newWindow.close();
+```
 
+You can also use the **CloseWindow** method of `window.Asc.plugin.executeMethod`, which the **close** method calls.
+
+**Parameters**:
+
+| Name    | Type     | Description    |
+| ------- | -------- | -------------- |
+| frameId | `string` | The window ID. |
+
+**Returns**: This method doesn't return any data.
+
+**Example**:
+
+```ts
+window.Asc.plugin.executeMethod("CloseWindow", [newWindow.id]);
+```
+
+### Closing a window with its buttons
+
+When the user clicks a window button or the × button in the window header, the editor calls the `window.Asc.plugin.button` function with the button index in `variation.buttons` (`-1` for the × button) and the window ID. If the plugin defines `window.Asc.plugin.button`, the × button only calls this function, and the window stays open until the plugin closes it. If the plugin does not define this function, the × button closes the plugin together with all its windows.
+
+**Example**:
+
+```ts
+window.Asc.plugin.button = (id, windowId) => {
   if (windowId) {
-    switch (id) {
-    default:
-      window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
-    }
+    window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
   }
 };
 ```

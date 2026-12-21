@@ -26,6 +26,7 @@ sidebar_position: -3
    | variations.url         | `string`        | "settings.html"                                                                                                    | 模态窗口 / 面板的入口文件，即连接 `plugin.js` 文件（用于插件运行的基础文件）并启动插件代码的 HTML 页面。详见 [index.html](../configuration/entry-point.md)。 |
    | variations.description | `string`        | "Description"                                                                                                      | 模态窗口 / 面板的描述文本。                                                                                                                                                                                                                            |
    | variations.type        | `string`        | "window"                                                                                                           | 插件的 [type](../configuration/configuration.md#variationstype)。使用 `"window"` 调取模态窗口，`"panel"` 调取左侧面板，`"panelRight"` 调取右侧面板。                                                                                     |
+   | variations.EditorsSupport | `string[]`   | ["word", "cell", "slide", "pdf"]                                                                                   | 显示模态窗口 / 面板的编辑器：`"word"`（也用于表单）、`"cell"`、`"slide"` 和 `"pdf"`。如果当前编辑器不在列表中，则不显示窗口 / 面板。 |
    | variations.size        | `number[]`      | [343, 122]                                                                                                         | 模态窗口的尺寸。该参数仅适用于模态窗口。                                                                                                                                                                                                     |
    | variations.buttons     | `Button[]`      | [\{ "text": "Cancel", "primary": false, "isViewer": false, "textLocale": \{ "fr": "Annuler", "es": "Cancelar" \} \}] | 模态窗口中可皮肤化的插件按钮列表。该参数仅适用于模态窗                                                                                                                                                            |
    | variations.isActivated | `boolean`       | false                                                                                                              | 指定创建的面板是否默认为折叠（`false`）或展开（`true`）。默认值为 `true`。仅当 `variations.type` 为 `"panel"` 或 `"panelRight"`，并且插件版本为 8.3 及以上时该参数才有效。                        |
@@ -44,6 +45,7 @@ sidebar_position: -3
      url: getFullUrl("settings.html"),
      description: "Description",
      type: "window",
+     EditorsSupport: ["word", "cell", "slide", "pdf"],
      size: [343, 122],
      buttons: [
        {
@@ -87,13 +89,13 @@ sidebar_position: -3
 newWindow.show(variation);
 ```
 
-你也可以使用 `window.Asc.plugin.executeMethod` 的 **ShowWindow** 方法。
+你也可以使用 `window.Asc.plugin.executeMethod` 的 **ShowWindow** 方法，**show** 方法内部调用的就是它。请传入 `PluginWindow` 对象的 ID，并在窗口 URL 中添加值为该 ID 的 `windowID` 参数：**show** 会自动完成这一步，缺少该参数时窗口页面无法与插件建立连接。
 
 **参数说明**：
 
 | 名称          | 类型        | 描述            |
 | ----------- | --------- | ------------- |
-| frameId     | `string`    | 框架 ID。        |
+| frameId     | `string`    | 窗口 ID（`newWindow.id`）。 |
 | variation   | `variation` | 模态窗口 / 面板设置。 |
 
 **返回值**：该方法不返回任何数据。
@@ -102,11 +104,11 @@ newWindow.show(variation);
 
 ```ts
 const variation = {
-  url: location.href.replace(file, "modal.html"),
+  url: getFullUrl("modal.html") + "?windowID=" + newWindow.id,
   description: window.Asc.plugin.tr("Warning"),
   isVisual: true,
   isModal: true,
-  EditorsSupport: ["word", "cell", "slide"],
+  EditorsSupport: ["word", "cell", "slide", "pdf"],
   size: [350, 100],
   buttons: [
     {
@@ -119,7 +121,7 @@ const variation = {
     },
   ],
 };
-window.Asc.plugin.executeMethod("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", variation]);
+window.Asc.plugin.executeMethod("ShowWindow", [newWindow.id, variation]);
 ```
 
 ## 激活窗口 {#activating-a-window}
@@ -130,14 +132,14 @@ window.Asc.plugin.executeMethod("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B
 
 | 名称        | 类型     | 描述     |
 | --------- | ------ | ------ |
-| frameId   | `string` | 框架 ID。 |
+| frameId   | `string` | 窗口 ID，或用于打开插件面板的插件 GUID。 |
 
 **返回值**：该方法不返回任何数据。
 
 **示例**：
 
 ```ts
-window.Asc.plugin.executeMethod("ActivateWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}"]);
+window.Asc.plugin.executeMethod("ActivateWindow", [newWindow.id]);
 ```
 
 ## 与窗口进行交互 {#interacting-with-a-window}
@@ -150,7 +152,7 @@ window.Asc.plugin.executeMethod("ActivateWindow", ["iframe_asc.{BE5CBF95-C0AD-48
 
 | 名称        | 类型     | 描述     |
 | --------- | ------ | ------ |
-| frameId   | `string` | 框架 ID。 |
+| frameId   | `string` | 窗口 ID。 |
 | x         | `number` | X 坐标。  |
 | y         | `number` | Y 坐标。  |
 
@@ -159,7 +161,7 @@ window.Asc.plugin.executeMethod("ActivateWindow", ["iframe_asc.{BE5CBF95-C0AD-48
 **示例**：
 
 ```ts
-window.Asc.plugin.executeMethod("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseMoveWindow", [newWindow.id, 70, 40]);
 ```
 
 ### MouseUpWindow
@@ -170,7 +172,7 @@ window.Asc.plugin.executeMethod("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4
 
 | 名称        | 类型     | 描述     |
 | --------- | ------ | ------ |
-| frameId   | `string` | 框架 ID。 |
+| frameId   | `string` | 窗口 ID。 |
 | x         | `number` | X 坐标。  |
 | y         | `number` | Y 坐标。  |
 
@@ -179,7 +181,7 @@ window.Asc.plugin.executeMethod("MouseMoveWindow", ["iframe_asc.{BE5CBF95-C0AD-4
 **示例**：
 
 ```ts
-window.Asc.plugin.executeMethod("MouseUpWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 70, 40]);
+window.Asc.plugin.executeMethod("MouseUpWindow", [newWindow.id, 70, 40]);
 ```
 
 ### ResizeWindow
@@ -190,17 +192,17 @@ window.Asc.plugin.executeMethod("MouseUpWindow", ["iframe_asc.{BE5CBF95-C0AD-484
 
 | 名称        | 类型     | 描述       |
 | --------- | ------ | -------- |
-| frameId   | `string` | 窗口框架 ID  |
-| size      | `number` | 窗口框架大小   |
-| minSize   | `number` | 窗口框架最小大小 |
-| maxSize   | `number` | 窗口框架最大大小 |
+| frameId   | `string` | 窗口 ID  |
+| size      | `number[]` | 窗口大小：[宽度, 高度]   |
+| minSize   | `number[]` | 窗口最小大小：[宽度, 高度] |
+| maxSize   | `number[]` | 窗口最大大小：[宽度, 高度] |
 
 **返回值**：该方法不返回任何数据。
 
 **示例**：
 
 ```ts
-window.Asc.plugin.executeMethod("ResizeWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", 392, 392, 392]);
+window.Asc.plugin.executeMethod("ResizeWindow", [newWindow.id, [500, 300], [392, 147], [800, 600]]);
 ```
 
 ### resizeWindow
@@ -274,7 +276,7 @@ Asc.plugin.sendToPlugin("onWindowMessage", {type: "onWindowReady"});
 
 | 名称         | 类型     | 描述      |
 | ---------- | ------ | ------- |
-| windowID | `string` | 窗口框架 ID |
+| windowID | `string` | 窗口 ID |
 | name     | `string` | 事件名称    |
 | data     | `object` | 事件数据    |
 
@@ -283,7 +285,7 @@ Asc.plugin.sendToPlugin("onWindowMessage", {type: "onWindowReady"});
 **示例**：
 
 ```ts
-window.Asc.plugin.executeMethod("SendToWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", "onWindowMessage", {config: oConfig}]);
+window.Asc.plugin.executeMethod("SendToWindow", [newWindow.id, "onWindowMessage", {config: oConfig}]);
 ```
 
 ### attachEditorEvent
@@ -309,29 +311,42 @@ Asc.plugin.attachEditorEvent("messageName", (message) => {
 
 ## 关闭窗口 {#closing-a-window}
 
-要关闭插件窗口或面板，请使用 `window.Asc.plugin.executeMethod` 的 **CloseWindow** 方法。
-
-**参数说明**：
-
-| 名称        | 类型     | 描述      |
-| --------- | ------ | ------- |
-| frameId   | `string` | 窗口框架 ID |
+要关闭插件窗口或面板，请使用 **close** 方法。
 
 **返回值**：该方法不返回任何数据。
 
 **示例**：
 
 ```ts
-window.Asc.plugin.button = (id, windowId) => {
-  if (!modalWindow) {
-    return;
-  }
+newWindow.close();
+```
 
+您也可以使用 `window.Asc.plugin.executeMethod` 的 **CloseWindow** 方法，**close** 方法会调用该方法。
+
+**参数说明**：
+
+| 名称        | 类型     | 描述      |
+| --------- | ------ | ------- |
+| frameId   | `string` | 窗口 ID |
+
+**返回值**：该方法不返回任何数据。
+
+**示例**：
+
+```ts
+window.Asc.plugin.executeMethod("CloseWindow", [newWindow.id]);
+```
+
+### 通过窗口按钮关闭窗口 {#closing-a-window-with-its-buttons}
+
+当用户点击窗口按钮或窗口标题栏中的 × 按钮时，编辑器会调用 `window.Asc.plugin.button` 函数，并传入按钮在 `variation.buttons` 中的索引（× 按钮为 `-1`）和窗口 ID。如果插件定义了 `window.Asc.plugin.button`，× 按钮只会调用该函数，窗口会一直保持打开状态，直到插件将其关闭。如果插件未定义该函数，× 按钮将关闭插件及其所有窗口。
+
+**示例**：
+
+```ts
+window.Asc.plugin.button = (id, windowId) => {
   if (windowId) {
-    switch (id) {
-    default:
-      window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
-    }
+    window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
   }
 };
 ```

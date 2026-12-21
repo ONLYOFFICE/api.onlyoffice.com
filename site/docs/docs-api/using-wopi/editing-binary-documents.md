@@ -15,7 +15,7 @@ The [convert](./wopi-discovery.md#convert) WOPI discovery action implements the 
 1. The host runs the **convert** action on a binary file.
 2. The online office retrieves the file from the host and converts it.
 3. The online office sends the converted document back to the host by executing the **PutRelativeFile** operation with the original file ID.
-4. Hosts use the **X-WOPI-FileConversion** request header of the **PutRelativeFile** operation to determine that the request is being made in the context of a file conversion.
+4. Hosts use the `X-WOPI-FileConversion` request header of the **PutRelativeFile** operation to determine that the request is being made in the context of a file conversion.
 5. After the document is successfully converted, the online office redirects the user to the [HostEditUrl](./wopi-rest-api/checkfileinfo.md#HostEditUrl) that's returned in the **PutRelativeFile** response body.
 
 Now the user can edit the document in the OOXML format.
@@ -40,7 +40,7 @@ The host can display some UI to the user before the conversion start. When the *
 
 **Option 2**. Handling converted documents differently
 
-The host can handle converted documents in a unique way, by handling the [PutRelativeFile](./wopi-rest-api/putrelativefile.md) operation differently when called during the conversion process. The **X-WOPI-FileConversion** header tells hosts when the operation is being called from the conversion flow, so the host can choose how best to handle those requests.
+The host can handle converted documents in a unique way, by handling the [PutRelativeFile](./wopi-rest-api/putrelativefile.md) operation differently when called during the conversion process. The `X-WOPI-FileConversion` header tells hosts when the operation is being called from the conversion flow, so the host can choose how best to handle those requests.
 
 **Option 3**. Redirecting to an interstitial page
 

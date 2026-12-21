@@ -8,9 +8,9 @@
 
 1. WOPI 主机检查文件当前是否被锁定。
 
-2. 如果文件当前**被锁定**并且 **X-WOPI-Lock** 值与文件上当前的锁不匹配，则主机必须返回 **409 Conflict** (*"lock mismatch"*) 并包含 **X-WOPI-Lock** 响应标头，标头中包含文件当前锁的值。在文件未被锁定的情况下，主机必须将 **X-WOPI-Lock** 设置为空字符串。
+2. 如果文件当前**被锁定**并且 `X-WOPI-Lock` 值与文件上当前的锁不匹配，则主机必须返回 **409 Conflict**（*"lock mismatch"*）并包含 `X-WOPI-Lock` 响应标头，标头中包含文件当前锁的值。在文件未被锁定的情况下，主机必须将 `X-WOPI-Lock` 设置为空字符串。
 
-3. 如果文件**已解锁**，主机会从 **X-WOPI-SuggestedTarget** 标头中获取文件名并修改它以使请求成功：
+3. 如果文件**已解锁**，主机会从 `X-WOPI-SuggestedTarget` 标头中获取文件名并修改它以使请求成功：
 
    - 如果标头仅包含文件扩展名（以句点开头），则生成的文件名将包含此扩展名和不带扩展名的初始文件名。
    - 如果标头包含完整的文件名，那么它将是结果文件的名称。
@@ -54,7 +54,7 @@
 | 名称        | 类型   | 是否必填 | 描述                                                                                                                       |
 | ----------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Name        | string | 必填 | 文件名，包括扩展名，没有路径。                                                                               |
-| Url         | string | 必填 | URI，其形式为 *http\://server/\<...\>/wopi/files/(file\_id)?access\_token=(access token)*, 在主机上新创建的文件。 |
+| Url         | string | 必填 | 主机上新创建文件的 URI，形式为 `http://server/<...>/wopi/files/(file_id)?access_token=(access token)`。 |
 | HostViewUrl | string | 非必填的 | 主机页面的 URI，该页面为新创建文件加载[查看](../wopi-discovery.md#view) WOPI 操作。    |
 | HostEditUrl | string | 非必填的 | 主机页面的 URI，该页面为新创建的文件加载[编辑](../wopi-discovery.md#edit)操作。             |
 
@@ -62,6 +62,6 @@
 
 从 8.1 版开始，通过 *PutRelativeFile* 操作将 *另存为* 功能添加到 WOPI 协议中。在 ONLYOFFICE Docs API 中，此操作作为 [onRequestSaveAs](../../usage-api/config/events.md#onrequestsaveas) 事件实现。
 
-执行 *PutRelativeFile* 操作保存当前文件的副本时，请求中不会发送 *X-WOPI-FileConversion* 标头。
+执行 *PutRelativeFile* 操作保存当前文件的副本时，请求中不会发送 `X-WOPI-FileConversion` 标头。
 
 要限制*另存为*功能，请将 *CheckFileInfo* 中的 [UserCanNotWriteRelative](./checkfileinfo.md#user-permissions-properties) 属性设置为 *true*。
