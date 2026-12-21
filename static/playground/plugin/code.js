@@ -18,8 +18,7 @@
 
 (function(window, undefined){
     
-    window.Asc.plugin.init = function()
-    {
+    window.Asc.plugin.init = function() {
         window.Asc.plugin.onUpdateOptions = async function() {
             let codeValue = window.Asc.plugin.info.options.codeExecute;
             if (codeValue) {
@@ -28,8 +27,12 @@
         };
     };
 
-    window.Asc.plugin.button = function(id)
-    {
+    // A snippet's windows belong to this plugin. Without this handler, the x button
+    // of such a window closes the whole plugin, and Run stops working until reload.
+    window.Asc.plugin.button = function(id, windowId) {
+        if (windowId) {
+            window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
+        }
     };
 
 })(window, undefined);

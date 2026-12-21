@@ -26,6 +26,7 @@ To create a modal window / panel for the plugin:
    | variations.url         | `string`   | "settings.html"                                                                                                      | The modal window / panel entry point, i.e. an HTML file which connects the `plugin.js` file (the base file needed for work with plugins) and launches the plugin code. See the [index.html](../configuration/entry-point.md) section for the detailed information. |
    | variations.description | `string`   | "Description"                                                                                                        | The description for the modal window / panel.                                                                                                                                                                                                                  |
    | variations.type        | `string`   | "window"                                                                                                             | The plugin [type](../configuration/configuration.md#variationstype). Use the `"window"` value for modal windows, `"panel"` for left panels and `"panelRight"` for right panels.                                                                |
+   | variations.EditorsSupport | `string[]` | ["word", "cell", "slide", "pdf"]                                                                                  | The editors in which the modal window / panel is shown: `"word"` (also for forms), `"cell"`, `"slide"` and `"pdf"`. If the current editor is not in the list, the window / panel is not shown.                                                              |
    | variations.size        | `number[]` | [343, 122]                                                                                                           | The modal window size. This parameter is used only for modal windows.                                                                                                                                                                                          |
    | variations.buttons     | `Button[]` | [\{ "text": "Cancel", "primary": false, "isViewer": false, "textLocale": \{ "fr": "Annuler", "es": "Cancelar" \} \}] | The list of skinnable plugin buttons used in the modal windows. This parameter is used only for modal windows.                                                                                                                                                 |
    | variations.isActivated | `boolean`  | false                                                                                                                | Specifies whether the created panel will be collapsed (`false`) or expanded (`true`). The default value is `true`. This parameter is only available since version 8.3 and if the `variations.type` parameter is "panel" or "panelRight".                 |
@@ -44,6 +45,7 @@ To create a modal window / panel for the plugin:
      url: getFullUrl("settings.html"),
      description: "Description",
      type: "window",
+     EditorsSupport: ["word", "cell", "slide", "pdf"],
      size: [343, 122],
      buttons: [
        {
@@ -106,7 +108,7 @@ const variation = {
   description: window.Asc.plugin.tr("Warning"),
   isVisual: true,
   isModal: true,
-  EditorsSupport: ["word", "cell", "slide"],
+  EditorsSupport: ["word", "cell", "slide", "pdf"],
   size: [350, 100],
   buttons: [
     {
@@ -200,7 +202,7 @@ You can resize the plugin modal window by using the **ResizeWindow** method of `
 **Example**:
 
 ```ts
-window.Asc.plugin.executeMethod("ResizeWindow", [newWindow.id, [392, 147], [392, 147], [392, 147]]);
+window.Asc.plugin.executeMethod("ResizeWindow", [newWindow.id, [500, 300], [392, 147], [800, 600]]);
 ```
 
 ### resizeWindow
@@ -309,7 +311,17 @@ Asc.plugin.attachEditorEvent("messageName", (message) => {
 
 ## Closing a window
 
-To close the plugin window / panel, use the **CloseWindow** method of `window.Asc.plugin.executeMethod`.
+To close the plugin window / panel, use the **close** method.
+
+**Returns**: This method doesn't return any data.
+
+**Example**:
+
+```ts
+newWindow.close();
+```
+
+You can also use the **CloseWindow** method of `window.Asc.plugin.executeMethod`, which the **close** method calls.
 
 **Parameters**:
 
@@ -322,16 +334,19 @@ To close the plugin window / panel, use the **CloseWindow** method of `window.As
 **Example**:
 
 ```ts
-window.Asc.plugin.button = (id, windowId) => {
-  if (!modalWindow) {
-    return;
-  }
+window.Asc.plugin.executeMethod("CloseWindow", [newWindow.id]);
+```
 
+### Closing a window with its buttons
+
+When the user clicks a window button or the × button in the window header, the editor calls the `window.Asc.plugin.button` function with the button index in `variation.buttons` (`-1` for the × button) and the window ID. If the plugin defines `window.Asc.plugin.button`, the × button only calls this function, and the window stays open until the plugin closes it. If the plugin does not define this function, the × button closes the plugin together with all its windows.
+
+**Example**:
+
+```ts
+window.Asc.plugin.button = (id, windowId) => {
   if (windowId) {
-    switch (id) {
-    default:
-      window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
-    }
+    window.Asc.plugin.executeMethod("CloseWindow", [windowId]);
   }
 };
 ```
