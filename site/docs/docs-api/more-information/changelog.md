@@ -57,6 +57,7 @@ The list of changes of ONLYOFFICE Docs API.
 - Removed the deprecated `editorConfig.customization.commentAuthorOnly` field.
 - Added the `roles` parameter to the [onStartFilling](../usage-api/config/events.md#onstartfilling) event with role and user information.
 - Fixed a memory leak in the [destroyEditor](../usage-api/methods.md#destroyeditor) method that prevented full cleanup.
+- Added the [newext](../using-wopi/wopi-discovery.md#newext) attribute to the `editnew` actions in the WOPI discovery. It contains the format of the file created from a template: `docx` for `dotx`, `xlsx` for `xltx`, and `pptx` for `potx`.
 
 ## Version 9.3
 
@@ -67,6 +68,7 @@ The list of changes of ONLYOFFICE Docs API.
 
 - The document is opened in viewer mode with an error message if it cannot be [locked](../using-wopi/key-concepts.md#lock) in WOPI.
 - Added the [UserCanOnlyComment](../using-wopi/wopi-rest-api/checkfileinfo.md#UserCanOnlyComment) property to the `CheckFileInfo` WOPI operation.
+- ONLYOFFICE Docs now sends the `X-WOPI-CorrelationId` and `X-WOPI-SessionId` headers with each [WOPI request](../using-wopi/wopi-rest-api/wopi-rest-api.md). The session ID is taken from the `usid` parameter of the action URL if it is specified.
 - The [editorConfig.customization.uitheme](../usage-api/config/editor/customization/customization-standard-branding.md#uitheme) parameter is now available for the mobile editors.
 - Added opening for [hml](../usage-api/config/document/document.md#filetype) format.
 - Added the [sendEvent](../usage-api/automation-api/connector-class.md#sendevent) method to the `Connector` class.

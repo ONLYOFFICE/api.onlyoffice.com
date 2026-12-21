@@ -17,7 +17,7 @@ ONLYOFFICE 文档使用以下 WOPI 操作：
 - [PutRelativeFile](putrelativefile.md)：基于当前文件在主机上创建一个新文件。
 - [RenameFile](renamefile.md)：重命名文件。
 
-从 9.1 版本开始，ONLYOFFICE 文档在每个请求中发送 **X-WOPI-CorrelationId** 和 **X-WOPI-SessionId** 标头。如果操作 URL 中指定了 `usid` 参数，则会话 ID 取自该参数。
+从 9.1 版本开始，ONLYOFFICE 文档在每个请求中发送 `X-WOPI-CorrelationId` 和 `X-WOPI-SessionId` 标头。如果操作 URL 中指定了 `usid` 参数，则会话 ID 取自该参数。
 
 ## 可能的错误代码及其描述
 

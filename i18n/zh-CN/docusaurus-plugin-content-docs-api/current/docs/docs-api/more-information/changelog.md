@@ -57,6 +57,7 @@ ONLYOFFICE 文档 API 的更改列表。
 - 移除了已弃用的 `editorConfig.customization.commentAuthorOnly` 字段。
 - 为 [onStartFilling](../usage-api/config/events.md#onstartfilling) 事件添加了 `roles` 参数，包含角色和用户信息。
 - 修复了 [destroyEditor](../usage-api/methods.md#destroyeditor) 方法中的内存泄漏问题，该问题导致无法完全释放内存。
+- 在 WOPI 发现的 `editnew` 操作中新增 [newext](../using-wopi/wopi-discovery.md#newext) 属性，表示从模板创建的文件的格式：`dotx` 对应 `docx`，`xltx` 对应 `xlsx`，`potx` 对应 `pptx`。
 
 ## 版本 9.3 {#version-93}
 
@@ -67,6 +68,7 @@ ONLYOFFICE 文档 API 的更改列表。
 
 - 如果文档无法在 WOPI 中被[锁定](../using-wopi/key-concepts.md#lock)，则文档将以查看器模式打开并显示错误消息。
 - 在 `CheckFileInfo` WOPI 操作中添加了 [UserCanOnlyComment](../using-wopi/wopi-rest-api/checkfileinfo.md#UserCanOnlyComment) 属性。
+- ONLYOFFICE 文档现在在每个 [WOPI 请求](../using-wopi/wopi-rest-api/wopi-rest-api.md)中发送 `X-WOPI-CorrelationId` 和 `X-WOPI-SessionId` 标头。如果操作 URL 中指定了 `usid` 参数，则会话 ID 取自该参数。
 - [editorConfig.customization.uitheme](../usage-api/config/editor/customization/customization-standard-branding.md#uitheme) 参数现已可用于移动编辑器。
 - 新增对 [hml](../usage-api/config/document/document.md#filetype) 格式的打开支持。
 - 为 `Connector` 类添加了 [sendEvent](../usage-api/automation-api/connector-class.md#sendevent) 方法。
