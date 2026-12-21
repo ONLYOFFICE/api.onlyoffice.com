@@ -54,7 +54,7 @@ The request body must contain the full file contents in the binary format.
 | Name        | Type   | Presence | Description                                                                                                                       |
 | ----------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Name        | string | required | The file name, including extension, without a path.                                                                               |
-| Url         | string | required | URI of the form *http\://server/\<...\>/wopi/files/(file\_id)?access\_token=(access token)*, of the newly created file on the host. |
+| Url         | string | required | URI of the form `http://server/<...>/wopi/files/(file_id)?access_token=(access token)`, of the newly created file on the host. |
 | HostViewUrl | string | optional | URI to a host page that loads the [view](../wopi-discovery.md#view) WOPI action for the newly created file.    |
 | HostEditUrl | string | optional | URI to a host page that loads [edit](../wopi-discovery.md#edit) action for the newly created file.             |
 
