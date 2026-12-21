@@ -84,7 +84,7 @@ sidebar_position: -1
 
 要限制公众访问您的数据，必须配置在线办公室和集成商之间的安全请求交换。
 
-集成商必须检查是否从 ONLYOFFICE 文档收到请求。它为此目的使用[证明密钥](https://docs.microsoft.com/zh-cn/microsoft-365/cloud-storage-partner-program/online/scenarios/proofkeys) 。ONLYOFFICE 文档使用私钥对请求进行签名。相应的公钥写在 [WOPI discovery XML](../../using-wopi/wopi-discovery.md) 的 proof-key 元素中。集成商使用公钥检查私钥。签名随 **X-WOPI-Proof** 和 **X-WOPI-ProofOld** HTTP 标头中的每个请求一起发送。
+集成商必须检查是否从 ONLYOFFICE 文档收到请求。它为此目的使用[证明密钥](https://docs.microsoft.com/zh-cn/microsoft-365/cloud-storage-partner-program/online/scenarios/proofkeys) 。ONLYOFFICE 文档使用私钥对请求进行签名。相应的公钥写在 [WOPI discovery XML](../../using-wopi/wopi-discovery.md) 的 proof-key 元素中。集成商使用公钥检查私钥。签名随 `X-WOPI-Proof` 和 `X-WOPI-ProofOld` HTTP 标头中的每个请求一起发送。
 
 有关证明密钥的更多信息，请参见[此页面](../../using-wopi/proof-keys.md)。
 

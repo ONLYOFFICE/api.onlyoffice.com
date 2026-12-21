@@ -24,11 +24,11 @@ ONLYOFFICE 文档使用以下 WOPI 操作：
 | 错误代码                   | 描述                                                                                                                                                                               |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 200 OK                       | 成功                                                                                                                                                                                   |
-| 400 Bad Request              | **X-WOPI-Lock** 未提供或为空/指定名称非法                                                                                                                 |
+| 400 Bad Request              | `X-WOPI-Lock` 未提供或为空/指定名称非法                                                                                                                 |
 | 401 Unauthorized             | 无效的访问令牌                                                                                                                                                                      |
 | 404 Not Found                | 未找到资源/用户未经授权                                                                                                                                                      |
-| 409 Conflict                 | 锁不匹配/被另一个接口锁定；使用此响应代码时，必须始终包含包含文件当前锁定值的 **X-WOPI-Lock** 响应标头 |
-| 412 Precondition Failed      | 文件大于 **X-WOPI-MaxExpectedSize**                                                                                                                                            |
+| 409 Conflict                 | 锁不匹配/被另一个接口锁定；使用此响应代码时，必须始终包含包含文件当前锁定值的 `X-WOPI-Lock` 响应标头 |
+| 412 Precondition Failed      | 文件大于 `X-WOPI-MaxExpectedSize`                                                                                                                                            |
 | 413 Request Entity Too Large | 文件太大；最大文件大小是特定于主机的                                                                                                                                 |
 | 500 Internal Server Error    | 服务器错误                                                                                                                                                                              |
 | 501 Not Implemented          | 不支持操作                                                                                                                                                                   |
