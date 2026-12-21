@@ -36,11 +36,15 @@ The **action** element of the discovery XML provides the important characteristi
 
 ### Attributes
 
+<APITable>
+
 | Name     | Description                                                                      |
 | -------- | -------------------------------------------------------------------------------- |
 | newext   | The format of the file created by the *editnew* action if it differs from *ext*: *docx* for *dotx*, *xlsx* for *xltx*, *pptx* for *potx*. This attribute is available starting from version 9.4. |
 | requires | The WOPI REST endpoints required to use the actions.                             |
 | urlsrc   | The URL that you navigate to in order to invoke the action on a particular file. |
+
+</APITable>
 
 ### Example
 

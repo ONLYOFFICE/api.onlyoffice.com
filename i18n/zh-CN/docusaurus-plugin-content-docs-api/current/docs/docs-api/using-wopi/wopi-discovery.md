@@ -34,13 +34,17 @@ import APITable from '@site/src/components/APITable/APITable';
 
 </APITable>
 
-### 属性
+### 属性 {#attributes}
+
+<APITable>
 
 | 名称     | 描述                                                                      |
 | -------- | -------------------------------------------------------------------------------- |
 | newext   | 当 *editnew* 操作创建的文件格式与 *ext* 不同时，所创建文件的格式：*dotx* 对应 *docx*，*xltx* 对应 *xlsx*，*potx* 对应 *pptx*。此属性从 9.4 版开始可用。 |
 | requires | 使用操作所需的 WOPI REST 端点。                             |
 | urlsrc   | 为了对特定文件调用操作而导航到的 URL。 |
+
+</APITable>
 
 ### 示例
 
