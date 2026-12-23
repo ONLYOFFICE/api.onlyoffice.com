@@ -164,12 +164,16 @@ const config: Config = {
 
   plugins: [
     '@docsearch/docusaurus-adapter',
-    [
-      '@docusaurus/plugin-google-gtag',
-      {
-        trackingID: 'GTM-5NW47TX'
-      },
-    ],
+    // Only production loads analytics: testing and development would share the GTM container
+    // with it, so the team's own visits to those builds were counted as api.onlyoffice.com traffic.
+    isProduction
+      ? [
+          '@docusaurus/plugin-google-gtag',
+          {
+            trackingID: 'GTM-5NW47TX'
+          },
+        ]
+      : false,
     [
       './plugins/llms-txt',
       {
