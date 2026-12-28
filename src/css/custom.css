@@ -405,6 +405,11 @@ main {
   --ifm-footer-background-color: #333;
 }
 
+/* `data-us-visitor` is set by `usVisitorScript` in docusaurus.config.ts */
+html:not([data-us-visitor]) .footer-us-only {
+  display: none;
+}
+
 button svg[class*='copyButtonSuccessIcon'] {
   top: 50%;
   left: 50%;
