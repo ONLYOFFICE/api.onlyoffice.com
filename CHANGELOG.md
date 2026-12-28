@@ -1,5 +1,19 @@
 # Change log
 
+## 10.4.2
+
+### New features
+
+#### Common
+
+* Added an Integration guides link to the footer, shown to visitors with a US time zone
+
+### Improvements
+
+#### Common
+
+* Limited Google Analytics to the production build, so visits to the testing and development sites are no longer counted
+
 ## 10.4.1
 
 ### New features

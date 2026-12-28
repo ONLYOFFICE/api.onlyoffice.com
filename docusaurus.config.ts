@@ -32,6 +32,18 @@ const llmsTxtSections = [docsSections, docspaceSections].flatMap(({group, items}
   items.map(({sidebar, name, description}) => ({sidebar, group, name, description})),
 );
 
+// Marks <html> with `data-us-visitor` when the browser is set to a US time zone, so custom.css
+// can show the `footer-us-only` links. It runs in <head>, before the footer is painted. Browsers
+// report some zones by their old names (`America/Indianapolis`), so both spellings are listed.
+const usVisitorScript = `(function () {
+  try {
+    var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (/^(US\\/.+|America\\/(New_York|Detroit|Louisville|Indianapolis|Fort_Wayne|Knox_IN|Kentucky\\/.+|Indiana\\/.+|North_Dakota\\/.+|Chicago|Menominee|Denver|Shiprock|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka)|Pacific\\/Honolulu)$/.test(zone)) {
+      document.documentElement.setAttribute('data-us-visitor', '');
+    }
+  } catch (e) {}
+})();`;
+
 let keyPath = '';
 function sidebarRecursive(item) {
   if (!item.key) {
@@ -69,6 +81,8 @@ const config: Config = {
     },
     mermaid: true,
   },
+
+  headTags: [{tagName: 'script', attributes: {}, innerHTML: usVisitorScript}],
 
   customFields: {
     documentServer: isProduction ? 'https://api.docs.onlyoffice.com/' : 'https://api.docs.teamlab.info/',
@@ -164,12 +178,16 @@ const config: Config = {
 
   plugins: [
     '@docsearch/docusaurus-adapter',
-    [
-      '@docusaurus/plugin-google-gtag',
-      {
-        trackingID: 'GTM-5NW47TX'
-      },
-    ],
+    // Only production loads analytics: testing and development would share the GTM container
+    // with it, so the team's own visits to those builds were counted as api.onlyoffice.com traffic.
+    isProduction
+      ? [
+          '@docusaurus/plugin-google-gtag',
+          {
+            trackingID: 'GTM-5NW47TX'
+          },
+        ]
+      : false,
     [
       './plugins/llms-txt',
       {
@@ -383,6 +401,12 @@ const config: Config = {
         {
           title: 'Get information',
           items: [
+            {
+              label: 'Integration guides',
+              href: 'https://developer.onlyoffice.us/?from=api',
+              // Hidden unless `usVisitorScript` marks the visitor as being in the US.
+              className: 'footer-us-only',
+            },
             {
               label: 'Blog for developers',
               href: 'https://www.onlyoffice.com/blog/category/for-developers?from=api',
