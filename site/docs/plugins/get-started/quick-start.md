@@ -26,6 +26,7 @@ This file tells ONLYOFFICE about your plugin:
       "url": "index.html",
       "icons": ["icon.png"],
       "isViewer": false,
+      "isVisual": true,
       "EditorsSupport": ["word", "cell", "slide"]
     }
   ]
@@ -106,9 +107,11 @@ Choose your environment:
 ### For ONLYOFFICE Desktop Editors
 
 1. Open ONLYOFFICE Desktop.
-2. Go to **Plugins → Settings → Add Plugin**.
-3. Browse to your `hello-world-plugin` folder.
-4. Click **OK**.
+2. Save the plugin folder as a zip file.
+3. Change the extension of zip file to .plugin.
+4. Go to **Plugins → Plugin Manager → Install plugin manually**.
+5. Browse to your `hello-world-plugin` folder.
+6. Click **OK**.
 
 [Detailed Desktop installation guide](../development-workflow/installing-and-testing/desktop-editors-installation.md)
 
